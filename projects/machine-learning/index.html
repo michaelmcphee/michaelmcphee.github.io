@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Machine Learning, From Scratch · Michael McPhee</title>
+  <meta name="description" content="ECE 457B coursework: KNN and decision trees by hand, evaluation on a 1%-positive dataset, and a character-level GPT trained on Frankenstein.">
+  <meta property="og:title" content="Machine Learning, From Scratch">
+  <meta property="og:description" content="Classic algorithms by hand, honest evaluation on imbalanced data, and a small GPT trained on Frankenstein.">
+  <meta property="og:image" content="https://michaelmcphee.github.io/projects/machine-learning/knn-validation-error.png">
+  <link rel="icon" href="../../assets/images/favicon/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/images/favicon/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="../../assets/images/favicon/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../../">Michael McPhee</a>
+    <nav class="site-nav" aria-label="Links">
+      <a href="../../assets/pdfs/resume.pdf">Resume</a>
+      <a href="https://github.com/michaelmcphee">GitHub</a>
+      <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>
+      <a href="mailto:mimcphee@uwaterloo.ca">Email</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <nav class="crumbs"><a class="label back" href="../../">← All projects</a></nav>
+
+  <h1>Machine Learning, From Scratch</h1>
+  <p class="subtitle">Coursework for ECE 457B (Machine Learning): classic algorithms written by hand, honest evaluation on a messy, imbalanced dataset, and a small GPT-style transformer trained on <em>Frankenstein</em>.</p>
+
+  <dl class="meta">
+    <div><dt class="label">Course</dt><dd>ECE 457B</dd></div>
+    <div><dt class="label">Term</dt><dd>Fall 2026</dd></div>
+    <div><dt class="label">Team</dt><dd>Individual</dd></div>
+    <div><dt class="label">Tools</dt><dd>Python, PyTorch, NumPy, scikit-learn</dd></div>
+  </dl>
+
+<pre class="terminal wide hero-media" aria-label="Training log and generated text"><span class="dim">step    0 </span> train 4.553  val 4.551
+<span class="dim">step  500 </span> train 1.767  val 1.922
+<span class="dim">step 1000 </span> train 1.358  val 1.614
+<span class="dim">step 2000 </span> train 1.096  <span class="ok">val 1.498</span>
+<span class="dim">step 2999 </span> train 0.950  val 1.514
+
+<span class="dim"># excerpt from a sample, generated one character at a time</span>
+<span class="out">ideas allowed my tale. Oh! I gazed my eyesterin spirit. But I was drince near his inece, so
+deling to seek pen, accorning that injure you had been for this? Nay follow me, inte once my
+freal day, when other you nor only repayer esaw fringed me where words and some heaven, mad
+all, my men broatoring, despair among had obligen.</span></pre>
+
+  <h2>A small GPT, trained on <em>Frankenstein</em></h2>
+  <p>The last assignment built up to a decoder-only transformer, the architecture behind GPT. I first implemented its pieces one at a time: token embeddings, scaled dot-product self-attention, multi-head attention and cross-attention. Then I assembled them into a character-level language model in PyTorch: token and position embeddings, four transformer blocks (masked multi-head self-attention and a feed-forward layer, each with layer norm and a residual connection), and a final layer that predicts the next character.</p>
+  <ul>
+    <li><strong>Data:</strong> the full text of <em>Frankenstein</em>, 438,841 characters with a 93-character vocabulary, split 80/20 into training and validation.</li>
+    <li><strong>Model:</strong> 4 layers, 4 attention heads, 256-dimensional embeddings, a 256-character context window, dropout 0.2.</li>
+    <li><strong>Training:</strong> AdamW at a learning rate of 3×10⁻⁴, batches of 64, 3,000 iterations on a GPU.</li>
+  </ul>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Step</th><th class="num">Train loss</th><th class="num">Validation loss</th></tr></thead>
+      <tbody>
+        <tr><td>0</td><td class="num">4.553</td><td class="num">4.551</td></tr>
+        <tr><td>500</td><td class="num">1.767</td><td class="num">1.922</td></tr>
+        <tr><td>1,000</td><td class="num">1.358</td><td class="num">1.614</td></tr>
+        <tr><td>1,500</td><td class="num">1.190</td><td class="num">1.526</td></tr>
+        <tr><td>2,000</td><td class="num">1.096</td><td class="num"><strong>1.498</strong></td></tr>
+        <tr><td>2,500</td><td class="num">1.027</td><td class="num">1.510</td></tr>
+        <tr><td>2,999</td><td class="num">0.950</td><td class="num">1.514</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The starting loss of 4.55 is what uniform guessing over 93 characters gives (ln 93 ≈ 4.53). Validation loss bottoms out near step 2,000 while training loss keeps falling, so the model starts memorizing the book after that point. Keeping the step-2,000 weights (early stopping) or adding more dropout would be the next things to try. The sample above has the shape of 19th-century prose (punctuation, capitalization, archaic phrasing) without much meaning, which is about what a model this size can learn from one book.</p>
+
+  <h2>Nearest neighbours and decision trees by hand</h2>
+  <p>The first assignment started from the basics. I implemented k-nearest neighbours with Euclidean and cosine distance from scratch and compared it with scikit-learn's version on a subset of the Pima Indians Diabetes dataset (glucose, BMI and age), sweeping <code>k</code> and the train/validation/test split.</p>
+  <figure>
+    <img src="knn-validation-error.png" alt="Validation error against k for three data splits and two distance metrics" loading="lazy">
+    <figcaption>Validation error vs <code>k</code> for each split and distance metric. Euclidean distance beats cosine on this data, and larger <code>k</code> generally helps.</figcaption>
+  </figure>
+  <p>For decision trees, I computed entropy, Gini impurity and information gain by hand, then compared trees built with each split criterion on the Titanic dataset. The same assignment covered convexity and the curse of dimensionality: as dimension grows, the distances between random points bunch together, which is why distance-based methods like KNN struggle there.</p>
+  <figure class="wide">
+    <img src="decision-tree.png" alt="A depth-3 decision tree predicting Titanic survival" loading="lazy">
+    <figcaption>A depth-3 tree using entropy as the split criterion, predicting survival on the Titanic.</figcaption>
+  </figure>
+
+  <h2>When 99% accuracy means nothing</h2>
+  <p>The second assignment used a dataset of 10,000 points where only 1% belong to the positive class, along with a few extreme outliers. Plain accuracy is almost meaningless here: a linear-regression classifier scored <strong>98.8% validation accuracy while catching zero positive cases</strong>. I judged every model by its confusion matrix and positive-class precision, recall and F1 instead, then compared fixes:</p>
+  <ul>
+    <li><strong>Oversampling</strong> the rare class made KNN worse (F1 0.67 → 0.48) by adding false positives.</li>
+    <li><strong>Undersampling</strong> the common class pushed KNN's recall to 100%, but precision fell to 10%.</li>
+    <li><strong>Limiting tree depth</strong> gave the best single model: F1 0.74 with no false positives.</li>
+    <li><strong>Ensembles:</strong> bagging matched the best tree (F1 0.74), while AdaBoost, gradient boosting and XGBoost landed between 0.54 and 0.67.</li>
+  </ul>
+  <figure>
+    <img src="imbalanced-data.png" alt="Scatter plot of the dataset with few red positive points and extreme outliers along x1" loading="lazy">
+    <figcaption>The dataset: positive points (red) are 1% of the data, and a handful of extreme outliers stretch the x₁ axis.</figcaption>
+  </figure>
+
+  <div class="links">
+    <a class="btn" href="https://github.com/michaelmcphee/ece457B-assignments">
+      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      Code and notebooks on GitHub
+    </a>
+  </div>
+
+  <div class="article-end">
+    <a class="label" href="../stewart-platform/">← Stewart Platform</a>
+    <a class="label" href="../kalman-filter-robot/">Next: Kalman Filter Robot →</a>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>© 2026 Michael McPhee</span>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="mailto:mimcphee@uwaterloo.ca">mimcphee@uwaterloo.ca</a>
+      <a href="https://github.com/michaelmcphee">GitHub</a>
+      <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>
+      <a href="../../assets/pdfs/resume.pdf">Resume</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>

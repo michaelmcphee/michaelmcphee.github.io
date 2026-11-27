@@ -1,35 +1,41 @@
-# Michael McPhee – Engineering Portfolio
+# michaelmcphee.github.io
 
-Welcome to my personal engineering portfolio.  
-This site highlights my projects and experiences in **mechatronics, robotics, and embedded systems**, built during co-op terms and academic projects at the University of Waterloo.  
+My portfolio site: plain HTML and one CSS file, served by GitHub Pages. There is no build step, so what's in this folder is exactly what goes live.
 
-🔗 **Live site:** [https://michaelmcphee.github.io](https://michaelmcphee.github.io)  
-📄 **Resume:** [View PDF](./assets/pdfs/resume.pdf)  
-💼 **LinkedIn:** [linkedin.com/in/michael-mcphee-uw](https://linkedin.com/in/michael-mcphee-uw)  
+## Layout
 
+```
+index.html                  Home page: intro, project cards, experience, skills, about
+assets/css/style.css        All styling (colours and fonts are at the top)
+assets/pdfs/resume.pdf      Resume (keep this path; it's linked from other places)
+assets/images/              Headshot and favicon
+projects/<name>/index.html  One folder per project: the page plus its images, videos and PDFs
+projects/<name>/thumb.jpg   The picture on the project's home-page card (16:10, ~960×600)
+404.html                    "Page not found" page
+.nojekyll                   Tells GitHub to serve the files as-is
+```
 
----
+The `projects/mobile_robot_project`, `projects/ruler_project` and `projects/index.html` pages only redirect old links to their new addresses.
 
-## 🚀 Featured Projects
-Each project page includes **design objectives, outcomes, and technical details**, with supporting visuals, code, and documentation.
+## Preview locally
 
-- **Two-Wheeled Differential Drive Robot (Low Power Futures)**  
-  Professional co-op project integrating sensors, motor drivers, custom I²C bus, and Kalman filtering for localization.  
-  *Skills:* Embedded C, STM32, I²C, PCB design, controls, system modeling  
+From this folder, run:
 
-- **Mass-Spring-Damper Educational System (Waterloo Ideas Clinic)**  
-  Designed a hands-on demonstrator using ultrasonic sensing, motor encoder feedback, and real-time Arduino/Python plotting.  
-  *Skills:* Arduino, UART, Python, SolidWorks, control systems  
+```
+python -m http.server 8000
+```
 
-- **2-Axis Lego Keyboard Robot (First-Year Design Project)**  
-  Collaborative build of a Lego-based robot capable of typing on a keyboard using 2-axis control.  
-  *Skills:* Teamwork, mechanical design, early systems integration  
+Then open <http://localhost:8000>. Refresh the page after editing a file.
 
----
+## Add a project
 
-## 🛠️ Technical Skills
-- **Programming:** MATLAB, Simulink, C/C++, Python, OpenCV, Git, Linux  
-- **Design:** SolidWorks, AutoCAD, 3D Printing, Machining  
-- **Embedded:** STM32, Arduino, I²C, SPI, UART  
+1. Copy an existing project folder (e.g. `projects/digital-caliper`) and rename it.
+2. Replace the images, then edit the text in its `index.html`.
+3. Add a card for it in the Projects section of `index.html` (copy an existing `<a class="card">` block).
+4. Update the "Next" link at the bottom of the neighbouring project pages.
 
----
+Keep images reasonably small: photos under ~1600 px wide as JPG, plots as PNG, and short silent clips as MP4.
+
+## Publish
+
+Pushing to the `main` branch on GitHub updates the live site within a minute or two.

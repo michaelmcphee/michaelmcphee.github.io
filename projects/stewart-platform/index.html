@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ball-Balancing Stewart Platform · Michael McPhee</title>
+  <meta name="description" content="Balancing a ping pong ball on a 3-RRS Stewart platform with a webcam, three PID loops and AprilTag self-calibration, plus a ball-joint-free leg redesign.">
+  <meta property="og:title" content="Ball-Balancing Stewart Platform">
+  <meta property="og:description" content="Vision-based PID control, AprilTag self-calibration and a ball-joint-free leg redesign.">
+  <meta property="og:image" content="https://michaelmcphee.github.io/projects/stewart-platform/thumb.jpg">
+  <link rel="icon" href="../../assets/images/favicon/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/images/favicon/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="../../assets/images/favicon/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../../">Michael McPhee</a>
+    <nav class="site-nav" aria-label="Links">
+      <a href="../../assets/pdfs/resume.pdf">Resume</a>
+      <a href="https://github.com/michaelmcphee">GitHub</a>
+      <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>
+      <a href="mailto:mimcphee@uwaterloo.ca">Email</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <nav class="crumbs"><a class="label back" href="../../">← All projects</a></nav>
+
+  <h1>Ball-Balancing Stewart Platform</h1>
+  <p class="subtitle">Centring a ping pong ball on a three-legged parallel platform using a webcam, three independent PID loops and AprilTag self-calibration, then redesigning the legs so they need no ball joints.</p>
+
+  <dl class="meta">
+    <div><dt class="label">Course</dt><dd>MTE 380</dd></div>
+    <div><dt class="label">Term</dt><dd>Fall 2025</dd></div>
+    <div><dt class="label">Team</dt><dd>5 students</dd></div>
+    <div><dt class="label">Tools</dt><dd>Python, OpenCV, Arduino, SolidWorks</dd></div>
+  </dl>
+
+  <!-- TODO (Michael): add a photo or video of the real platform balancing a ball. Everything below is CAD or report figures. -->
+  <figure class="wide hero-media">
+    <video src="platform-motion.mp4" poster="platform-motion.jpg" autoplay muted loop playsinline aria-label="SolidWorks motion study of the platform tilting"></video>
+    <figcaption>SolidWorks motion study of the platform with our ball-joint-free legs.</figcaption>
+  </figure>
+
+  <div class="stats">
+    <div class="stat"><strong>77%</strong><span>Lower calibration error with AprilTag self-zeroing</span></div>
+    <div class="stat"><strong>1.60 mm</strong><span>Worst-case motor-position error, down from 6.89 mm by hand</span></div>
+    <div class="stat"><strong>3</strong><span>Independent PID loops, one per motor, with no inverse kinematics</span></div>
+  </div>
+
+  <h2>The problem</h2>
+  <p>The platform is a 3-RRS parallel manipulator: three servo-driven legs, each with two revolute joints and a spherical (ball) joint where it meets the plate. A webcam above the platform tracks the ball, a computer runs the vision and control, and an Arduino drives the servos. The goal was to centre the ball fast, with little overshoot and little steady-state error.</p>
+  <p>On top of the controller, the course asked each team to investigate two engineering questions. We chose to remove manual calibration entirely and to find a leg design that works without ball joints.</p>
+
+  <h2>Control without inverse kinematics</h2>
+  <p>Our first idea was to describe the ball's error as a distance and angle from the centre, but it was hard to turn that into commands for all three motors at once. Instead, we split the 2D problem into three 1D ones.</p>
+  <p>During calibration, each motor gets a unit vector pointing from the platform centre toward its leg. Projecting the ball's position onto each vector (a dot product) gives that motor's own error: positive when the ball is on its side, negative when it's on the far side. Three identical PID loops then drive the three servos independently. This avoids trajectory planning and inverse kinematics altogether, and needed only small changes to the provided code.</p>
+  <figure class="narrow">
+    <img src="error-projection.png" alt="Diagram of the ball position vector projected onto the three motor axes" loading="lazy">
+    <figcaption>The ball's position projected onto each motor's unit vector gives three independent errors.</figcaption>
+  </figure>
+
+  <h2>Self-calibration with AprilTags</h2>
+  <p>Those unit vectors depend on knowing exactly where the motors and the plate's centre are in the camera image. The provided calibration was manual: draw a circle around the plate to set the pixel-to-millimetre scale, then click on each motor. It had to be redone every time the platform moved, and every click added human error.</p>
+  <p>We replaced it with AprilTags: one placed over each motor and one at the centre. Each tag's ID says which motor it marks, and its known physical size gives the scale directly, with detection that holds up under changing lighting and viewing angles. We also considered coloured dots, but they would have needed their own colour calibration and can't encode IDs or pose. The system now zeroes itself when the program starts.</p>
+  <figure class="wide">
+    <div class="figure-row">
+      <img src="apriltag-pose.jpg" alt="AprilTags on a test object with their IDs decoded and 3D pose boxes drawn" loading="lazy">
+      <img src="calibration-view.jpg" alt="Overhead camera view of the platform with tags detected and motor axes drawn" loading="lazy">
+    </div>
+    <figcaption>Left: decoding tag IDs and estimating 3D pose on a test target. Right: the calibration view on the real platform, with the plate boundary and the three motor axes.</figcaption>
+  </figure>
+  <p>To check that it was actually better, we ran five calibrations each way and compared the detected motor positions with the true ones. The worst-case error dropped from <strong>6.89 mm</strong> by hand to <strong>1.60 mm</strong> with AprilTags, a 77% reduction, and the automatic results were far more consistent from run to run.</p>
+
+  <h2>Designing out the ball joints</h2>
+  <p>Our second question was whether the platform could work without ball joints. A mobility count shows what they do. There are 7 moving links (3 cranks, 3 couplers, 1 plate), each with 6 DOF before constraints. Six revolute joints remove 5 DOF each and three ball joints remove 3 each:</p>
+  <p class="eq">7 × 6 − (6 × 5 + 3 × 3) = 42 − 39 = 3 DOF</p>
+  <p>Three motor inputs and three DOF means setting the motor angles fully defines the plate. A replacement joint has to keep that count and the same kinematics. We designed three alternatives in SolidWorks and checked each with a motion study.</p>
+
+  <h3>Design 1: universal joints</h3>
+  <p>A universal joint allows only two rotations, so swapping all three ball joints for U-joints removes three more DOF: <code>7×6 − 6×5 − 3×4 = 0</code>. The mechanism locks solid.</p>
+
+  <h3>Design 2: two universal joints per leg</h3>
+  <p>Replacing each crank-to-coupler revolute with a second U-joint brings the count back to 3 on paper. The motion study showed the kinematics were wrong, though: the legs twisted and coupled, and the plate always stayed parallel to the ground, which makes balancing a ball impossible.</p>
+  <figure class="narrow">
+    <div class="figure-row">
+      <img src="design-1-ujoint.jpg" alt="CAD of a leg with a universal joint in place of the ball joint" loading="lazy">
+      <img src="design-2-double-ujoint.jpg" alt="CAD of a leg with two universal joints" loading="lazy">
+    </div>
+    <figcaption>Design 1 (left) locks the mechanism. Design 2 (right) moves, but the plate can't tilt.</figcaption>
+  </figure>
+  <figure>
+    <video src="second-design.mp4" poster="second-design.jpg" autoplay muted loop playsinline aria-label="Motion study comparing design 2 with the original platform" preload="none"></video>
+    <figcaption>Motion study: Design 2 next to the original. The plate stays level instead of tilting.</figcaption>
+  </figure>
+
+  <h3>Final design: universal joint plus a revolute</h3>
+  <p>The U-joint is just missing one rotation, so we added it back: a revolute joint directly below each U-joint, with all three rotation axes meeting at a single point. If they didn't intersect, the rotations would add unwanted translation; meeting at a point is exactly what makes it behave like a ball joint. The extra piece adds a link per leg:</p>
+  <p class="eq">10 × 6 − 9 × 5 − 3 × 4 = 3 DOF</p>
+  <p>The motion study matched the original platform's tilt and leg paths. The trade-offs are more moving parts, tighter tolerances, and more places for wear and play, especially in 3D-printed parts.</p>
+  <figure class="narrow">
+    <img src="design-final.jpg" alt="CAD of the U-joint before and after adding a revolute joint below it" loading="lazy">
+    <figcaption>The leg before and after adding the extra revolute joint.</figcaption>
+  </figure>
+  <figure>
+    <video src="final-vs-original.mp4" poster="final-vs-original.jpg" autoplay muted loop playsinline aria-label="Motion study comparing the final redesign with the original ball-joint platform" preload="none"></video>
+    <figcaption>Motion study: the final redesign (left) moves the same way as the original ball-joint platform (right).</figcaption>
+  </figure>
+
+  <h2>Part 1 of the course: a 1D beam balancer</h2>
+  <p>Before the Stewart platform, the first half of the course was a single-axis ball-and-beam. We designed our own base, beam and servo coupler in SolidWorks around an MG995 servo and 3D-printed them.</p>
+  <!-- TODO (Michael): add photos of the printed 1D balancer. -->
+  <figure>
+    <video src="beam-balancer.mp4" poster="beam-balancer.jpg" autoplay muted loop playsinline aria-label="SolidWorks animation of the 1D beam balancer tilting" preload="none"></video>
+    <figcaption>SolidWorks assembly of our 1D beam balancer: the servo drives a coupler that tilts the beam.</figcaption>
+  </figure>
+
+  <div class="links">
+    <a class="btn" href="MTE380-Final-Report.pdf">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+      Final report (PDF)
+    </a>
+  </div>
+
+  <div class="article-end">
+    <a class="label" href="../ball-and-beam/">← Ball and Beam Balancer</a>
+    <a class="label" href="../machine-learning/">Next: Machine Learning →</a>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>© 2026 Michael McPhee</span>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="mailto:mimcphee@uwaterloo.ca">mimcphee@uwaterloo.ca</a>
+      <a href="https://github.com/michaelmcphee">GitHub</a>
+      <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>
+      <a href="../../assets/pdfs/resume.pdf">Resume</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>

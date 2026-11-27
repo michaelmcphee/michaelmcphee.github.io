@@ -1,32 +1,36 @@
----
-permalink: /404.html
-layout: wrapper
----
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found · Michael McPhee</title>
+  <!-- Root-relative paths: GitHub serves this page at whatever URL was missing. -->
+  <link rel="icon" href="/assets/images/favicon/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
 
-<style type="text/css" media="screen">
-  .container {
-    min-height: 80vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 20px;
-}
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/">Michael McPhee</a>
+    <nav class="site-nav" aria-label="Links">
+      <a href="/assets/pdfs/resume.pdf">Resume</a>
+      <a href="https://github.com/michaelmcphee">GitHub</a>
+      <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>
+      <a href="mailto:mimcphee@uwaterloo.ca">Email</a>
+    </nav>
+  </div>
+</header>
 
-.container h1 {
-    font-size: 6rem;
-    margin-bottom: 1rem;
-}
+<main class="not-found">
+  <p class="label">Error 404</p>
+  <h1>Page not found</h1>
+  <p>That page doesn't exist, or it moved when the site was rebuilt.</p>
+  <a class="btn btn-primary" href="/">Back to the projects</a>
+</main>
 
-.container p {
-    font-size: 1.25rem;
- }
-</style>
-
-<div class="container">
-  <h1>404</h1>
-
-  <p><strong>Page not found :(</strong></p>
-  <p>The requested page could not be found.</p>
-</div>
+</body>
+</html>
