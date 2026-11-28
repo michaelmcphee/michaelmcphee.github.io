@@ -39,7 +39,7 @@
   <dl class="meta">
     <div><dt class="label">Course</dt><dd>MTE 100 / 121</dd></div>
     <div><dt class="label">Term</dt><dd>Fall 2022</dd></div>
-    <div><dt class="label">Team</dt><dd>4 students</dd></div>
+    <div><dt class="label">Role</dt><dd>Built the gantry</dd></div>
     <div><dt class="label">Tools</dt><dd>LEGO EV3, Tetrix, RobotC</dd></div>
   </dl>
 
@@ -55,21 +55,19 @@
   </div>
 
   <h2>What it does</h2>
-  <p>This was our first-year design project. Each sensor triggers a phrase: a loud noise, motion over the ultrasonic sensor, or a colour held up to the colour sensor. The gantry types the phrase on a mounted keyboard and presses Enter, and a laptop running TextNow sends it as an SMS. A touch sensor arms and disarms the system, and the EV3's buttons drive a manual override mode for moving the gantry by hand.</p>
+  <p>This was our first-year design project, in a team of four. I built the gantry itself and wrote part of the sensor code. Each sensor triggers a phrase: a loud noise, motion over the ultrasonic sensor, or a colour held up to the colour sensor. The gantry types the phrase on a mounted keyboard and presses Enter, and a laptop running TextNow sends it as an SMS. A touch sensor arms and disarms the system, and the EV3's buttons drive a manual override mode for moving the gantry by hand.</p>
   <figure>
     <img src="messages.jpg" alt="A messaging app showing five texts: hello world, there is an obstacle, you are being too loud please shush, a complaint about touching the colour sensor, and goodbye world" loading="lazy">
     <figcaption>The texts it sent during the demo.</figcaption>
   </figure>
 
   <h2>Mechanical design</h2>
-  <p>The base is built from Tetrix aluminium beams, which flex far less than LEGO plastic. The keyboard sits on a platform tilted to cancel its slant, so every key is the same height under the actuator. Two motors drive the Y axis together through a pair of racks, one motor drives X along an acrylic rack, and a small motor turns a slider-crank that presses each key.</p>
-  <p>Early versions kept derailing. Tightening the rack guides and swapping the slim 40-tooth pinions for wider 36-tooth double-bevel gears fixed it. Gear size was a trade-off: bigger gears move the gantry faster but give fewer encoder counts per centimetre, so positioning gets coarser.</p>
+  <p>I built the base from Tetrix aluminium beams, which flex far less than LEGO plastic. The keyboard sits on a platform tilted to cancel its slant, so every key is the same height under the actuator. Two motors drive the Y axis together through a pair of racks, one motor drives X along an acrylic rack, and a small motor turns a slider-crank that presses each key.</p>
+  <p>Early versions kept derailing. I tightened the rack guides and swapped the slim 40-tooth pinions for wider 36-tooth double-bevel gears, which fixed it. Gear size was a trade-off: bigger gears move the gantry faster but give fewer encoder counts per centimetre, so positioning gets coarser.</p>
 
   <h2>Calibration and accuracy</h2>
   <p>Each key's centre is stored as a pair of encoder coordinates. Typing a phrase means driving to each key in turn and turning the key-press motor exactly one revolution. On startup, the gantry drives to its bottom-left corner to set a datum, then measures how far that datum drifted and adds the offset to every key's coordinates. Without that offset, keys were sometimes hit off-centre or missed entirely from one run to the next.</p>
   <p>Speed was the main trade-off. In a 300-character test, the gantry made 6 mistakes at 80% motor speed (98% accuracy) and 1 mistake at 50% (99.66%).</p>
-
-  <!-- TODO (Michael): add a sentence on which parts you built or programmed. -->
 
   <div class="links">
     <a class="btn" href="https://github.com/michaelmcphee/HighPrecisionGantry">

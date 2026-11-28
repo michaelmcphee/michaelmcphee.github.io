@@ -38,8 +38,8 @@
   <dl class="meta">
     <div><dt class="label">Course</dt><dd>MTE 241</dd></div>
     <div><dt class="label">Term</dt><dd>Spring 2024</dd></div>
+    <div><dt class="label">Role</dt><dd>Solo project</dd></div>
     <div><dt class="label">Hardware</dt><dd>STM32F401RE (Nucleo)</dd></div>
-    <div><dt class="label">Tools</dt><dd>C, ARM assembly, STM32CubeIDE</dd></div>
   </dl>
 
 <pre class="terminal wide hero-media" aria-label="Test program and its console output"><span class="dim">// main.c: the final test program</span>
@@ -56,7 +56,7 @@ Thread 1: 15
 Thread 1: 15</span>
 <span class="dim">…</span></pre>
 
-  <p>The kernel was built up over five labs on a Nucleo-F401RE board. By the end, it could create up to 15 threads, each with its own stack and argument, and switch between them both cooperatively (a thread calls <code>osYield</code>) and preemptively (a timer interrupt takes the CPU away when a thread's time slice runs out).</p>
+  <p>I built the kernel up over five labs on a Nucleo-F401RE board, in C and ARM assembly in STM32CubeIDE. By the end, it could create up to 15 threads, each with its own stack and argument, and switch between them both cooperatively (a thread calls <code>osYield</code>) and preemptively (a timer interrupt takes the CPU away when a thread's time slice runs out).</p>
 
   <ol class="pipeline wide" aria-label="What each lab added">
     <li><strong>Lab 1</strong>UART output and the two stack pointers (MSP, PSP)</li>
@@ -107,8 +107,8 @@ Thread 1: 15</span>
   <p>The test program at the top checks both mechanisms at once. Thread 1 has a 20 ms slice and keeps printing a shared counter times 5. Thread 2 adds 3 to the counter and immediately yields. The output only climbs in steps of 15 (0, 15, 30, …) if preemption and yielding both hand the CPU back and forth correctly.</p>
 
   <div class="article-end">
-    <a class="label" href="../kalman-filter-robot/">← Kalman Filter Robot</a>
-    <a class="label" href="../digital-caliper/">Next: Digital Caliper →</a>
+    <a class="label" href="../vibration-rig/">← Mass-Spring-Damper Rig</a>
+    <a class="label" href="../golf-putt-tracking/">Next: Golf Putt Tracking →</a>
   </div>
 </main>
 

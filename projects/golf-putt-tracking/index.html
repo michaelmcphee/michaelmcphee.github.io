@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Golf Putt Tracking and Modelling · Michael McPhee</title>
+  <meta name="description" content="Measuring a putt's speed and spin from high-speed video with OpenCV, and fitting a rolling model that predicts how far the ball travels.">
+  <meta property="og:title" content="Golf Putt Tracking and Modelling">
+  <meta property="og:description" content="Ball speed and spin from high-speed video, and a rolling model fitted to 90 putts.">
+  <meta property="og:image" content="https://michaelmcphee.github.io/projects/golf-putt-tracking/thumb.jpg">
+  <link rel="icon" href="../../assets/images/favicon/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/images/favicon/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="../../assets/images/favicon/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../../">Michael McPhee</a>
+    <nav class="site-nav" aria-label="Links">
+      <a href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
+      <a href="https://github.com/michaelmcphee">GitHub</a>
+      <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>
+      <a href="mailto:mimcphee@uwaterloo.ca">Email</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <nav class="crumbs"><a class="label back" href="../../">← All projects</a></nav>
+
+  <h1>Golf Putt Tracking and Modelling</h1>
+  <p class="subtitle">Measuring a putt's speed and spin from high-speed video with OpenCV, and fitting a rolling model that predicts how far the ball travels.</p>
+
+  <dl class="meta">
+    <div><dt class="label">Where</dt><dd>Research Grade Sports, UK</dd></div>
+    <div><dt class="label">When</dt><dd>Jan – Apr 2024</dd></div>
+    <div><dt class="label">Role</dt><dd>Engineering co-op</dd></div>
+    <div><dt class="label">Tools</dt><dd>Python, OpenCV, MATLAB</dd></div>
+  </dl>
+
+  <figure class="wide hero-media">
+    <video src="tracker.mp4" poster="tracker.jpg" autoplay muted loop playsinline aria-label="Slow-motion side view of a putter striking a golf ball, with a circle tracking the ball"></video>
+    <figcaption>High-speed side view of a putt, slowed down. The tracker fits a circle (blue) to the ball in every frame and follows the lines marked on it to measure spin.</figcaption>
+  </figure>
+
+  <p>During my co-op term at Research Grade Sports in Harrogate, I worked on measuring golf putts: how fast the ball leaves the putter, how it spins, and how far it rolls.</p>
+
+  <h2>Speed and spin from video</h2>
+  <p>A camera beside the putting green records each putt at a high frame rate. In every frame, a Hough circle transform finds the ball. The ball's known radius (21.35 mm) converts pixels to metres, so the centre's movement between frames gives the launch speed.</p>
+  <p>For spin, the lines marked on the ball are detected in each frame and their angles tracked over time. The slope of angle against time is the spin rate. The tracker started from an existing MATLAB golf-ball tracker. I adapted it for putting footage and rewrote it in Python with OpenCV, to run on an NVIDIA Jetson with a Raspberry Pi camera.</p>
+  <figure class="narrow">
+    <img src="spin-angle.png" alt="Angle of several tracked lines plotted against frame number, each roughly a straight line with a dashed linear fit" loading="lazy">
+    <figcaption>Angle of each tracked line on the ball across the frames of one putt. The slopes of the dashed fits give the spin rate.</figcaption>
+  </figure>
+
+  <h2>Predicting how far a putt rolls</h2>
+  <p>Once the ball is rolling, the green slows it down. I modelled it as a solid sphere rolling without slipping, with a rolling resistance proportional to its speed:</p>
+  <p class="eq">a = −(5/7) · g · ρ · v</p>
+  <p>The 5/7 comes from the ball's rotational inertia. I integrated the model in MATLAB with <code>ode45</code> and fit the single constant ρ with <code>fmincon</code> against 90 putts of 3 to 5 m on an indoor putting green, in three groups of launch speed. With ρ = 0.090 s/m, the model predicts where a putt stops to within about 0.3 m RMS. The misses aren't random, though: it overshoots the slowest putts and undershoots the fastest, so the green's resistance isn't purely proportional to speed.</p>
+  <figure>
+    <img src="putt-model.svg" alt="Scatter plot of roll distance against launch speed for 90 putts in three clusters around 2.1, 2.5 and 2.9 metres per second, with distances from about 2.6 to 5.4 metres. A straight model line runs through the middle of each cluster." loading="lazy">
+    <figcaption>Roll distance against launch speed for all 90 putts, with the fitted model. RMS error: 0.32 m.</figcaption>
+  </figure>
+
+  <div class="article-end">
+    <a class="label" href="../stm32-rtos/">← STM32 RTOS</a>
+    <a class="label" href="../digital-caliper/">Next: Digital Caliper →</a>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>© 2026 Michael McPhee</span>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="mailto:mimcphee@uwaterloo.ca">mimcphee@uwaterloo.ca</a>
+      <a href="https://github.com/michaelmcphee">GitHub</a>
+      <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>
+      <a href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
