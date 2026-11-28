@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mass-Spring-Damper Teaching Rig · Michael McPhee</title>
+  <meta name="description" content="A vibration demo for engineering students: a motor shakes a spring and mass while an Arduino streams both motions to a live Python plot.">
+  <meta property="og:title" content="Mass-Spring-Damper Teaching Rig">
+  <meta property="og:description" content="A vibration demo with live input and output plotting, plus a conveyor gearbox redesign.">
+  <meta property="og:image" content="https://michaelmcphee.github.io/projects/vibration-rig/thumb.jpg">
+  <link rel="icon" href="../../assets/images/favicon/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/images/favicon/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="../../assets/images/favicon/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../../">Michael McPhee</a>
+    <nav class="site-nav" aria-label="Links">
+      <a href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
+      <a href="https://github.com/michaelmcphee">GitHub</a>
+      <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>
+      <a href="mailto:mimcphee@uwaterloo.ca">Email</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <nav class="crumbs"><a class="label back" href="../../">← All projects</a></nav>
+
+  <h1>Mass-Spring-Damper Teaching Rig</h1>
+  <p class="subtitle">A vibration demo for engineering students: a motor shakes a spring and mass while an Arduino streams both motions to a live Python plot.</p>
+
+  <dl class="meta">
+    <div><dt class="label">Where</dt><dd>UW Ideas Clinic</dd></div>
+    <div><dt class="label">When</dt><dd>Sep – Dec 2024</dd></div>
+    <div><dt class="label">Role</dt><dd>Research assistant</dd></div>
+    <div><dt class="label">Tools</dt><dd>Arduino, Python, SolidWorks</dd></div>
+  </dl>
+
+  <figure class="narrow hero-media">
+    <video src="rig.mp4" poster="rig.jpg" autoplay muted loop playsinline controls aria-label="The rig shaking a hanging mass while a laptop plots input and output displacement"></video>
+    <figcaption>Turning up the motor speed raises the driving frequency. The laptop plots the input (blue) and the mass's motion (red) live.</figcaption>
+  </figure>
+
+  <p>The University of Waterloo Ideas Clinic runs hands-on engineering activities for students. During my term there, I built a rig that shows forced vibration: what a spring and mass do when their support is shaken at different frequencies.</p>
+
+  <h2>How it works</h2>
+  <p>A DC motor at the base of the frame turns a short crank arm, which moves the top of the spring up and down through a pulley on the frame's crossbar. I designed the motor arm, motor bracket and pulley parts in SolidWorks.</p>
+  <p>Two sensors measure the motion. An encoder on the motor gives the input displacement (the arm length times the sine of the crank angle), and an ultrasonic sensor measures where the mass is. An Arduino reads both and streams them over UART.</p>
+
+  <h2>Live plotting in Python</h2>
+  <p>I wrote a small Python app that reads the serial stream and plots the input and output displacement together as they happen, using pyserial and Matplotlib's animation API, with a Tkinter menu for picking the COM port. Ultrasonic readings occasionally glitch, so the app drops samples that are out of range or jump more than 5 cm from the last one. Plotting both traces together lets students compare the mass's motion with the input as the frequency changes.</p>
+
+  <h2>Conveyor gearbox redesign</h2>
+  <p>I also redesigned the gearbox on one of the Clinic's conveyor demos in SolidWorks, with a new enclosure, lid and shafts, extending its runtime from under 10 minutes to continuous operation.</p>
+  <figure class="wide">
+    <div class="figure-row three">
+      <img src="gearbox-assembly.jpg" alt="SolidWorks render of the gearbox assembly with its gears inside the enclosure" loading="lazy">
+      <img src="gearbox-enclosure.jpg" alt="SolidWorks render of the gearbox enclosure" loading="lazy">
+      <img src="gearbox-lid.jpg" alt="SolidWorks render of the gearbox lid" loading="lazy">
+    </div>
+    <figcaption>The redesigned gearbox: full assembly, enclosure and lid.</figcaption>
+  </figure>
+
+  <div class="links">
+    <a class="btn" href="https://github.com/michaelmcphee/Python_RealTime_Serial_Plotter">
+      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      Plotter code on GitHub
+    </a>
+  </div>
+
+  <div class="article-end">
+    <a class="label" href="../kalman-filter-robot/">← Kalman Filter Robot</a>
+    <a class="label" href="../stm32-rtos/">Next: STM32 RTOS →</a>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>© 2026 Michael McPhee</span>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="mailto:mimcphee@uwaterloo.ca">mimcphee@uwaterloo.ca</a>
+      <a href="https://github.com/michaelmcphee">GitHub</a>
+      <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>
+      <a href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
