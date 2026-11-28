@@ -386,6 +386,7 @@ figcaption { font-size: 14px; line-height: 1.5; color: var(--text-3); margin-top
   align-items: start;
 }
 .figure-row.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.figure-row.four { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 
 .hero-media { margin-top: 0; margin-bottom: 40px; }
 
@@ -522,6 +523,7 @@ pre.terminal {
   .stats,
   .figure-row,
   .figure-row.three { grid-template-columns: 1fr; }
+  .figure-row.four { grid-template-columns: 1fr 1fr; }
   .meta { grid-template-columns: 1fr 1fr; gap: 12px 20px; }
 }
 

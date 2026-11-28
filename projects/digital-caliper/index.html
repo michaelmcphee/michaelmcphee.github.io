@@ -22,7 +22,7 @@
   <div class="container">
     <a class="brand" href="../../">Michael McPhee</a>
     <nav class="site-nav" aria-label="Links">
-      <a href="../../assets/pdfs/resume.pdf">Resume</a>
+      <a href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
       <a href="https://github.com/michaelmcphee">GitHub</a>
       <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>
       <a href="mailto:mimcphee@uwaterloo.ca">Email</a>
@@ -39,7 +39,7 @@
   <dl class="meta">
     <div><dt class="label">Course</dt><dd>MTE 201</dd></div>
     <div><dt class="label">Term</dt><dd>Fall 2023</dd></div>
-    <div><dt class="label">Team</dt><dd>4 students</dd></div>
+    <div><dt class="label">Role</dt><dd>CAD, 3D printing, code</dd></div>
     <div><dt class="label">Tools</dt><dd>SolidWorks, Arduino, Excel</dd></div>
   </dl>
 
@@ -55,8 +55,8 @@
   </div>
 
   <h2>Design</h2>
-  <p>The task was to measure displacement without any prefabricated distance sensor. We built something like a digital caliper: the object sits between the jaws, and as the rack slides, it turns a pinion coupled to a potentiometer.</p>
-  <p>The potentiometer only turns about 200°, and the device had to measure up to about 10 cm, so we sized the pinion at a 6 cm pitch diameter. Everything except the potentiometer and the Arduino was designed in SolidWorks and 3D printed: the rack, the pinion, the housing and a sleeve that guides the rack. Several prints failed or warped before the fits and tolerances came out right.</p>
+  <p>The task was to measure displacement without any prefabricated distance sensor. Our team of four built something like a digital caliper: the object sits between the jaws, and as the rack slides, it turns a pinion coupled to a potentiometer. I did the CAD, the 3D printing and the Arduino code; my teammates ran the calibration and uncertainty analysis and wrote the report.</p>
+  <p>The potentiometer only turns about 200°, and the device had to measure up to about 10 cm, so I sized the pinion at a 6 cm pitch diameter. Everything except the potentiometer and the Arduino was designed in SolidWorks and 3D printed: the rack, the pinion, the housing and a sleeve that guides the rack. Several prints failed or warped before the fits and tolerances came out right.</p>
   <figure>
     <img src="cad.jpg" alt="SolidWorks model of the rack, pinion and housing" loading="lazy">
     <figcaption>The SolidWorks model of the rack, pinion and potentiometer housing.</figcaption>
@@ -70,24 +70,24 @@
   </figure>
 
   <h2>Calibration and uncertainty</h2>
-  <p>We calibrated against 8 precision gauge blocks (tolerances under 0.000025 in), measuring each one three times and fitting a line from ADC reading to true distance in Excel. The fit had an R² of 0.9978.</p>
+  <p>The team calibrated it against 8 precision gauge blocks (tolerances under 0.000025 in), measuring each one three times and fitting a line from ADC reading to true distance in Excel. The fit had an R² of 0.9978.</p>
   <p class="eq">distance (in) = −0.0045 × reading + 4.186</p>
   <figure>
     <img src="calibration-curve.png" alt="Calibration plot of true distance against analog reading with a linear fit" loading="lazy">
     <figcaption>Calibration curve: true distance vs ADC reading across the gauge-block trials.</figcaption>
   </figure>
-  <p>Comparing calibrated readings with the true sizes gave deviations from −0.127 to +0.101 in, so we quoted a maximum uncertainty of ±0.13 in. The deviations also showed a systematic error. The likely cause was the potentiometer slipping inside the pinion: it wasn't designed to be gear-driven, and we had to shim it with paper. A potentiometer with a keyed shaft would be the first fix in a second version.</p>
+  <p>Comparing calibrated readings with the true sizes gave deviations from −0.127 to +0.101 in, so the report quoted a maximum uncertainty of ±0.13 in. The deviations also showed a systematic error. The likely cause was the potentiometer slipping inside the pinion: it wasn't designed to be gear-driven, and it had to be shimmed with paper. A potentiometer with a keyed shaft would be the first fix in a second version.</p>
 
   <div class="links">
-    <a class="btn" href="MTE201-Executive-Summary.pdf">
+    <a class="btn" href="MTE201-Executive-Summary.pdf" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
       Executive summary (PDF)
     </a>
   </div>
 
   <div class="article-end">
-    <a class="label" href="../kalman-filter-robot/">← Kalman Filter Robot</a>
-    <a class="label" href="../turtlebot-navigation/">Next: Autonomous Navigation →</a>
+    <a class="label" href="../stm32-rtos/">← STM32 RTOS</a>
+    <a class="label" href="../typing-gantry/">Next: Typing Gantry →</a>
   </div>
 </main>
 
@@ -98,7 +98,7 @@
       <a href="mailto:mimcphee@uwaterloo.ca">mimcphee@uwaterloo.ca</a>
       <a href="https://github.com/michaelmcphee">GitHub</a>
       <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>
-      <a href="../../assets/pdfs/resume.pdf">Resume</a>
+      <a href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
     </nav>
   </div>
 </footer>

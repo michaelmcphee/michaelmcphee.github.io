@@ -7,7 +7,7 @@
   <meta name="description" content="Michael McPhee, Mechatronics Engineering student (AI option) at the University of Waterloo. Projects in controls, robotics and machine learning.">
   <meta property="og:title" content="Michael McPhee · Mechatronics Engineering">
   <meta property="og:description" content="Projects in controls, robotics and machine learning.">
-  <meta property="og:image" content="https://michaelmcphee.github.io/projects/stewart-platform/thumb.jpg">
+  <meta property="og:image" content="https://michaelmcphee.github.io/projects/ball-and-beam/thumb.jpg">
   <meta property="og:url" content="https://michaelmcphee.github.io/">
   <link rel="icon" href="assets/images/favicon/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon/favicon-32x32.png">
@@ -23,7 +23,7 @@
   <div class="container">
     <a class="brand" href="./">Michael McPhee</a>
     <nav class="site-nav" aria-label="Links">
-      <a href="assets/pdfs/resume.pdf">Resume</a>
+      <a href="assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
       <a href="https://github.com/michaelmcphee">GitHub</a>
       <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>
       <a href="mailto:mimcphee@uwaterloo.ca">Email</a>
@@ -39,15 +39,15 @@
       <div>
         <p class="label">Mechatronics Engineering · AI Option · University of Waterloo</p>
         <h1>Michael McPhee</h1>
-        <p class="lede">I'm a fourth-year Mechatronics Engineering student at the University of Waterloo, in the Artificial Intelligence option. I work on controls, robotics and machine learning: modelling systems, designing controllers and estimators, and getting them running on real hardware.</p>
+        <p class="lede">I'm a fourth-year Mechatronics Engineering student at the University of Waterloo, in the Artificial Intelligence option. I'm interested in controls, robotics and machine learning.</p>
         <ul class="hero-facts">
           <li>92% cumulative average</li>
           <li>Graduating April 2027</li>
           <li>Most recently at MDA Space</li>
         </ul>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="assets/pdfs/resume.pdf">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
+          <a class="btn btn-primary" href="assets/pdfs/resume.pdf" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
             Resume (PDF)
           </a>
           <a class="btn" href="mailto:mimcphee@uwaterloo.ca">
@@ -60,43 +60,22 @@
     </div>
   </section>
 
-  <!-- ===== Projects ===== -->
+  <!-- ===== Projects (newest first; same order as the Next links on each project page) ===== -->
   <section class="section">
     <div class="container">
       <div class="section-head">
         <h2>Projects</h2>
-        <p>Course and co-op work, newest first. Each one links to a full write-up.</p>
       </div>
 
       <div class="project-grid">
 
-        <a class="card" href="projects/turtlebot-navigation/">
-          <div class="card-media"><img src="projects/turtlebot-navigation/thumb.jpg" alt="A* path planned through a mapped room in RViz" loading="lazy"></div>
-          <div class="card-body">
-            <span class="label">MTE 544 · Fall 2026</span>
-            <h3>Autonomous Navigation on a TurtleBot 4</h3>
-            <p>A ROS 2 navigation stack built layer by layer: PID and trajectory control, an extended Kalman filter for localization, and A* path planning on a cost map.</p>
-            <ul class="tags"><li class="tag">Python</li><li class="tag">ROS 2</li><li class="tag">EKF</li><li class="tag">A*</li><li class="tag">PID</li></ul>
-          </div>
-        </a>
-
         <a class="card" href="projects/ball-and-beam/">
-          <div class="card-media"><img src="projects/ball-and-beam/thumb.jpg" alt="Ball position tracking a square-wave setpoint" loading="lazy"></div>
+          <div class="card-media"><img src="projects/ball-and-beam/thumb.jpg" alt="Ball-and-beam rig next to a laptop plotting the ball position live" loading="lazy"></div>
           <div class="card-body">
             <span class="label">MTE 484 · Fall 2026</span>
             <h3>Ball and Beam Balancer</h3>
             <p>System identification, a pole-placement inner loop and a cascaded outer loop with stiction compensation, running at 1&nbsp;kHz on an Arduino.</p>
             <ul class="tags"><li class="tag">Control design</li><li class="tag">System ID</li><li class="tag">MATLAB / Simulink</li><li class="tag">Arduino</li></ul>
-          </div>
-        </a>
-
-        <a class="card" href="projects/stewart-platform/">
-          <div class="card-media"><img src="projects/stewart-platform/thumb.jpg" alt="SolidWorks render of the 3-RRS Stewart platform" loading="lazy"></div>
-          <div class="card-body">
-            <span class="label">MTE 380 · Fall 2025</span>
-            <h3>Ball-Balancing Stewart Platform</h3>
-            <p>Vision-based PID control of a 3-RRS parallel platform, AprilTag self-calibration that cut calibration error by 77%, and a ball-joint-free leg redesign.</p>
-            <ul class="tags"><li class="tag">PID</li><li class="tag">OpenCV</li><li class="tag">AprilTags</li><li class="tag">SolidWorks</li><li class="tag">Kinematics</li></ul>
           </div>
         </a>
 
@@ -112,8 +91,28 @@
           <div class="card-body">
             <span class="label">ECE 457B · Fall 2026</span>
             <h3>Machine Learning, From Scratch</h3>
-            <p>KNN and decision trees written by hand, honest evaluation on a 1%-positive dataset, and a small GPT-style transformer trained on <em>Frankenstein</em>.</p>
+            <p>KNN and decision trees written by hand, model evaluation on a heavily imbalanced dataset, and a small GPT-style transformer trained on <em>Frankenstein</em>.</p>
             <ul class="tags"><li class="tag">PyTorch</li><li class="tag">Transformers</li><li class="tag">scikit-learn</li><li class="tag">NumPy</li></ul>
+          </div>
+        </a>
+
+        <a class="card" href="projects/turtlebot-navigation/">
+          <div class="card-media"><img src="projects/turtlebot-navigation/thumb.jpg" alt="TurtleBot 4 driving past a traffic cone in the lab course" loading="lazy"></div>
+          <div class="card-body">
+            <span class="label">MTE 544 · Fall 2026</span>
+            <h3>Autonomous Navigation on a TurtleBot 4</h3>
+            <p>A ROS 2 navigation stack built up over four labs: PID and trajectory control, an extended Kalman filter for localization, and A* path planning on a cost map.</p>
+            <ul class="tags"><li class="tag">Python</li><li class="tag">ROS 2</li><li class="tag">EKF</li><li class="tag">A*</li><li class="tag">PID</li></ul>
+          </div>
+        </a>
+
+        <a class="card" href="projects/stewart-platform/">
+          <div class="card-media"><img src="projects/stewart-platform/thumb.jpg" alt="SolidWorks render of the 3-RRS Stewart platform" loading="lazy"></div>
+          <div class="card-body">
+            <span class="label">MTE 380 · Fall 2025</span>
+            <h3>Stewart Platform Joint Redesign</h3>
+            <p>SolidWorks designs and motion studies of ball-joint alternatives for a ball-balancing 3-RRS platform, checked against a mobility count.</p>
+            <ul class="tags"><li class="tag">SolidWorks</li><li class="tag">Motion study</li><li class="tag">Kinematics</li><li class="tag">Mechanism design</li></ul>
           </div>
         </a>
 
@@ -127,6 +126,25 @@
           </div>
         </a>
 
+        <a class="card" href="projects/stm32-rtos/">
+          <div class="card-media terminal" role="img" aria-label="ARM assembly for the context switch">
+            <div class="dim">@ context switch, runs in PendSV</div>
+            <div>PendSV_Handler:</div>
+            <div>&nbsp;&nbsp;MRS&nbsp;&nbsp;&nbsp;R0, PSP</div>
+            <div>&nbsp;&nbsp;STMDB&nbsp;R0!, {R4-R11}</div>
+            <div>&nbsp;&nbsp;BL&nbsp;&nbsp;&nbsp;&nbsp;<span class="ok">osSched</span></div>
+            <div>&nbsp;&nbsp;MRS&nbsp;&nbsp;&nbsp;R0, PSP</div>
+            <div>&nbsp;&nbsp;LDMIA&nbsp;R0!, {R4-R11}</div>
+            <div>&nbsp;&nbsp;MSR&nbsp;&nbsp;&nbsp;PSP, R0</div>
+          </div>
+          <div class="card-body">
+            <span class="label">MTE 241 · Spring 2024</span>
+            <h3>Multithreaded RTOS on an STM32</h3>
+            <p>A small real-time kernel in C and ARM assembly: thread creation, context switching and preemptive round-robin scheduling with per-thread time slices.</p>
+            <ul class="tags"><li class="tag">C</li><li class="tag">ARM assembly</li><li class="tag">STM32</li><li class="tag">RTOS</li></ul>
+          </div>
+        </a>
+
         <a class="card" href="projects/digital-caliper/">
           <div class="card-media"><img src="projects/digital-caliper/thumb.jpg" alt="3D-printed rack-and-pinion caliper" loading="lazy"></div>
           <div class="card-body">
@@ -134,6 +152,16 @@
             <h3>Potentiometer-Based Digital Caliper</h3>
             <p>A displacement sensor built from first principles: a 3D-printed rack and pinion turns a potentiometer, calibrated against gauge blocks to ±0.13 in.</p>
             <ul class="tags"><li class="tag">SolidWorks</li><li class="tag">3D printing</li><li class="tag">Arduino</li><li class="tag">Calibration</li></ul>
+          </div>
+        </a>
+
+        <a class="card" href="projects/typing-gantry/">
+          <div class="card-media"><img src="projects/typing-gantry/thumb.jpg" alt="LEGO EV3 gantry mounted over a computer keyboard" loading="lazy"></div>
+          <div class="card-body">
+            <span class="label">MTE 100 · Fall 2022</span>
+            <h3>Keyboard-Typing Gantry</h3>
+            <p>A LEGO EV3 gantry that types on a real keyboard, turning sensor triggers into text messages with 99.66% keystroke accuracy.</p>
+            <ul class="tags"><li class="tag">RobotC</li><li class="tag">LEGO EV3</li><li class="tag">Sensors</li><li class="tag">Mechanical design</li></ul>
           </div>
         </a>
 
@@ -220,21 +248,21 @@
     <div class="container">
       <div class="section-head">
         <h2>Outside of engineering</h2>
-        <p>I act in short films made by a friend who writes and directs (Red Room Productions).</p>
+        <p>I've acted in a few short films written and directed by a friend (Red Room Productions).</p>
       </div>
 
       <div class="films">
-        <a class="film" href="https://www.youtube.com/watch?v=Qz7eqj6hZqw&amp;t=1124s">
+        <a class="film" href="https://www.youtube.com/watch?v=Qz7eqj6hZqw&amp;t=1124s" target="_blank" rel="noopener">
           <div class="film-thumb"><img src="https://i.ytimg.com/vi/Qz7eqj6hZqw/hqdefault.jpg" alt="" loading="lazy"></div>
           <h3>Hitchhike</h3>
           <p>Short film · my scene starts at 18:44</p>
         </a>
-        <a class="film" href="https://www.youtube.com/watch?v=yJsz8AtgnhY">
+        <a class="film" href="https://www.youtube.com/watch?v=yJsz8AtgnhY" target="_blank" rel="noopener">
           <div class="film-thumb"><img src="https://i.ytimg.com/vi/yJsz8AtgnhY/hqdefault.jpg" alt="" loading="lazy"></div>
           <h3>Harvest</h3>
           <p>Short film</p>
         </a>
-        <a class="film" href="https://www.youtube.com/watch?v=bakMYyi4cUs">
+        <a class="film" href="https://www.youtube.com/watch?v=bakMYyi4cUs" target="_blank" rel="noopener">
           <div class="film-thumb"><img src="https://i.ytimg.com/vi/bakMYyi4cUs/hqdefault.jpg" alt="" loading="lazy"></div>
           <h3>The Art of Dying</h3>
           <p>Teaser · full film coming soon</p>
@@ -258,7 +286,7 @@
       <a href="mailto:mimcphee@uwaterloo.ca">mimcphee@uwaterloo.ca</a>
       <a href="https://github.com/michaelmcphee">GitHub</a>
       <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>
-      <a href="assets/pdfs/resume.pdf">Resume</a>
+      <a href="assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
     </nav>
   </div>
 </footer>
