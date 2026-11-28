@@ -56,7 +56,7 @@ freal day, when other you nor only repayer esaw fringed me where words and some 
 all, my men broatoring, despair among had obligen.</span></pre>
 
   <h2>A small GPT, trained on <em>Frankenstein</em></h2>
-  <p>The last assignment built up to a decoder-only transformer, the architecture behind GPT. I first implemented its pieces one at a time: token embeddings, scaled dot-product self-attention, multi-head attention, and cross-attention. Then I assembled them into a character-level language model in PyTorch: token and position embeddings, four transformer blocks (masked multi-head self-attention and a feed-forward layer, each with layer norm and a residual connection), and a final layer that predicts the next character.</p>
+  <p>The last assignment built up to a decoder-only transformer, the architecture behind GPT. Its pieces were first implemented one at a time: token embeddings, scaled dot-product self-attention, multi-head attention, and cross-attention. These were then assembled into a character-level language model in PyTorch: token and position embeddings, four transformer blocks (masked multi-head self-attention and a feed-forward layer, each with layer norm and a residual connection), and a final layer that predicts the next character.</p>
   <ul>
     <li><strong>Data:</strong> the full text of <em>Frankenstein</em>, 438,841 characters with a 93-character vocabulary, split 80/20 into training and validation.</li>
     <li><strong>Model:</strong> 4 layers, 4 attention heads, 256-dimensional embeddings, a 256-character context window, dropout 0.2.</li>
@@ -79,19 +79,19 @@ all, my men broatoring, despair among had obligen.</span></pre>
   <p>The starting loss of 4.55 is what uniform guessing over 93 characters gives (ln 93 ≈ 4.53). Validation loss bottoms out near step 2,000 while training loss keeps falling, so the model starts memorizing the book after that point. Keeping the step-2,000 weights (early stopping) or adding more dropout would be the next things to try. The sample above has the shape of 19th-century prose (punctuation, capitalization, archaic phrasing) without much meaning, which is about what a model this size can learn from one book.</p>
 
   <h2>Nearest neighbours and decision trees by hand</h2>
-  <p>In the first assignment, I implemented k-nearest neighbours with Euclidean and cosine distance from scratch and compared it with scikit-learn's version on a subset of the Pima Indians Diabetes dataset (glucose, BMI, and age), sweeping <code>k</code> and the train/validation/test split.</p>
+  <p>The first assignment implemented k-nearest neighbours with Euclidean and cosine distance from scratch and compared it with scikit-learn's version on a subset of the Pima Indians Diabetes dataset (glucose, BMI, and age), sweeping <code>k</code> and the train/validation/test split.</p>
   <figure>
     <img src="knn-validation-error.png" alt="Validation error against k for three data splits and two distance metrics" loading="lazy">
     <figcaption>Validation error vs <code>k</code> for each split and distance metric. Euclidean distance beats cosine on this data, and larger <code>k</code> generally helps.</figcaption>
   </figure>
-  <p>For decision trees, I computed entropy, Gini impurity, and information gain by hand, then compared trees built with each split criterion on the Titanic dataset. The same assignment covered convexity and the curse of dimensionality: as dimension grows, the distances between random points bunch together, which is why distance-based methods like KNN struggle there.</p>
+  <p>For decision trees, entropy, Gini impurity, and information gain were computed by hand, then trees were compared built with each split criterion on the Titanic dataset. The same assignment covered convexity and the curse of dimensionality: as dimension grows, the distances between random points bunch together, which is why distance-based methods like KNN struggle there.</p>
   <figure class="wide">
     <img src="decision-tree.png" alt="A depth-3 decision tree predicting Titanic survival" loading="lazy">
     <figcaption>A depth-3 tree using entropy as the split criterion, predicting survival on the Titanic.</figcaption>
   </figure>
 
   <h2>Imbalanced data and ensembles</h2>
-  <p>The second assignment used a dataset of 10,000 points where only 1% belong to the positive class, along with a few extreme outliers. Plain accuracy is almost meaningless here: a linear-regression classifier scored <strong>98.8% validation accuracy while catching zero positive cases</strong>. I judged every model by its confusion matrix and positive-class precision, recall, and F1 instead, then compared fixes:</p>
+  <p>The second assignment used a dataset of 10,000 points where only 1% belong to the positive class, along with a few extreme outliers. Plain accuracy is almost meaningless here: a linear-regression classifier scored <strong>98.8% validation accuracy while catching zero positive cases</strong>. Every model was judged by its confusion matrix and positive-class precision, recall, and F1 instead, and several fixes were compared:</p>
   <ul>
     <li><strong>Oversampling</strong> the rare class made KNN worse (F1 0.67 → 0.48) by adding false positives.</li>
     <li><strong>Undersampling</strong> the common class pushed KNN's recall to 100%, but precision fell to 10%.</li>

@@ -48,32 +48,32 @@
     <figcaption>The rig running the final controller, in real time. The ball steps between two setpoints while the laptop plots its position live.</figcaption>
   </figure>
 
-  <p>MTE 484 takes one rig from a blank model to a working controller over a series of labs. I worked with one partner: I did the modelling, the controller design, and all of the code; he wrote the reports.</p>
+  <p>MTE 484 takes one rig from a blank model to a working controller over a series of labs. Working with one partner, I was responsible for all of the modelling, controller design, and code; my partner wrote the reports.</p>
 
   <div class="stats">
-    <div class="stat"><strong>3.9%</strong><span>Overshoot (spec &lt; 45%)</span></div>
-    <div class="stat"><strong>2.1 s</strong><span>Settling time into the steady-state band (spec ≤ 8.5 s)</span></div>
-    <div class="stat"><strong>1.1 mm</strong><span>Steady-state error (spec ±6 mm at 0.10 m, ±10 mm at 0.25 m)</span></div>
+    <div class="stat"><strong>3.9%</strong><span>Overshoot</span><span class="req">Requirement: &lt; 45%</span></div>
+    <div class="stat"><strong>2.1 s</strong><span>Settling time</span><span class="req">Requirement: ≤ 8.5 s</span></div>
+    <div class="stat"><strong>1.1 mm</strong><span>Steady-state error</span><span class="req">Requirement: ±6 mm at 0.10 m, ±10 mm at 0.25 m</span></div>
   </div>
   <p class="stats-note">Worst case over four consecutive steps between 0.10 m and 0.25 m with the final controller, after the first two start-up steps.</p>
 
   <h2>The setup</h2>
   <p>The rig is a Quanser SRV02 servo with a ball-and-beam module. A DC motor turns a gear that tilts the beam, and a steel ball rolls along it. A potentiometer measures the gear angle and a sensor rail along the beam measures the ball's position. The only input is the motor voltage, limited to ±6 V.</p>
-  <p>I split the problem into two loops. An inner loop makes the gear angle follow a reference quickly, and an outer loop decides what gear angle is needed to move the ball. Both run on the Arduino every millisecond.</p>
+  <p>The problem is split into two loops. An inner loop makes the gear angle follow a reference quickly, and an outer loop decides what gear angle is needed to move the ball. Both run on the Arduino every millisecond.</p>
   <figure class="wide">
     <img src="block-diagram.png" alt="Block diagram of the discrete inner-loop controller; the motor, beam, and ball; and filtered sensor feedback" loading="lazy">
     <figcaption>The inner loop as implemented: discrete controller, safety cutoff, and stiction offsets on the Arduino; motor, beam, and ball dynamics on the right; filtered sensor readings fed back.</figcaption>
   </figure>
 
   <h2>System identification</h2>
-  <p>I modelled the motor and gearbox as a first-order system with an integrator and fit it to step responses measured at several voltages in both directions:</p>
+  <p>The motor and gearbox were modelled as a first-order system with an integrator and fit to step responses measured at several voltages in both directions:</p>
   <p class="eq">θ(s) / V(s) = (k₁/τ) / ( s (s + 1/τ) )<br>k₁ = −1.97 rad/s per V,&nbsp;&nbsp; τ = 23.9 ms</p>
-  <p>The potentiometer signal was noisy, so I added an exponential moving-average filter. Heavier filtering (α = 0.10) added enough lag to make the loop oscillate, and α = 0.25 was the compromise between noise and lag. I also calibrated both sensors with linear fits against known positions, and found the voltage needed to break the motor's stiction in each direction (+0.15 V and −0.18 V).</p>
+  <p>The potentiometer signal was noisy, so an exponential moving-average filter was added. Heavier filtering (α = 0.10) added enough lag to make the loop oscillate, and α = 0.25 was the compromise between noise and lag. Both sensors were calibrated with linear fits against known positions, and the voltage needed to break the motor's stiction was measured in each direction (+0.15 V and −0.18 V).</p>
 
   <h2>Inner loop: gear angle</h2>
-  <p>I designed a first-order controller by pole placement. Its zero cancels the plant's stable pole at <code>s = −1/τ</code>, which reduces the design to a second-order problem. Matching coefficients with the desired closed-loop poles at <code>s = −14 ± 9.5j</code> gives:</p>
+  <p>The inner controller is first order, designed by pole placement. Its zero cancels the plant's stable pole at <code>s = −1/τ</code>, which reduces the design to a second-order problem. Matching coefficients with the desired closed-loop poles at <code>s = −14 ± 9.5j</code> gives:</p>
   <p class="eq">C₁(s) = −3.46 (s + 41.9) / (s + 28)</p>
-  <p>The pole locations came from iterating in Simulink: moving them further left sped up the response but pushed the motor voltage past its 6 V limit. I discretized the controller with forward Euler at T = 1 ms and run it as a difference equation. On the real rig it settled in 0.25 s stepping up (0.27 s stepping down) with about 1% overshoot.</p>
+  <p>The pole locations came from iterating in Simulink: moving them further left sped up the response but pushed the motor voltage past its 6 V limit. The controller was discretized with forward Euler at T = 1 ms and runs as a difference equation. On the real rig it settled in 0.25 s stepping up (0.27 s stepping down) with about 1% overshoot.</p>
   <figure>
     <img src="inner-loop-experiment.png" alt="Gear angle step response between plus and minus 0.7 radians, and the motor voltage over time" loading="lazy">
     <figcaption>Measured gear angle stepping between ±0.7 rad (top) and the commanded motor voltage (bottom), which peaks right at the 6 V limit.</figcaption>
@@ -82,17 +82,17 @@
   <h2>Modelling the ball</h2>
   <p>For small angles, the ball's acceleration is proportional to the beam angle, which is itself proportional to the gear angle:</p>
   <p class="eq">ÿ = K₃ · θ<sub>beam</sub>,&nbsp;&nbsp; θ<sub>beam</sub> = k₂ · θ<sub>gear</sub>,&nbsp;&nbsp; k₂ = 0.0609</p>
-  <p>To find K₃, I held the gear at ±0.1, ±0.2 and ±0.3 rad, released the ball from the high end three times at each angle, and computed its acceleration from the logged position. Averaging the trials gave <strong>K₃ = −4.84 m/s² per radian</strong> of beam angle.</p>
+  <p>To find K₃, the gear was held at ±0.1, ±0.2, and ±0.3 rad, the ball was released from the high end three times at each angle, and its acceleration was computed from the logged position. Averaging the trials gave <strong>K₃ = −4.84 m/s² per radian</strong> of beam angle.</p>
   <figure class="wide">
     <img src="k3-trials.png" alt="Six plots of ball position after release at different gear angles, three trials each" loading="lazy">
     <figcaption>Ball position after release at six gear angles, three trials each. Each legend lists the K₃ estimated from that run.</figcaption>
   </figure>
 
   <h2>Outer loop: ball position</h2>
-  <p>With the inner loop much faster than the ball, the outer loop sees a double integrator, <code>Y(s)/Θ(s) ≈ k₂K₃ / s²</code>. I added an integrator for zero steady-state error and placed the five closed-loop poles at <code>s = −0.4 ± 0.13j</code> (ζ = 0.95), <code>−2.5</code>, <code>−5</code>, and <code>−10</code>. That gives a third-order controller, also discretized at 1 ms. The test: move the ball between 0.10 m and 0.25 m and settle within 2% in under 7 s.</p>
+  <p>With the inner loop much faster than the ball, the outer loop sees a double integrator, <code>Y(s)/Θ(s) ≈ k₂K₃ / s²</code>. An integrator was added for zero steady-state error, and the five closed-loop poles were placed at <code>s = −0.4 ± 0.13j</code> (ζ = 0.95), <code>−2.5</code>, <code>−5</code>, and <code>−10</code>. That gives a third-order controller, also discretized at 1 ms. The test: move the ball between 0.10 m and 0.25 m and settle within 2% in under 7 s.</p>
 
   <h2>Stiction compensation</h2>
-  <p>On the real rig the ball stalled a few millimetres short of each setpoint: friction between the ball and beam, plus the motor's own stiction, swallowed the small corrections the linear controller asked for. I added two fixes outside the linear controllers:</p>
+  <p>On the real rig the ball stalled a few millimetres short of each setpoint: friction between the ball and beam, plus the motor's own stiction, swallowed the small corrections the linear controller asked for. Two fixes were added outside the linear controllers:</p>
   <ul>
     <li><strong>Motor:</strong> direction-dependent voltage offsets (−0.05 V and +0.40 V with the beam attached) added to every command, so small corrections actually move the gear.</li>
     <li><strong>Ball:</strong> a constant beam-angle nudge toward the setpoint (0.08–0.10 rad of gear angle) that switches off once the ball is within 4–7 mm of the target.</li>
