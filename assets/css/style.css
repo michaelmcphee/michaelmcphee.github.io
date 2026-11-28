@@ -414,6 +414,7 @@ figcaption { font-size: 14px; line-height: 1.5; color: var(--text-3); margin-top
   margin-bottom: 6px;
 }
 .stat span { font-size: 14.5px; line-height: 1.45; color: var(--text-2); display: block; }
+.article .stats-note { font-size: 14px; line-height: 1.5; color: var(--text-3); margin-top: 10px; }
 
 /* Small "pipeline" diagram: boxes joined by arrows */
 

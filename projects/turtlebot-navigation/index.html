@@ -6,7 +6,7 @@
   <title>Autonomous Navigation on a TurtleBot 4 · Michael McPhee</title>
   <meta name="description" content="A ROS 2 navigation stack for a TurtleBot 4: PID and trajectory control, an extended Kalman filter for localization, and A* path planning on a cost map.">
   <meta property="og:title" content="Autonomous Navigation on a TurtleBot 4">
-  <meta property="og:description" content="PID and trajectory control, EKF localization and A* path planning in ROS 2.">
+  <meta property="og:description" content="PID and trajectory control, EKF localization, and A* path planning in ROS 2.">
   <meta property="og:image" content="https://michaelmcphee.github.io/projects/turtlebot-navigation/thumb.jpg">
   <link rel="icon" href="../../assets/images/favicon/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="../../assets/images/favicon/favicon-32x32.png">
@@ -62,14 +62,14 @@
   </ol>
 
   <h2>1 · Sensors and mapping</h2>
-  <p>The first lab was about getting data out of the robot: a ROS 2 node that subscribes to the IMU, wheel odometry and LiDAR topics and logs them while driving open-loop circles, spirals and straight lines. We also built the map used later for planning, by driving the robot around the room by hand while Nav2 assembled an occupancy grid from the LiDAR scans.</p>
+  <p>The first lab was about getting data out of the robot: a ROS 2 node that subscribes to the IMU, wheel odometry, and LiDAR topics and logs them while driving open-loop circles, spirals, and straight lines. We also built the map used later for planning, by driving the robot around the room by hand while Nav2 assembled an occupancy grid from the LiDAR scans.</p>
   <figure class="narrow">
     <img src="room-map.png" alt="Occupancy grid map of the lab room: white free space, black walls and obstacles" loading="lazy">
     <figcaption>Occupancy grid of the lab room built with Nav2. White is free space; black is walls and obstacles.</figcaption>
   </figure>
 
   <h2>2 · Closed-loop control</h2>
-  <p>Next came feedback. We tuned P, PD and PID controllers on the distance and heading error to a goal, with velocity limits matching the robot (0.31 m/s and 1.9 rad/s). Proportional gains came first. A derivative gain of 0.2 then damped the heading overshoot, and an integral gain of 0.2 removed the last bit of steady-state error.</p>
+  <p>Next came feedback. We tuned P, PD, and PID controllers on the distance and heading error to a goal, with velocity limits matching the robot (0.31 m/s and 1.9 rad/s). Proportional gains came first. A derivative gain of 0.2 then damped the heading overshoot, and an integral gain of 0.2 removed the last bit of steady-state error.</p>
   <p>We then turned the point controller into a trajectory follower. Each cycle it finds the closest waypoint on the path and steers toward one three points further along, so the robot flows along a curve instead of stopping at every point.</p>
   <figure class="wide">
     <div class="figure-row">

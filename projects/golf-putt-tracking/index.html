@@ -48,7 +48,7 @@
     <figcaption>High-speed side view of a putt, slowed down. The tracker fits a circle (blue) to the ball in every frame and follows the lines marked on it to measure spin.</figcaption>
   </figure>
 
-  <p>During my co-op term at Research Grade Sports in Harrogate, I worked on measuring golf putts: how fast the ball leaves the putter, how it spins, and how far it rolls.</p>
+  <p>During my co-op term at Research Grade Sports in Harrogate, England, I worked on measuring golf putts: how fast the ball leaves the putter, how it spins, and how far it rolls.</p>
 
   <h2>Speed and spin from video</h2>
   <p>A camera beside the putting green records each putt at a high frame rate. In every frame, a Hough circle transform finds the ball. The ball's known radius (21.35 mm) converts pixels to metres, so the centre's movement between frames gives the launch speed.</p>
@@ -59,12 +59,12 @@
   </figure>
 
   <h2>Predicting how far a putt rolls</h2>
-  <p>Once the ball is rolling, the green slows it down. I modelled it as a solid sphere rolling without slipping, with a rolling resistance proportional to its speed:</p>
-  <p class="eq">a = −(5/7) · g · ρ · v</p>
-  <p>The 5/7 comes from the ball's rotational inertia. I integrated the model in MATLAB with <code>ode45</code> and fit the single constant ρ with <code>fmincon</code> against 90 putts of 3 to 5 m on an indoor putting green, in three groups of launch speed. With ρ = 0.090 s/m, the model predicts where a putt stops to within about 0.3 m RMS. The misses aren't random, though: it overshoots the slowest putts and undershoots the fastest, so the green's resistance isn't purely proportional to speed.</p>
+  <p>Once the ball is rolling, the green slows it down. I modelled it as a solid sphere rolling without slipping, slowed by rolling resistance:</p>
+  <p class="eq">a = −(5/7) · g · (μ + ρ · v)</p>
+  <p>The 5/7 comes from the ball's rotational inertia. During the co-op, I used only the speed-proportional term (ρ), integrated the model in MATLAB with <code>ode45</code>, and fit it with <code>fmincon</code> against 90 putts of 3 to 5 m on an indoor putting green, in three groups of launch speed. That version missed by 0.32 m RMS and consistently overshot slow putts and undershot fast ones. Refitting later with a constant term (μ) as well fixed that pattern: with μ = 0.072 and ρ = 0.028 s/m, the model predicts where a putt stops to within 0.11 m RMS.</p>
   <figure>
-    <img src="putt-model.svg" alt="Scatter plot of roll distance against launch speed for 90 putts in three clusters around 2.1, 2.5 and 2.9 metres per second, with distances from about 2.6 to 5.4 metres. A straight model line runs through the middle of each cluster." loading="lazy">
-    <figcaption>Roll distance against launch speed for all 90 putts, with the fitted model. RMS error: 0.32 m.</figcaption>
+    <img src="putt-model.svg" alt="Scatter plot of roll distance against launch speed for 90 putts in three clusters around 2.1, 2.5 and 2.9 metres per second, with distances from about 2.6 to 5.4 metres. A gently curving model line runs through the middle of each cluster." loading="lazy">
+    <figcaption>Roll distance against launch speed for all 90 putts, with the fitted model. RMS error: 0.11 m.</figcaption>
   </figure>
 
   <div class="article-end">

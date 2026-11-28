@@ -51,21 +51,21 @@
   <p>The University of Waterloo Ideas Clinic runs hands-on engineering activities for students. During my term there, I built a rig that shows forced vibration: what a spring and mass do when their support is shaken at different frequencies.</p>
 
   <h2>How it works</h2>
-  <p>A DC motor at the base of the frame turns a short crank arm, which moves the top of the spring up and down through a pulley on the frame's crossbar. I designed the motor arm, motor bracket and pulley parts in SolidWorks.</p>
+  <p>A DC motor at the base of the frame turns a short crank arm, which moves the top of the spring up and down through a pulley on the frame's crossbar. I designed the motor arm, motor bracket, and pulley parts in SolidWorks.</p>
   <p>Two sensors measure the motion. An encoder on the motor gives the input displacement (the arm length times the sine of the crank angle), and an ultrasonic sensor measures where the mass is. An Arduino reads both and streams them over UART.</p>
 
   <h2>Live plotting in Python</h2>
   <p>I wrote a small Python app that reads the serial stream and plots the input and output displacement together as they happen, using pyserial and Matplotlib's animation API, with a Tkinter menu for picking the COM port. Ultrasonic readings occasionally glitch, so the app drops samples that are out of range or jump more than 5 cm from the last one. Plotting both traces together lets students compare the mass's motion with the input as the frequency changes.</p>
 
   <h2>Conveyor gearbox redesign</h2>
-  <p>I also redesigned the gearbox on one of the Clinic's conveyor demos in SolidWorks, with a new enclosure, lid and shafts, extending its runtime from under 10 minutes to continuous operation.</p>
+  <p>I also redesigned the gearbox on one of the Clinic's conveyor demos in SolidWorks, with a new enclosure, lid, and shafts, extending its runtime from under 10 minutes to continuous operation.</p>
   <figure class="wide">
     <div class="figure-row three">
       <img src="gearbox-assembly.jpg" alt="SolidWorks render of the gearbox assembly with its gears inside the enclosure" loading="lazy">
       <img src="gearbox-enclosure.jpg" alt="SolidWorks render of the gearbox enclosure" loading="lazy">
       <img src="gearbox-lid.jpg" alt="SolidWorks render of the gearbox lid" loading="lazy">
     </div>
-    <figcaption>The redesigned gearbox: full assembly, enclosure and lid.</figcaption>
+    <figcaption>The redesigned gearbox: full assembly, enclosure, and lid.</figcaption>
   </figure>
 
   <div class="links">
