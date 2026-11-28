@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ball and Beam Balancer · Michael McPhee</title>
-  <meta name="description" content="Modelling, identifying and controlling a motor-driven ball and beam with a cascaded digital controller running at 1 kHz on an Arduino.">
+  <meta name="description" content="Modelling and controlling a ball-and-beam rig: system identification, a cascaded digital controller at 1 kHz on an Arduino, and stiction compensation.">
   <meta property="og:title" content="Ball and Beam Balancer">
   <meta property="og:description" content="System identification, pole placement and stiction compensation on a real ball-and-beam rig.">
   <meta property="og:image" content="https://michaelmcphee.github.io/projects/ball-and-beam/thumb.jpg">
@@ -22,7 +22,7 @@
   <div class="container">
     <a class="brand" href="../../">Michael McPhee</a>
     <nav class="site-nav" aria-label="Links">
-      <a href="../../assets/pdfs/resume.pdf">Resume</a>
+      <a href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
       <a href="https://github.com/michaelmcphee">GitHub</a>
       <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>
       <a href="mailto:mimcphee@uwaterloo.ca">Email</a>
@@ -34,21 +34,23 @@
   <nav class="crumbs"><a class="label back" href="../../">← All projects</a></nav>
 
   <h1>Ball and Beam Balancer</h1>
-  <p class="subtitle">Modelling, identifying and controlling a motor-driven ball and beam: a cascaded digital controller running at 1&nbsp;kHz on an Arduino, plus fixes for the friction the linear model leaves out.</p>
+  <p class="subtitle">Modelling and controlling a ball-and-beam rig: system identification, a cascaded digital controller running at 1&nbsp;kHz on an Arduino, and stiction compensation.</p>
 
   <dl class="meta">
     <div><dt class="label">Course</dt><dd>MTE 484</dd></div>
     <div><dt class="label">Term</dt><dd>Fall 2026</dd></div>
-    <div><dt class="label">Team</dt><dd>2 students</dd></div>
+    <div><dt class="label">Role</dt><dd>Controls and all code</dd></div>
     <div><dt class="label">Tools</dt><dd>MATLAB, Simulink, Arduino C++</dd></div>
   </dl>
 
-  <!-- TODO (Michael): replace this plot with the video of the ball balancing, and update the numbers below with the final results. -->
   <figure class="wide hero-media">
-    <img src="final-response.png" alt="Measured ball position stepping between 0.10 m and 0.25 m and closely following the setpoint">
-    <figcaption>Measured ball position (blue) following a setpoint that steps between 0.10 m and 0.25 m (dashed), with stiction compensation on. Green lines mark the ±2% settling band.</figcaption>
+    <video src="balancing.mp4" poster="balancing.jpg" autoplay muted loop playsinline controls aria-label="The ball-and-beam rig moving the ball between setpoints while a laptop plots its position"></video>
+    <figcaption>The rig running the final controller, in real time. The ball steps between two setpoints while the laptop plots its position live.</figcaption>
   </figure>
 
+  <p>MTE 484 takes one rig from a blank model to a working controller over a series of labs. I worked with one partner: I did the modelling, controller design and all of the code, and he wrote the reports.</p>
+
+  <!-- TODO (Michael): update these numbers and add a Results section once the final lab is done. -->
   <div class="stats">
     <div class="stat"><strong>0.25 s</strong><span>Inner-loop settling time on the real rig (spec &lt; 0.4 s)</span></div>
     <div class="stat"><strong>0.93%</strong><span>Inner-loop overshoot (spec &lt; 5%)</span></div>
@@ -56,22 +58,22 @@
   </div>
 
   <h2>The setup</h2>
-  <p>A DC motor turns a gear that tilts a beam, and a ball rolls along the beam. A potentiometer measures the gear angle and a sensor rail along the beam measures the ball's position. The only input is the motor voltage, limited to ±6 V.</p>
-  <p>We split the problem into two loops. An inner loop makes the gear angle follow a reference quickly, and an outer loop decides what gear angle is needed to move the ball where we want it. Both run on the Arduino every millisecond.</p>
+  <p>The rig is a Quanser SRV02 servo with a ball-and-beam module. A DC motor turns a gear that tilts the beam, and a steel ball rolls along it. A potentiometer measures the gear angle and a sensor rail along the beam measures the ball's position. The only input is the motor voltage, limited to ±6 V.</p>
+  <p>I split the problem into two loops. An inner loop makes the gear angle follow a reference quickly, and an outer loop decides what gear angle is needed to move the ball. Both run on the Arduino every millisecond.</p>
   <figure class="wide">
     <img src="block-diagram.png" alt="Block diagram of the discrete inner-loop controller, motor, beam and ball, and filtered sensor feedback" loading="lazy">
     <figcaption>The inner loop as implemented: discrete controller, safety cutoff and stiction offsets on the Arduino; motor, beam and ball dynamics on the right; filtered sensor readings fed back.</figcaption>
   </figure>
 
   <h2>System identification</h2>
-  <p>We modelled the motor and gearbox as a first-order system with an integrator and fit it to measured step responses:</p>
+  <p>I modelled the motor and gearbox as a first-order system with an integrator and fit it to step responses measured at several voltages in both directions:</p>
   <p class="eq">θ(s) / V(s) = (k₁/τ) / ( s (s + 1/τ) )<br>k₁ = −1.97 rad/s per V,&nbsp;&nbsp; τ = 23.9 ms</p>
-  <p>We also calibrated both sensors with linear fits against known positions, smoothed the angle reading with an exponential moving average (α = 0.25), and measured the voltage needed to break the motor's stiction in each direction.</p>
+  <p>The potentiometer signal was noisy, so I added an exponential moving-average filter. Heavier filtering (α = 0.10) added enough lag to make the loop oscillate, and α = 0.25 was the compromise between noise and lag. I also calibrated both sensors with linear fits against known positions, and found the voltage needed to break the motor's stiction in each direction (+0.15 V and −0.18 V).</p>
 
   <h2>Inner loop: gear angle</h2>
-  <p>We designed a first-order controller by pole placement. Its zero cancels the plant's stable pole at <code>s = −1/τ</code>, which reduces the design to a second-order problem. Matching coefficients with the desired closed-loop poles at <code>s = −14 ± 9.5j</code> gives:</p>
+  <p>I designed a first-order controller by pole placement. Its zero cancels the plant's stable pole at <code>s = −1/τ</code>, which reduces the design to a second-order problem. Matching coefficients with the desired closed-loop poles at <code>s = −14 ± 9.5j</code> gives:</p>
   <p class="eq">C₁(s) = −3.46 (s + 41.9) / (s + 28)</p>
-  <p>The pole locations came from iterating in Simulink: moving them further left sped up the response but pushed the motor voltage past its 6 V limit. We discretized the controller with forward Euler at T = 1 ms and run it as a difference equation. On the real rig it settled in 0.25 s stepping up (0.27 s stepping down) with about 1% overshoot.</p>
+  <p>The pole locations came from iterating in Simulink: moving them further left sped up the response but pushed the motor voltage past its 6 V limit. I discretized the controller with forward Euler at T = 1 ms and run it as a difference equation. On the real rig it settled in 0.25 s stepping up (0.27 s stepping down) with about 1% overshoot.</p>
   <figure>
     <img src="inner-loop-experiment.png" alt="Gear angle step response between plus and minus 0.7 radians, and the motor voltage over time" loading="lazy">
     <figcaption>Measured gear angle stepping between ±0.7 rad (top) and the commanded motor voltage (bottom), which peaks right at the 6 V limit.</figcaption>
@@ -80,38 +82,47 @@
   <h2>Modelling the ball</h2>
   <p>For small angles, the ball's acceleration is proportional to the beam angle, which is itself proportional to the gear angle:</p>
   <p class="eq">ÿ = K₃ · θ<sub>beam</sub>,&nbsp;&nbsp; θ<sub>beam</sub> = k₂ · θ<sub>gear</sub>,&nbsp;&nbsp; k₂ = 0.0609</p>
-  <p>To find K₃, we held the gear at ±0.1, ±0.2 and ±0.3 rad, released the ball from the high end three times at each angle, and computed its acceleration from the logged position. Averaging the trials gave <strong>K₃ = −4.84 m/s² per radian</strong> of beam angle.</p>
+  <p>To find K₃, I held the gear at ±0.1, ±0.2 and ±0.3 rad, released the ball from the high end three times at each angle, and computed its acceleration from the logged position. Averaging the trials gave <strong>K₃ = −4.84 m/s² per radian</strong> of beam angle.</p>
   <figure class="wide">
     <img src="k3-trials.png" alt="Six plots of ball position after release at different gear angles, three trials each" loading="lazy">
     <figcaption>Ball position after release at six gear angles, three trials each. Each legend lists the K₃ estimated from that run.</figcaption>
   </figure>
 
   <h2>Outer loop: ball position</h2>
-  <p>With the inner loop much faster than the ball, the outer loop sees a double integrator, <code>Y(s)/Θ(s) ≈ k₂K₃ / s²</code>. We added an integrator for zero steady-state error and placed the five closed-loop poles at <code>s = −0.4 ± 0.13j</code> (ζ = 0.95), <code>−2.5</code>, <code>−5</code> and <code>−10</code>. That gives a third-order controller, also discretized at 1 ms. The test: move the ball between 0.10 m and 0.25 m and settle within 2% in under 7 s.</p>
+  <p>With the inner loop much faster than the ball, the outer loop sees a double integrator, <code>Y(s)/Θ(s) ≈ k₂K₃ / s²</code>. I added an integrator for zero steady-state error and placed the five closed-loop poles at <code>s = −0.4 ± 0.13j</code> (ζ = 0.95), <code>−2.5</code>, <code>−5</code> and <code>−10</code>. That gives a third-order controller, also discretized at 1 ms. The test: move the ball between 0.10 m and 0.25 m and settle within 2% in under 7 s.</p>
 
-  <h2>Fighting stiction</h2>
-  <p>On the real rig the ball would stall a few millimetres short of the setpoint. Static friction between the ball and beam, plus the motor's own stiction, ate the small corrections the linear controller asked for. We added two fixes outside the linear controllers:</p>
+  <h2>Stiction compensation</h2>
+  <p>On the real rig the ball stalled a few millimetres short of each setpoint: friction between the ball and beam, plus the motor's own stiction, swallowed the small corrections the linear controller asked for. I added two fixes outside the linear controllers:</p>
   <ul>
-    <li><strong>Motor:</strong> direction-dependent voltage offsets (−0.05 V and +0.40 V) added to every command, so small corrections actually move the gear.</li>
+    <li><strong>Motor:</strong> direction-dependent voltage offsets (−0.05 V and +0.40 V with the beam attached) added to every command, so small corrections actually move the gear.</li>
     <li><strong>Ball:</strong> a constant beam-angle nudge toward the setpoint (0.08–0.10 rad of gear angle) that switches off once the ball is within 4–7 mm of the target.</li>
   </ul>
   <figure class="wide">
-    <img src="no-stiction-comp.png" alt="Ball position response without stiction compensation, settling a few millimetres away from each setpoint" loading="lazy">
-    <figcaption>The same test without the ball-stiction nudge. The ball creeps toward each setpoint and sticks a few millimetres away. Compare with the plot at the top.</figcaption>
+    <div class="figure-row">
+      <img src="no-stiction-comp.png" alt="Ball position settling a few millimetres away from each setpoint" loading="lazy">
+      <img src="final-response.png" alt="Ball position settling inside the 2% band at each setpoint" loading="lazy">
+    </div>
+    <figcaption>Without the ball nudge (left), the ball sticks a few millimetres off each setpoint. With it (right), it settles inside the ±2% band (green).</figcaption>
   </figure>
-
-  <!-- TODO (Michael): add a "Results" section with the final performance numbers once the lab is done. -->
 
   <div class="links">
     <a class="btn" href="https://github.com/michaelmcphee/MTE484_LAB">
       <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       Code on GitHub
     </a>
+    <a class="btn" href="MTE484-Lab1-Report.pdf" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+      Lab 1 report (PDF)
+    </a>
+    <a class="btn" href="MTE484-Lab2-Report.pdf" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+      Lab 2 report (PDF)
+    </a>
   </div>
 
   <div class="article-end">
-    <a class="label" href="../turtlebot-navigation/">← Autonomous Navigation</a>
-    <a class="label" href="../stewart-platform/">Next: Stewart Platform →</a>
+    <a class="label" href="../../">← All projects</a>
+    <a class="label" href="../machine-learning/">Next: Machine Learning →</a>
   </div>
 </main>
 
@@ -122,7 +133,7 @@
       <a href="mailto:mimcphee@uwaterloo.ca">mimcphee@uwaterloo.ca</a>
       <a href="https://github.com/michaelmcphee">GitHub</a>
       <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>
-      <a href="../../assets/pdfs/resume.pdf">Resume</a>
+      <a href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
     </nav>
   </div>
 </footer>

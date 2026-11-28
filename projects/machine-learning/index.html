@@ -6,7 +6,7 @@
   <title>Machine Learning, From Scratch · Michael McPhee</title>
   <meta name="description" content="ECE 457B coursework: KNN and decision trees by hand, evaluation on a 1%-positive dataset, and a character-level GPT trained on Frankenstein.">
   <meta property="og:title" content="Machine Learning, From Scratch">
-  <meta property="og:description" content="Classic algorithms by hand, honest evaluation on imbalanced data, and a small GPT trained on Frankenstein.">
+  <meta property="og:description" content="Classic algorithms by hand, evaluation on imbalanced data, and a small GPT trained on Frankenstein.">
   <meta property="og:image" content="https://michaelmcphee.github.io/projects/machine-learning/knn-validation-error.png">
   <link rel="icon" href="../../assets/images/favicon/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="../../assets/images/favicon/favicon-32x32.png">
@@ -22,7 +22,7 @@
   <div class="container">
     <a class="brand" href="../../">Michael McPhee</a>
     <nav class="site-nav" aria-label="Links">
-      <a href="../../assets/pdfs/resume.pdf">Resume</a>
+      <a href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
       <a href="https://github.com/michaelmcphee">GitHub</a>
       <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>
       <a href="mailto:mimcphee@uwaterloo.ca">Email</a>
@@ -34,7 +34,7 @@
   <nav class="crumbs"><a class="label back" href="../../">← All projects</a></nav>
 
   <h1>Machine Learning, From Scratch</h1>
-  <p class="subtitle">Coursework for ECE 457B (Machine Learning): classic algorithms written by hand, honest evaluation on a messy, imbalanced dataset, and a small GPT-style transformer trained on <em>Frankenstein</em>.</p>
+  <p class="subtitle">Assignments for ECE 457B (Machine Learning): KNN and decision trees written by hand, model evaluation on an imbalanced dataset, and a small GPT-style transformer trained on <em>Frankenstein</em>.</p>
 
   <dl class="meta">
     <div><dt class="label">Course</dt><dd>ECE 457B</dd></div>
@@ -79,7 +79,7 @@ all, my men broatoring, despair among had obligen.</span></pre>
   <p>The starting loss of 4.55 is what uniform guessing over 93 characters gives (ln 93 ≈ 4.53). Validation loss bottoms out near step 2,000 while training loss keeps falling, so the model starts memorizing the book after that point. Keeping the step-2,000 weights (early stopping) or adding more dropout would be the next things to try. The sample above has the shape of 19th-century prose (punctuation, capitalization, archaic phrasing) without much meaning, which is about what a model this size can learn from one book.</p>
 
   <h2>Nearest neighbours and decision trees by hand</h2>
-  <p>The first assignment started from the basics. I implemented k-nearest neighbours with Euclidean and cosine distance from scratch and compared it with scikit-learn's version on a subset of the Pima Indians Diabetes dataset (glucose, BMI and age), sweeping <code>k</code> and the train/validation/test split.</p>
+  <p>In the first assignment, I implemented k-nearest neighbours with Euclidean and cosine distance from scratch and compared it with scikit-learn's version on a subset of the Pima Indians Diabetes dataset (glucose, BMI and age), sweeping <code>k</code> and the train/validation/test split.</p>
   <figure>
     <img src="knn-validation-error.png" alt="Validation error against k for three data splits and two distance metrics" loading="lazy">
     <figcaption>Validation error vs <code>k</code> for each split and distance metric. Euclidean distance beats cosine on this data, and larger <code>k</code> generally helps.</figcaption>
@@ -90,7 +90,7 @@ all, my men broatoring, despair among had obligen.</span></pre>
     <figcaption>A depth-3 tree using entropy as the split criterion, predicting survival on the Titanic.</figcaption>
   </figure>
 
-  <h2>When 99% accuracy means nothing</h2>
+  <h2>Imbalanced data and ensembles</h2>
   <p>The second assignment used a dataset of 10,000 points where only 1% belong to the positive class, along with a few extreme outliers. Plain accuracy is almost meaningless here: a linear-regression classifier scored <strong>98.8% validation accuracy while catching zero positive cases</strong>. I judged every model by its confusion matrix and positive-class precision, recall and F1 instead, then compared fixes:</p>
   <ul>
     <li><strong>Oversampling</strong> the rare class made KNN worse (F1 0.67 → 0.48) by adding false positives.</li>
@@ -111,8 +111,8 @@ all, my men broatoring, despair among had obligen.</span></pre>
   </div>
 
   <div class="article-end">
-    <a class="label" href="../stewart-platform/">← Stewart Platform</a>
-    <a class="label" href="../kalman-filter-robot/">Next: Kalman Filter Robot →</a>
+    <a class="label" href="../ball-and-beam/">← Ball and Beam Balancer</a>
+    <a class="label" href="../turtlebot-navigation/">Next: Autonomous Navigation →</a>
   </div>
 </main>
 
@@ -123,7 +123,7 @@ all, my men broatoring, despair among had obligen.</span></pre>
       <a href="mailto:mimcphee@uwaterloo.ca">mimcphee@uwaterloo.ca</a>
       <a href="https://github.com/michaelmcphee">GitHub</a>
       <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>
-      <a href="../../assets/pdfs/resume.pdf">Resume</a>
+      <a href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
     </nav>
   </div>
 </footer>

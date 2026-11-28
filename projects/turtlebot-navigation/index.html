@@ -22,7 +22,7 @@
   <div class="container">
     <a class="brand" href="../../">Michael McPhee</a>
     <nav class="site-nav" aria-label="Links">
-      <a href="../../assets/pdfs/resume.pdf">Resume</a>
+      <a href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
       <a href="https://github.com/michaelmcphee">GitHub</a>
       <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>
       <a href="mailto:mimcphee@uwaterloo.ca">Email</a>
@@ -34,7 +34,7 @@
   <nav class="crumbs"><a class="label back" href="../../">← All projects</a></nav>
 
   <h1>Autonomous Navigation on a TurtleBot 4</h1>
-  <p class="subtitle">A ROS 2 navigation stack built over four labs, from reading sensors to planning and following collision-free paths. Developed in simulation, then run on a real TurtleBot 4.</p>
+  <p class="subtitle">A ROS 2 navigation stack built up over four labs, from reading sensors to planning and following collision-free paths. Developed in simulation, then run on a real TurtleBot 4.</p>
 
   <dl class="meta">
     <div><dt class="label">Course</dt><dd>MTE 544</dd></div>
@@ -43,16 +43,15 @@
     <div><dt class="label">Tools</dt><dd>Python, ROS 2, RViz</dd></div>
   </dl>
 
-  <!-- TODO (Michael): swap this figure for the video of the robot following a path, plus planned-vs-actual plots from the Lab 4 report. -->
   <figure class="wide hero-media">
     <div class="figure-row">
-      <img src="easy-path.jpg" alt="RViz view of a short A* path through the mapped room">
-      <img src="hard-path.jpg" alt="RViz view of a longer A* path that weaves between obstacles">
+      <video src="path-following.mp4" poster="path-following.jpg" autoplay muted loop playsinline controls aria-label="The TurtleBot driving through the lab course past walls and traffic cones"></video>
+      <img src="hard-path.jpg" alt="RViz view of an A* path weaving between obstacles in the room map">
     </div>
-    <figcaption>A* paths (green) planned through a map of the lab room for the lab's easy goal (left) and hard goal (right), shown in RViz.</figcaption>
+    <figcaption>Left: our TurtleBot following a planned path through the lab course (2× speed). Right: an A* path (green) planned through the room map, shown in RViz.</figcaption>
   </figure>
 
-  <p>The course builds a mobile robot's software one lab at a time, and each lab adds a module on top of the last. By the end, our TurtleBot 4 could take a goal on a map, plan a path around obstacles with A*, and follow it while estimating its own pose with an extended Kalman filter. Everything ran as Python ROS 2 nodes.</p>
+  <p>The course builds a mobile robot's software one lab at a time, and each lab adds a module on top of the last. By the end, our robot could take a goal on a map, plan a path around obstacles with A*, and follow it while estimating its own pose with an extended Kalman filter. Everything ran as Python ROS 2 nodes.</p>
 
   <ol class="pipeline wide" aria-label="How the modules connect">
     <li><strong>Map + goal</strong>Occupancy grid of the room</li>
@@ -62,11 +61,16 @@
     <li><strong>EKF</strong>Fuses odometry and IMU into the pose the controller uses</li>
   </ol>
 
-  <h2>1 · Reading the sensors</h2>
-  <p>The first lab was about getting data out of the robot. We wrote a ROS 2 node that subscribes to the IMU, wheel odometry and LiDAR topics and logs them, while publishing open-loop velocity commands for a circle, a spiral and an accelerating straight line. Running those motions showed how each sensor behaves and how quickly odometry drifts.</p>
+  <h2>1 · Sensors and mapping</h2>
+  <p>The first lab was about getting data out of the robot: a ROS 2 node that subscribes to the IMU, wheel odometry and LiDAR topics and logs them while driving open-loop circles, spirals and straight lines. We also built the map used later for planning, by driving the robot around the room by hand while Nav2 assembled an occupancy grid from the LiDAR scans.</p>
+  <figure class="narrow">
+    <img src="room-map.png" alt="Occupancy grid map of the lab room: white free space, black walls and obstacles" loading="lazy">
+    <figcaption>Occupancy grid of the lab room built with Nav2. White is free space; black is walls and obstacles.</figcaption>
+  </figure>
 
   <h2>2 · Closed-loop control</h2>
-  <p>Next came feedback. We implemented P, PD and PID controllers on the distance and heading error to a goal, with velocity limits matching the robot (0.31 m/s and 1.9 rad/s on the TurtleBot 4). We then turned the point controller into a trajectory follower: each cycle it finds the closest waypoint on the path and steers toward one three points further along, so the robot flows along a curve instead of stopping at every point.</p>
+  <p>Next came feedback. We tuned P, PD and PID controllers on the distance and heading error to a goal, with velocity limits matching the robot (0.31 m/s and 1.9 rad/s). Proportional gains came first. A derivative gain of 0.2 then damped the heading overshoot, and an integral gain of 0.2 removed the last bit of steady-state error.</p>
+  <p>We then turned the point controller into a trajectory follower. Each cycle it finds the closest waypoint on the path and steers toward one three points further along, so the robot flows along a curve instead of stopping at every point.</p>
   <figure class="wide">
     <div class="figure-row">
       <img src="trajectory-parabola.png" alt="Logged trajectory closely following a desired parabola" loading="lazy">
@@ -76,29 +80,41 @@
   </figure>
 
   <h2>3 · Localization with an extended Kalman filter</h2>
-  <p>Wheel odometry alone drifts, so we wrote an EKF that fuses it with the IMU. The filter tracks six states, <code>[x, y, θ, ω, v, v̇]</code>, and predicts forward with a unicycle model that assumes constant angular velocity and acceleration over each step. The measurement model predicts what the sensors should read: linear and angular velocity from odometry, plus the IMU's forward acceleration <code>v̇</code> and centripetal acceleration <code>v·ω</code>.</p>
-  <p>Both models are nonlinear, so the filter re-linearizes them every step using their Jacobians. We tuned the process noise <code>Q</code> and measurement noise <code>R</code> in simulation by comparing spiral runs, then tested the filter on the real robot.</p>
+  <p>Wheel odometry alone drifts, so the stack uses an EKF that fuses it with the IMU. The filter tracks six states, <code>[x, y, θ, ω, v, v̇]</code>, and predicts forward with a unicycle model that assumes constant angular velocity and acceleration over each step. The measurement model predicts what the sensors should read: linear and angular velocity from odometry, plus the IMU's forward acceleration <code>v̇</code> and centripetal acceleration <code>v·ω</code>. Both models are nonlinear, so the filter re-linearizes them every step using their Jacobians.</p>
+  <p>The noise covariances were set as <code>Q = q·I</code> and <code>R = r·I</code> and tuned on the robot. Lowering Q or raising R made the filter trust its motion model and smooth heavily. Raising Q or lowering R made it follow the sensors closely, which passed more noise into the velocity estimates.</p>
   <figure class="wide">
-    <img src="ekf-vs-odometry.png" alt="Top: odometry and Kalman filter paths for a spiral run. Bottom: every logged state over time" loading="lazy">
-    <figcaption>A spiral run on the real robot with a "kidnapped robot" disturbance partway through. Top: odometry (blue) vs the EKF estimate (orange). Bottom: every sensor reading and filter state; the IMU spikes around 6–8 s mark the disturbance, which the wheel odometry never sees.</figcaption>
+    <img src="ekf-tuning.png" alt="Six panels comparing odometry and EKF paths, estimated velocities, raw and filtered accelerations, and position estimates" loading="lazy">
+    <figcaption>Baseline run on the robot (Q = R = 0.5): odometry vs EKF path, estimated velocities, raw vs filtered IMU accelerations, and position estimates.</figcaption>
   </figure>
 
   <h2>4 · Path planning with A*</h2>
-  <p>To plan, we turned the occupancy grid into a cost map using a likelihood field: a cell's cost rises with a Gaussian (σ = 0.35 m) as it gets closer to a wall, and cells above a threshold are treated as obstacles. A* then searches the grid with a Euclidean or Manhattan heuristic. Each step's cost is its distance plus a weighted share of the cell's cost-map value, so the weight decides how much extra distance the robot accepts in exchange for clearance.</p>
+  <p>To plan, the occupancy grid becomes a cost map using a likelihood field: a cell's cost rises with a Gaussian (σ = 0.35 m) as it gets closer to a wall, and cells above a threshold are treated as obstacles. A* then searches the grid with a Euclidean or Manhattan heuristic. Each step's cost is its distance plus a weighted share of the cell's cost-map value, so the weight decides how much extra distance the robot accepts in exchange for clearance.</p>
   <p>The planner's cells are converted back to world coordinates and handed to the Lab 2 trajectory controller, with the Lab 3 EKF supplying the pose.</p>
 
-  <!-- TODO (Michael): add a "Results" section with planned vs actual path plots and tracking error from the Lab 4 report. -->
+  <!-- TODO (Michael): add planned vs actual path plots and tracking error from the Lab 4 report (due early December). -->
 
   <div class="links">
     <a class="btn" href="https://github.com/Aidan-Hynes/mte544-labs">
       <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       Code on GitHub (one branch per lab)
     </a>
+    <a class="btn" href="MTE544-Lab1-Report.pdf" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+      Lab 1 report
+    </a>
+    <a class="btn" href="MTE544-Lab2-Report.pdf" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+      Lab 2 report
+    </a>
+    <a class="btn" href="MTE544-Lab3-Report.pdf" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+      Lab 3 report
+    </a>
   </div>
 
   <div class="article-end">
-    <a class="label" href="../../">← All projects</a>
-    <a class="label" href="../ball-and-beam/">Next: Ball and Beam Balancer →</a>
+    <a class="label" href="../machine-learning/">← Machine Learning</a>
+    <a class="label" href="../stewart-platform/">Next: Stewart Platform →</a>
   </div>
 </main>
 
@@ -109,7 +125,7 @@
       <a href="mailto:mimcphee@uwaterloo.ca">mimcphee@uwaterloo.ca</a>
       <a href="https://github.com/michaelmcphee">GitHub</a>
       <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>
-      <a href="../../assets/pdfs/resume.pdf">Resume</a>
+      <a href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
     </nav>
   </div>
 </footer>

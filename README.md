@@ -27,6 +27,10 @@ python -m http.server 8000
 
 Then open <http://localhost:8000>. Refresh the page after editing a file.
 
+## Update the resume
+
+Replace `assets/pdfs/resume.pdf` with the new file, keeping the exact name `resume.pdf`, then commit and push. Every Resume link on the site points to that file.
+
 ## Add a project
 
 1. Copy an existing project folder (e.g. `projects/digital-caliper`) and rename it.

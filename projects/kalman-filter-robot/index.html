@@ -22,7 +22,7 @@
   <div class="container">
     <a class="brand" href="../../">Michael McPhee</a>
     <nav class="site-nav" aria-label="Links">
-      <a href="../../assets/pdfs/resume.pdf">Resume</a>
+      <a href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
       <a href="https://github.com/michaelmcphee">GitHub</a>
       <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>
       <a href="mailto:mimcphee@uwaterloo.ca">Email</a>
@@ -39,7 +39,7 @@
   <dl class="meta">
     <div><dt class="label">Where</dt><dd>Low Power Futures</dd></div>
     <div><dt class="label">When</dt><dd>May – Aug 2025</dd></div>
-    <div><dt class="label">Role</dt><dd>Co-op, robotics</dd></div>
+    <div><dt class="label">Role</dt><dd>Solo project</dd></div>
     <div><dt class="label">Tools</dt><dd>SolidWorks, Arduino, MATLAB</dd></div>
   </dl>
 
@@ -55,10 +55,19 @@
   </div>
 
   <h2>Mechanical design</h2>
-  <p>I designed the robot in SolidWorks around an aluminium-extrusion frame, with 3D-printed brackets for the motors, wheels and encoders. Electronics mount on a DIN rail, so boards can be moved, swapped or added without redesigning the chassis, which suits a test platform that will keep changing.</p>
+  <p>I designed the robot in SolidWorks around an aluminium-extrusion frame, with 3D-printed brackets for the motors, wheels and encoders. Electronics mount on a DIN rail, so boards can be moved, swapped or added without redesigning the chassis. Each wheel is driven by its own motor through a timing belt.</p>
   <figure>
     <img src="cad.jpg" alt="SolidWorks model of the robot frame with motors, wheels and electronics" loading="lazy">
     <figcaption>The SolidWorks model.</figcaption>
+  </figure>
+  <figure class="wide">
+    <div class="figure-row four">
+      <img src="build-drive.jpg" alt="Drive module: motor, 3D-printed bracket and wheel" loading="lazy">
+      <img src="build-belt.jpg" alt="Timing belt and pulley driving a wheel" loading="lazy">
+      <img src="build-battery.jpg" alt="3D-printed battery pack with a power switch and connectors" loading="lazy">
+      <img src="build-frame.jpg" alt="Aluminium frame with both drive modules and a DIN rail" loading="lazy">
+    </div>
+    <figcaption>Build photos: a drive module, the belt drive, the battery pack and the frame with both drive modules mounted.</figcaption>
   </figure>
 
   <h2>Electronics</h2>
@@ -81,8 +90,8 @@
   </figure>
 
   <div class="article-end">
-    <a class="label" href="../machine-learning/">← Machine Learning</a>
-    <a class="label" href="../digital-caliper/">Next: Digital Caliper →</a>
+    <a class="label" href="../stewart-platform/">← Stewart Platform</a>
+    <a class="label" href="../stm32-rtos/">Next: STM32 RTOS →</a>
   </div>
 </main>
 
@@ -93,7 +102,7 @@
       <a href="mailto:mimcphee@uwaterloo.ca">mimcphee@uwaterloo.ca</a>
       <a href="https://github.com/michaelmcphee">GitHub</a>
       <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>
-      <a href="../../assets/pdfs/resume.pdf">Resume</a>
+      <a href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
     </nav>
   </div>
 </footer>
