@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mass-Spring-Damper Teaching Rig · Michael McPhee</title>
-  <meta name="description" content="A vibration demo for engineering students: a motor shakes a spring and mass while an Arduino streams both motions to a live Python plot.">
+  <meta name="description" content="A hands-on demo of forced vibration: students change how fast the base of a spring-mass system is shaken and watch how the mass responds on a live plot.">
   <meta property="og:title" content="Mass-Spring-Damper Teaching Rig">
   <meta property="og:description" content="A vibration demo with live input and output plotting, plus a conveyor gearbox redesign.">
   <meta property="og:image" content="https://michaelmcphee.github.io/projects/vibration-rig/thumb.jpg">
@@ -34,7 +34,7 @@
   <nav class="crumbs"><a class="label back" href="../../">← All projects</a></nav>
 
   <h1>Mass-Spring-Damper Teaching Rig</h1>
-  <p class="subtitle">A vibration demo for engineering students: a motor shakes a spring and mass while an Arduino streams both motions to a live Python plot.</p>
+  <p class="subtitle">A hands-on demo of forced vibration: students change how fast the base of a spring-mass system is shaken and watch how the mass responds on a live plot.</p>
 
   <dl class="meta">
     <div><dt class="label">Where</dt><dd>UW Ideas Clinic</dd></div>
@@ -48,14 +48,14 @@
     <figcaption>Turning up the motor speed raises the driving frequency. The laptop plots the input (blue) and the mass's motion (red) live.</figcaption>
   </figure>
 
-  <p>The University of Waterloo Ideas Clinic runs hands-on engineering activities for students. During my term there, I built a rig that shows forced vibration: what a spring and mass do when their support is shaken at different frequencies.</p>
+  <p>The University of Waterloo Ideas Clinic runs hands-on engineering activities for students. During my term there, I designed and built this rig to demonstrate forced vibration: how a spring and mass respond when their support is shaken at different frequencies.</p>
 
   <h2>How it works</h2>
-  <p>A DC motor at the base of the frame turns a short crank arm, which moves the top of the spring up and down through a pulley on the frame's crossbar. I designed the motor arm, motor bracket, and pulley parts in SolidWorks.</p>
+  <p>A DC motor at the base of the frame turns a short crank arm, which moves the top of the spring up and down through a pulley on the frame's crossbar. The motor arm, motor bracket, and pulley parts were designed in SolidWorks.</p>
   <p>Two sensors measure the motion. An encoder on the motor gives the input displacement (the arm length times the sine of the crank angle), and an ultrasonic sensor measures where the mass is. An Arduino reads both and streams them over UART.</p>
 
   <h2>Live plotting in Python</h2>
-  <p>I wrote a small Python app that reads the serial stream and plots the input and output displacement together as they happen, using pyserial and Matplotlib's animation API, with a Tkinter menu for picking the COM port. Ultrasonic readings occasionally glitch, so the app drops samples that are out of range or jump more than 5 cm from the last one. Plotting both traces together lets students compare the mass's motion with the input as the frequency changes.</p>
+  <p>A Python app reads the serial stream and plots the input and output displacement together as they happen, using pyserial and Matplotlib's animation API, with a Tkinter menu for picking the COM port. Ultrasonic readings occasionally glitch, so the app drops samples that are out of range or jump more than 5 cm from the last one. Plotting both traces together lets students compare the mass's motion with the input as the frequency changes.</p>
 
   <h2>Conveyor gearbox redesign</h2>
   <p>I also redesigned the gearbox on one of the Clinic's conveyor demos in SolidWorks, with a new enclosure, lid, and shafts, extending its runtime from under 10 minutes to continuous operation.</p>

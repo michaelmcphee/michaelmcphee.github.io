@@ -48,14 +48,14 @@
     <figcaption>The robot from above: aluminium-extrusion frame, two drive motors, the battery pack, and electronics on a DIN rail.</figcaption>
   </figure>
 
-  <p>Low Power Futures wanted a small mobile robot to serve as a test platform for Kalman filtering, with the long-term goal of running the filter in real time on an FPGA. Over my four-month term I took the robot from CAD to a working, wired prototype and built the MATLAB models the filter needs.</p>
+  <p>Low Power Futures wanted a small mobile robot to serve as a test platform for Kalman filtering, with the long-term goal of running the filter in real time on an FPGA. As a solo project over a four-month term, I took the robot from CAD to a working, wired prototype and built the MATLAB models the filter needs.</p>
 
   <div class="note">
-    <p><strong>Where it ended:</strong> the hardware, firmware, and MATLAB filter were built and tested during my term, but the project wasn't finished when the term ended. The FPGA implementation was planned as a later phase.</p>
+    <p><strong>Where it ended:</strong> the hardware, firmware, and MATLAB filter were built and tested during the term, but the project wasn't finished when the term ended. The FPGA implementation was planned as a later phase.</p>
   </div>
 
   <h2>Mechanical design</h2>
-  <p>I designed the robot in SolidWorks around an aluminium-extrusion frame, with 3D-printed brackets for the motors, wheels, and encoders. Electronics mount on a DIN rail, so boards can be moved, swapped, or added without redesigning the chassis. Each wheel is driven by its own motor through a timing belt.</p>
+  <p>The robot is designed around an aluminium-extrusion frame, with 3D-printed brackets for the motors, wheels, and encoders. Electronics mount on a DIN rail, so boards can be moved, swapped, or added without redesigning the chassis. Each wheel is driven by its own motor through a timing belt.</p>
   <figure>
     <img src="cad.jpg" alt="SolidWorks model of the robot frame with motors, wheels, and electronics" loading="lazy">
     <figcaption>The SolidWorks model.</figcaption>
@@ -75,7 +75,7 @@
     <li><strong>Power:</strong> three 18650 Li-ion cells in series (about 12 V).</li>
     <li><strong>Motors:</strong> an L298N dual H-bridge driving both wheels with PWM.</li>
     <li><strong>Sensors:</strong> AS5048B magnetic encoders on the wheels, plus an IMU.</li>
-    <li><strong>Wiring:</strong> a custom I²C breakout board that distributes 3.3 V, ground, SDA, and SCL to every sensor. I wired and soldered the whole system.</li>
+    <li><strong>Wiring:</strong> a custom I²C breakout board that distributes 3.3 V, ground, SDA, and SCL to every sensor.</li>
   </ul>
   <figure class="narrow">
     <img src="robot.jpg" alt="The assembled robot on a carpeted floor" loading="lazy">
@@ -83,7 +83,7 @@
   </figure>
 
   <h2>Firmware and estimation</h2>
-  <p>The Arduino firmware handles motor control, sensor reads, and PID loops, which I used to check that the robot actually moves as commanded. In MATLAB, I modelled the robot's dynamics with the state <code>[x, y, θ, v, ω]</code> and built a Kalman filter on top of it. A system model propagates the state forward in time, and an observation model maps the encoder and IMU readings onto the states they measure.</p>
+  <p>The Arduino firmware handles motor control, sensor reads, and PID loops, used to check that the robot actually moves as commanded. In MATLAB, the robot's dynamics are modelled with the state <code>[x, y, θ, v, ω]</code>, with a Kalman filter built on top. A system model propagates the state forward in time, and an observation model maps the encoder and IMU readings onto the states they measure.</p>
   <figure>
     <img src="estimated-path.png" alt="Plot of a looping path estimated by the Kalman filter" loading="lazy">
     <figcaption>A path estimated by the MATLAB Kalman filter.</figcaption>

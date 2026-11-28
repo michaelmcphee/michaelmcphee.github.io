@@ -49,8 +49,8 @@
     <figcaption>Motion study of the platform with the final ball-joint-free legs.</figcaption>
   </figure>
 
-  <p>In MTE 380, our team of five built a 3-RRS Stewart platform that balances a ping pong ball: a webcam tracks the ball, and three servo-driven legs tilt a plate to keep it centred. Each leg has two revolute joints and a spherical (ball) joint where it meets the plate.</p>
-  <p>The course also asked each team to explore engineering questions about the platform. My part was whether the ball joints could be replaced: I designed the alternative joints in SolidWorks and made the motion studies that tested them. This was a design study for our report; the redesigned legs weren't built.</p>
+  <p>In MTE 380, a team of five built a 3-RRS Stewart platform that balances a ping pong ball: a webcam tracks the ball, and three servo-driven legs tilt a plate to keep it centred. Each leg has two revolute joints and a spherical (ball) joint where it meets the plate.</p>
+  <p>The course also asked each team to explore engineering questions about the platform. My part was whether the ball joints could be replaced: I designed the alternative joints in SolidWorks and created the motion studies that tested them. This was a design study for the report; the redesigned legs weren't built.</p>
 
   <h2>What the ball joints do</h2>
   <p>A mobility count shows why the ball joints matter. There are 7 moving links (3 cranks, 3 couplers, 1 plate), each with 6 DOF before constraints. Six revolute joints remove 5 DOF each and three ball joints remove 3 each:</p>
@@ -75,7 +75,7 @@
   </figure>
 
   <h2>Final design: universal joint plus a revolute</h2>
-  <p>The U-joint is only missing one rotation, so I added it back: a revolute joint directly below each U-joint, with all three rotation axes meeting at a single point. That intersection is what makes the assembly behave like a ball joint; if the axes didn't meet, the rotations would add unwanted translation. The extra piece adds a link per leg:</p>
+  <p>The U-joint is only missing one rotation, so the final design adds it back: a revolute joint directly below each U-joint, with all three rotation axes meeting at a single point. That intersection is what makes the assembly behave like a ball joint; if the axes didn't meet, the rotations would add unwanted translation. The extra piece adds a link per leg:</p>
   <p class="eq">10 × 6 − 9 × 5 − 3 × 4 = 3 DOF</p>
   <p>The motion study matched the original platform's tilt and leg paths. The trade-offs are more moving parts, tighter tolerances, and more places for wear and play, especially in 3D-printed parts.</p>
   <figure class="narrow">
@@ -88,16 +88,16 @@
   </figure>
 
   <h2>The rest of the project</h2>
-  <p>My teammates built the vision and control side. Their controller projected the ball's position onto each motor's axis and ran three independent PID loops, which avoided inverse kinematics entirely. Their AprilTag self-calibration replaced clicking on the camera image by hand and cut the worst-case calibration error from 6.89 mm to 1.60 mm.</p>
+  <p>Teammates built the vision and control side. Their controller projected the ball's position onto each motor's axis and ran three independent PID loops, which avoided inverse kinematics entirely. Their AprilTag self-calibration replaced clicking on the camera image by hand and cut the worst-case calibration error from 6.89 mm to 1.60 mm.</p>
   <figure class="narrow">
     <img src="calibration-view.jpg" alt="Overhead camera view of the platform with tags detected and motor axes drawn" loading="lazy">
     <figcaption>The team's AprilTag calibration view of the real platform.</figcaption>
   </figure>
-  <p>Before the Stewart platform, the first half of the course was a single-axis ball-and-beam. We designed our own base, beam, and servo coupler in SolidWorks around an MG995 servo and 3D-printed them.</p>
+  <p>Before the Stewart platform, the first half of the course was a single-axis ball-and-beam. The team designed its own base, beam, and servo coupler in SolidWorks around an MG995 servo and 3D-printed them.</p>
   <!-- TODO (Michael): add photos of the printed 1D balancer if a teammate has some. -->
   <figure>
     <video src="beam-balancer.mp4" poster="beam-balancer.jpg" autoplay muted loop playsinline preload="none" aria-label="SolidWorks animation of the 1D beam balancer tilting"></video>
-    <figcaption>SolidWorks assembly of our 1D beam balancer: the servo drives a coupler that tilts the beam.</figcaption>
+    <figcaption>SolidWorks assembly of the 1D beam balancer: the servo drives a coupler that tilts the beam.</figcaption>
   </figure>
 
   <div class="links">

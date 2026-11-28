@@ -12,10 +12,7 @@ assets/images/              Headshot and favicon
 projects/<name>/index.html  One folder per project: the page plus its images, videos and PDFs
 projects/<name>/thumb.jpg   The picture on the project's home-page card (16:10, ~960×600)
 404.html                    "Page not found" page
-.nojekyll                   Tells GitHub to serve the files as-is
 ```
-
-The `projects/mobile_robot_project`, `projects/ruler_project` and `projects/index.html` pages only redirect old links to their new addresses.
 
 ## Preview locally
 
