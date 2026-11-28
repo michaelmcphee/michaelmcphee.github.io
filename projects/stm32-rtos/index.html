@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Multithreaded RTOS on an STM32 · Michael McPhee</title>
-  <meta name="description" content="A small real-time kernel in C and ARM assembly for an STM32 Cortex-M4: thread creation, context switching and preemptive round-robin scheduling.">
+  <meta name="description" content="A small real-time kernel in C and ARM assembly for an STM32 Cortex-M4: thread creation, context switching, and preemptive round-robin scheduling.">
   <meta property="og:title" content="Multithreaded RTOS on an STM32">
-  <meta property="og:description" content="Thread creation, context switching and preemptive scheduling on a Cortex-M4, in C and ARM assembly.">
+  <meta property="og:description" content="Thread creation, context switching, and preemptive scheduling on a Cortex-M4, in C and ARM assembly.">
   <link rel="icon" href="../../assets/images/favicon/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="../../assets/images/favicon/favicon-32x32.png">
   <link rel="apple-touch-icon" href="../../assets/images/favicon/apple-touch-icon.png">
@@ -80,7 +80,7 @@ Thread 1: 15</span>
       </tbody>
     </table>
   </div>
-  <p>The thread's saved stack pointer, time slice and remaining run time live in a small control block, one per thread.</p>
+  <p>The thread's saved stack pointer, time slice, and remaining run time live in a small control block, one per thread.</p>
 
   <h2>Supervisor calls</h2>
   <p>Threads ask the kernel for things through the <code>SVC</code> instruction. The assembly handler checks bit 2 of the link register to see whether the caller was on the main or process stack, then passes the saved registers to a C handler. The C handler reads the SVC number straight out of the instruction, two bytes before the saved program counter.</p>
@@ -90,7 +90,7 @@ Thread 1: 15</span>
   </ul>
 
   <h2>Context switching</h2>
-  <p>The switch itself runs in the PendSV exception, set to the lowest priority so it doesn't preempt other interrupt handlers. The hardware already saves R0–R3, R12, LR, PC and xPSR on exception entry, so the handler only has to save R4–R11 onto the current thread's stack, let the scheduler pick the next thread, and restore that thread's R4–R11:</p>
+  <p>The switch itself runs in the PendSV exception, set to the lowest priority so it doesn't preempt other interrupt handlers. The hardware already saves R0–R3, R12, LR, PC, and xPSR on exception entry, so the handler only has to save R4–R11 onto the current thread's stack, let the scheduler pick the next thread, and restore that thread's R4–R11:</p>
 <pre class="terminal"><span class="dim">PendSV_Handler:</span>
     MRS   R0, PSP           <span class="dim">@ current thread's stack pointer</span>
     STMDB R0!, {R4-R11}     <span class="dim">@ save the registers hardware didn't</span>

@@ -6,7 +6,7 @@
   <title>Ball and Beam Balancer · Michael McPhee</title>
   <meta name="description" content="Modelling and controlling a ball-and-beam rig: system identification, a cascaded digital controller at 1 kHz on an Arduino, and stiction compensation.">
   <meta property="og:title" content="Ball and Beam Balancer">
-  <meta property="og:description" content="System identification, pole placement and stiction compensation on a real ball-and-beam rig.">
+  <meta property="og:description" content="System identification, pole placement, and stiction compensation on a real ball-and-beam rig.">
   <meta property="og:image" content="https://michaelmcphee.github.io/projects/ball-and-beam/thumb.jpg">
   <link rel="icon" href="../../assets/images/favicon/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="../../assets/images/favicon/favicon-32x32.png">
@@ -48,21 +48,21 @@
     <figcaption>The rig running the final controller, in real time. The ball steps between two setpoints while the laptop plots its position live.</figcaption>
   </figure>
 
-  <p>MTE 484 takes one rig from a blank model to a working controller over a series of labs. I worked with one partner: I did the modelling, controller design and all of the code, and he wrote the reports.</p>
+  <p>MTE 484 takes one rig from a blank model to a working controller over a series of labs. I worked with one partner: I did the modelling, the controller design, and all of the code; he wrote the reports.</p>
 
-  <!-- TODO (Michael): update these numbers and add a Results section once the final lab is done. -->
   <div class="stats">
-    <div class="stat"><strong>0.25 s</strong><span>Inner-loop settling time on the real rig (spec &lt; 0.4 s)</span></div>
-    <div class="stat"><strong>0.93%</strong><span>Inner-loop overshoot (spec &lt; 5%)</span></div>
-    <div class="stat"><strong>1 kHz</strong><span>Control loop rate, both loops on an Arduino</span></div>
+    <div class="stat"><strong>3.9%</strong><span>Overshoot (spec &lt; 45%)</span></div>
+    <div class="stat"><strong>2.1 s</strong><span>Settling time into the steady-state band (spec ≤ 8.5 s)</span></div>
+    <div class="stat"><strong>1.1 mm</strong><span>Steady-state error (spec ±6 mm at 0.10 m, ±10 mm at 0.25 m)</span></div>
   </div>
+  <p class="stats-note">Worst case over four consecutive steps between 0.10 m and 0.25 m with the final controller, after the first two start-up steps.</p>
 
   <h2>The setup</h2>
   <p>The rig is a Quanser SRV02 servo with a ball-and-beam module. A DC motor turns a gear that tilts the beam, and a steel ball rolls along it. A potentiometer measures the gear angle and a sensor rail along the beam measures the ball's position. The only input is the motor voltage, limited to ±6 V.</p>
   <p>I split the problem into two loops. An inner loop makes the gear angle follow a reference quickly, and an outer loop decides what gear angle is needed to move the ball. Both run on the Arduino every millisecond.</p>
   <figure class="wide">
-    <img src="block-diagram.png" alt="Block diagram of the discrete inner-loop controller, motor, beam and ball, and filtered sensor feedback" loading="lazy">
-    <figcaption>The inner loop as implemented: discrete controller, safety cutoff and stiction offsets on the Arduino; motor, beam and ball dynamics on the right; filtered sensor readings fed back.</figcaption>
+    <img src="block-diagram.png" alt="Block diagram of the discrete inner-loop controller; the motor, beam, and ball; and filtered sensor feedback" loading="lazy">
+    <figcaption>The inner loop as implemented: discrete controller, safety cutoff, and stiction offsets on the Arduino; motor, beam, and ball dynamics on the right; filtered sensor readings fed back.</figcaption>
   </figure>
 
   <h2>System identification</h2>
@@ -89,7 +89,7 @@
   </figure>
 
   <h2>Outer loop: ball position</h2>
-  <p>With the inner loop much faster than the ball, the outer loop sees a double integrator, <code>Y(s)/Θ(s) ≈ k₂K₃ / s²</code>. I added an integrator for zero steady-state error and placed the five closed-loop poles at <code>s = −0.4 ± 0.13j</code> (ζ = 0.95), <code>−2.5</code>, <code>−5</code> and <code>−10</code>. That gives a third-order controller, also discretized at 1 ms. The test: move the ball between 0.10 m and 0.25 m and settle within 2% in under 7 s.</p>
+  <p>With the inner loop much faster than the ball, the outer loop sees a double integrator, <code>Y(s)/Θ(s) ≈ k₂K₃ / s²</code>. I added an integrator for zero steady-state error and placed the five closed-loop poles at <code>s = −0.4 ± 0.13j</code> (ζ = 0.95), <code>−2.5</code>, <code>−5</code>, and <code>−10</code>. That gives a third-order controller, also discretized at 1 ms. The test: move the ball between 0.10 m and 0.25 m and settle within 2% in under 7 s.</p>
 
   <h2>Stiction compensation</h2>
   <p>On the real rig the ball stalled a few millimetres short of each setpoint: friction between the ball and beam, plus the motor's own stiction, swallowed the small corrections the linear controller asked for. I added two fixes outside the linear controllers:</p>
