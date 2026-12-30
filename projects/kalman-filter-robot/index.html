@@ -3,108 +3,130 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Differential-Drive Robot for Kalman Filtering · Michael McPhee</title>
-  <meta name="description" content="A co-op project at Low Power Futures: designing, building, and wiring a two-wheeled robot, and modelling it in MATLAB for Kalman filter localization.">
-  <meta property="og:title" content="Differential-Drive Robot for Kalman Filtering">
-  <meta property="og:description" content="Mechanical design, electronics, firmware, and a MATLAB Kalman filter for a two-wheeled robot.">
+  <title>Two-wheeled robot for Kalman filtering · Michael McPhee</title>
+  <meta name="description" content="A small robot for testing Kalman filters, designed, built, wired, programmed, and modelled in MATLAB in one co-op term.">
+  <meta property="og:title" content="Two-wheeled robot for Kalman filtering">
+  <meta property="og:description" content="A small robot for testing Kalman filters, designed, built, wired, programmed, and modelled in MATLAB in one co-op term.">
   <meta property="og:image" content="https://michaelmcphee.github.io/projects/kalman-filter-robot/thumb.jpg">
+  <meta property="og:url" content="https://michaelmcphee.github.io/projects/kalman-filter-robot/">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../../assets/images/favicon/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="../../assets/images/favicon/favicon-32x32.png">
   <link rel="apple-touch-icon" href="../../assets/images/favicon/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gidole&family=Libre+Franklin:wght@400;600&display=swap">
   <link rel="stylesheet" href="../../assets/css/style.css">
 </head>
 <body>
 
 <header class="site-header">
-  <div class="container">
+  <div class="wrap">
     <a class="brand" href="../../">Michael McPhee</a>
-    <nav class="site-nav" aria-label="Links">
-      <a href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
+    <nav class="site-links" aria-label="Links">
       <a href="https://github.com/michaelmcphee">GitHub</a>
       <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>
       <a href="mailto:mimcphee@uwaterloo.ca">Email</a>
+      <a class="button solid" href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
     </nav>
   </div>
 </header>
 
-<main class="article">
-  <nav class="crumbs"><a class="label back" href="../../">← All projects</a></nav>
+<main class="wrap article">
+  <h1>Two-wheeled robot for Kalman filtering</h1>
+  <p class="lead">A small robot for testing Kalman filters. It was designed, built, wired, programmed, and modelled in MATLAB in one co-op term.</p>
 
-  <h1>Differential-Drive Robot for Kalman Filtering</h1>
-  <p class="subtitle">A co-op project at Low Power Futures: designing, building, and wiring a two-wheeled robot, writing its firmware, and modelling it in MATLAB for Kalman filter localization.</p>
+  <figure class="hero crop">
+    <img src="robot-top.jpg" alt="Top view of the robot: aluminium frame, two motors, a battery pack, and wired electronics" width="1600" height="1200">
+    <figcaption>The robot from above, with two drive motors, a battery pack, and electronics on a DIN rail.</figcaption>
+  </figure>
 
   <dl class="meta">
-    <div><dt class="label">Where</dt><dd>Low Power Futures</dd></div>
-    <div><dt class="label">When</dt><dd>May – Aug 2025</dd></div>
-    <div><dt class="label">Role</dt><dd>Solo project</dd></div>
-    <div><dt class="label">Tools</dt><dd>SolidWorks, Arduino, MATLAB</dd></div>
+    <div><dt>Where</dt><dd>Low Power Futures</dd></div>
+    <div><dt>When</dt><dd>May to August 2025</dd></div>
+    <div><dt>Team</dt><dd>Solo project</dd></div>
+    <div><dt>Tools</dt><dd>SolidWorks, Arduino, MATLAB</dd></div>
   </dl>
 
-  <figure class="wide hero-media">
-    <img src="robot-top.jpg" alt="Top view of the robot: aluminium frame, two motors, a battery pack, and wired electronics">
-    <figcaption>The robot from above: aluminium-extrusion frame, two drive motors, the battery pack, and electronics on a DIN rail.</figcaption>
-  </figure>
+  <section class="part">
+    <h2>The job</h2>
+    <p>Low Power Futures wanted a small mobile robot as a test platform for Kalman filtering, with the long-term goal of running the filter in real time on an FPGA. I took it from CAD to a wired, working prototype and built the MATLAB models that the filter needs.</p>
+    <p>The hardware, the firmware, and the MATLAB filter were built and tested during the term. The FPGA version was planned as a later phase.</p>
+  </section>
 
-  <p>Low Power Futures wanted a small mobile robot to serve as a test platform for Kalman filtering, with the long-term goal of running the filter in real time on an FPGA. As a solo project over a four-month term, I took the robot from CAD to a working, wired prototype and built the MATLAB models the filter needs.</p>
+  <section class="part">
+    <h2>Mechanical design</h2>
+    <p>The frame is aluminium extrusion, with 3D-printed brackets for the motors, wheels, and encoders. The electronics sit on a DIN rail, so a board can be moved, swapped, or added without changing the frame. Each wheel has its own motor and timing belt.</p>
+    <figure>
+      <img src="cad.jpg" alt="SolidWorks model of the robot frame with motors, wheels, and electronics" width="848" height="623" loading="lazy">
+      <figcaption>The SolidWorks model.</figcaption>
+    </figure>
+    <figure class="wide">
+      <div class="row photos">
+        <img src="build-drive.jpg" alt="Drive module: motor, 3D-printed bracket, and wheel" width="700" height="700" loading="lazy">
+        <img src="build-belt.jpg" alt="Timing belt and pulley driving a wheel" width="700" height="700" loading="lazy">
+        <img src="build-battery.jpg" alt="3D-printed battery pack with a power switch and connectors" width="700" height="700" loading="lazy">
+        <img src="build-frame.jpg" alt="Aluminium frame with both drive modules and a DIN rail" width="700" height="700" loading="lazy">
+      </div>
+      <figcaption>A drive module, the belt drive, the battery pack, and the frame with both drive modules.</figcaption>
+    </figure>
+  </section>
 
-  <div class="note">
-    <p><strong>Where it ended:</strong> the hardware, firmware, and MATLAB filter were built and tested during the term, but the project wasn't finished when the term ended. The FPGA implementation was planned as a later phase.</p>
-  </div>
+  <section class="part">
+    <h2>Electronics</h2>
+    <ul>
+      <li>Three 18650 lithium-ion cells in series give about 12&nbsp;V.</li>
+      <li>An L298N dual H-bridge drives both motors with PWM.</li>
+      <li>AS5048B magnetic encoders measure the wheels, next to an IMU.</li>
+      <li>A custom I²C breakout board shares power and data between all of the sensors.</li>
+    </ul>
+    <figure class="narrow">
+      <img src="robot.jpg" alt="The assembled robot on a carpeted floor" width="1100" height="1467" loading="lazy">
+      <figcaption>The assembled robot.</figcaption>
+    </figure>
+  </section>
 
-  <h2>Mechanical design</h2>
-  <p>The robot is designed around an aluminium-extrusion frame, with 3D-printed brackets for the motors, wheels, and encoders. Electronics mount on a DIN rail, so boards can be moved, swapped, or added without redesigning the chassis. Each wheel is driven by its own motor through a timing belt.</p>
-  <figure>
-    <img src="cad.jpg" alt="SolidWorks model of the robot frame with motors, wheels, and electronics" loading="lazy">
-    <figcaption>The SolidWorks model.</figcaption>
-  </figure>
-  <figure class="wide">
-    <div class="figure-row four">
-      <img src="build-drive.jpg" alt="Drive module: motor, 3D-printed bracket, and wheel" loading="lazy">
-      <img src="build-belt.jpg" alt="Timing belt and pulley driving a wheel" loading="lazy">
-      <img src="build-battery.jpg" alt="3D-printed battery pack with a power switch and connectors" loading="lazy">
-      <img src="build-frame.jpg" alt="Aluminium frame with both drive modules and a DIN rail" loading="lazy">
-    </div>
-    <figcaption>Build photos: a drive module, the belt drive, the battery pack, and the frame with both drive modules mounted.</figcaption>
-  </figure>
+  <section class="part">
+    <h2>Firmware and filter</h2>
+    <p>The Arduino firmware reads the sensors and runs PID loops on the motors, to check that the robot moves as commanded.</p>
+    <p>In MATLAB, the robot is modelled with five states: position, heading, speed, and turn rate. A system model moves them forward in time, an observation model maps them to the readings of the encoders and the IMU, and the Kalman filter combines the two.</p>
+    <figure>
+      <img src="estimated-path.png" alt="Plot of a looping path estimated by the Kalman filter" width="840" height="630" loading="lazy">
+      <figcaption>A path estimated by the Kalman filter in MATLAB.</figcaption>
+    </figure>
+  </section>
 
-  <h2>Electronics</h2>
-  <ul>
-    <li><strong>Power:</strong> three 18650 Li-ion cells in series (about 12 V).</li>
-    <li><strong>Motors:</strong> an L298N dual H-bridge driving both wheels with PWM.</li>
-    <li><strong>Sensors:</strong> AS5048B magnetic encoders on the wheels, plus an IMU.</li>
-    <li><strong>Wiring:</strong> a custom I²C breakout board that distributes 3.3 V, ground, SDA, and SCL to every sensor.</li>
-  </ul>
-  <figure class="narrow">
-    <img src="robot.jpg" alt="The assembled robot on a carpeted floor" loading="lazy">
-    <figcaption>The assembled robot.</figcaption>
-  </figure>
-
-  <h2>Firmware and estimation</h2>
-  <p>The Arduino firmware handles motor control, sensor reads, and PID loops, used to check that the robot actually moves as commanded. In MATLAB, the robot's dynamics are modelled with the state <code>[x, y, θ, v, ω]</code>, with a Kalman filter built on top. A system model propagates the state forward in time, and an observation model maps the encoder and IMU readings onto the states they measure.</p>
-  <figure>
-    <img src="estimated-path.png" alt="Plot of a looping path estimated by the Kalman filter" loading="lazy">
-    <figcaption>A path estimated by the MATLAB Kalman filter.</figcaption>
-  </figure>
-
-  <div class="article-end">
-    <a class="label" href="../stewart-platform/">← Stewart Platform</a>
-    <a class="label" href="../vibration-rig/">Next: Mass-Spring-Damper Rig →</a>
-  </div>
+  <nav class="more" aria-label="More projects">
+    <h2>More projects</h2>
+    <ul class="list">
+      <li><a href="../golf-putt-tracking/">
+        <img src="../golf-putt-tracking/thumb.jpg" alt="" width="960" height="600" loading="lazy">
+        <h3>Golf ball tracking and putt model</h3>
+        <p>Measures speed and spin from video, and predicts how far a putt rolls.</p>
+        <span>Research Grade Sports, 2024</span>
+      </a></li>
+      <li><a href="../vibration-rig/">
+        <img src="../vibration-rig/thumb.jpg" alt="" width="960" height="600" loading="lazy">
+        <h3>Mass-spring-damper rig</h3>
+        <p>Shows students forced vibration on a live plot.</p>
+        <span>Ideas Clinic, 2024</span>
+      </a></li>
+      <li><a href="../stewart-platform/">
+        <img src="../stewart-platform/thumb.jpg" alt="" width="960" height="600" loading="lazy">
+        <h3>Stewart platform without ball joints</h3>
+        <p>Three joint designs for a platform that balances a ball, tested with motion studies.</p>
+        <span>MTE 380, 2025</span>
+      </a></li>
+    </ul>
+  </nav>
 </main>
 
-<footer class="site-footer">
-  <div class="container">
-    <span>© 2026 Michael McPhee</span>
-    <nav class="footer-links" aria-label="Footer">
-      <a href="mailto:mimcphee@uwaterloo.ca">mimcphee@uwaterloo.ca</a>
-      <a href="https://github.com/michaelmcphee">GitHub</a>
-      <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>
-      <a href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
-    </nav>
-  </div>
+<footer class="title-block">
+  <div class="name"><strong>Michael McPhee</strong>Mechatronics Engineering, University of Waterloo</div>
+  <div><span>Email</span><a href="mailto:mimcphee@uwaterloo.ca">mimcphee@uwaterloo.ca</a></div>
+  <div><span>Code</span><a href="https://github.com/michaelmcphee">GitHub</a></div>
+  <div><span>Profile</span><a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a></div>
+  <div><span>PDF</span><a href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a></div>
 </footer>
 
 </body>

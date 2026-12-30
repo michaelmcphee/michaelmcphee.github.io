@@ -3,99 +3,111 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Keyboard-Typing Gantry · Michael McPhee</title>
-  <meta name="description" content="A LEGO EV3 gantry that types on a real keyboard, turning sensor triggers into text messages with 99.66% keystroke accuracy.">
-  <meta property="og:title" content="Keyboard-Typing Gantry">
-  <meta property="og:description" content="A LEGO EV3 gantry that types sensor-triggered text messages on a real keyboard.">
+  <title>LEGO robot that types · Michael McPhee</title>
+  <meta name="description" content="A LEGO gantry that types on a real keyboard. Its sensors trigger phrases, which it types and sends as text messages.">
+  <meta property="og:title" content="LEGO robot that types">
+  <meta property="og:description" content="A LEGO gantry that types on a real keyboard. Its sensors trigger phrases, which it types and sends as text messages.">
   <meta property="og:image" content="https://michaelmcphee.github.io/projects/typing-gantry/thumb.jpg">
+  <meta property="og:url" content="https://michaelmcphee.github.io/projects/typing-gantry/">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../../assets/images/favicon/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="../../assets/images/favicon/favicon-32x32.png">
   <link rel="apple-touch-icon" href="../../assets/images/favicon/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gidole&family=Libre+Franklin:wght@400;600&display=swap">
   <link rel="stylesheet" href="../../assets/css/style.css">
+  <script type="module" src="../../assets/js/media.js"></script>
 </head>
 <body>
 
 <header class="site-header">
-  <div class="container">
+  <div class="wrap">
     <a class="brand" href="../../">Michael McPhee</a>
-    <nav class="site-nav" aria-label="Links">
-      <a href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
+    <nav class="site-links" aria-label="Links">
       <a href="https://github.com/michaelmcphee">GitHub</a>
       <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>
       <a href="mailto:mimcphee@uwaterloo.ca">Email</a>
+      <a class="button solid" href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
     </nav>
   </div>
 </header>
 
-<main class="article">
-  <nav class="crumbs"><a class="label back" href="../../">← All projects</a></nav>
+<main class="wrap article">
+  <h1>LEGO robot that types</h1>
+  <p class="lead">A LEGO gantry that types on a real keyboard. Its sensors trigger phrases, which it types and sends as text messages.</p>
 
-  <h1>Keyboard-Typing Gantry</h1>
-  <p class="subtitle">A LEGO EV3 gantry that types on a real keyboard. Its sensors trigger phrases, which it types out and sends as text messages.</p>
+  <figure class="hero">
+    <video data-src="typing.mp4" poster="typing.jpg" muted loop playsinline controls preload="none" aria-label="The gantry typing on a keyboard while the text appears on a laptop" width="1280" height="720"></video>
+    <figcaption>The gantry typing a phrase into a messaging app on the laptop, at three times the real speed.</figcaption>
+  </figure>
 
   <dl class="meta">
-    <div><dt class="label">Course</dt><dd>MTE 100 / 121</dd></div>
-    <div><dt class="label">Term</dt><dd>Fall 2022</dd></div>
-    <div><dt class="label">Role</dt><dd>Built the gantry</dd></div>
-    <div><dt class="label">Tools</dt><dd>LEGO EV3, Tetrix, RobotC</dd></div>
+    <div><dt>Course</dt><dd>MTE 100 and 121</dd></div>
+    <div><dt>Term</dt><dd>Fall 2022</dd></div>
+    <div><dt>Team</dt><dd>Four people</dd></div>
+    <div><dt>My part</dt><dd>The whole gantry, and part of the sensor code</dd></div>
+    <div><dt>Tools</dt><dd>LEGO EV3, Tetrix, RobotC</dd></div>
   </dl>
 
-  <figure class="wide hero-media">
-    <video src="typing.mp4" poster="typing.jpg" autoplay muted loop playsinline controls aria-label="The gantry typing on a keyboard while the text appears on a laptop"></video>
-    <figcaption>The gantry typing a phrase into a messaging app on the laptop (3× speed).</figcaption>
-  </figure>
+  <section class="part">
+    <h2>What it does</h2>
+    <p>Each sensor triggers a phrase: a loud noise, something moving over the ultrasonic sensor, or a colour held up to the colour sensor. The gantry types the phrase on the keyboard and presses Enter, and the laptop sends it as a text message. A touch sensor arms and disarms it, and the buttons on the EV3 move it by hand.</p>
+    <p>This was a first-year design project in a team of four. I built the entire gantry and wrote part of the sensor code.</p>
+    <figure>
+      <img src="messages.jpg" alt="A messaging app showing five texts: hello world, there is an obstacle, you are being too loud please shush, a complaint about touching the colour sensor, and goodbye world" width="900" height="232">
+      <figcaption>The texts it sent during the demo.</figcaption>
+    </figure>
+  </section>
 
-  <div class="stats">
-    <div class="stat"><strong>99.66%</strong><span>Keystroke accuracy: 1 miss in 300 characters at 50% speed</span></div>
-    <div class="stat"><strong>98%</strong><span>Accuracy at 80% speed, trading precision for speed</span></div>
-    <div class="stat"><strong>0.75 cm</strong><span>Positioning tolerance needed to hit the right key</span></div>
-  </div>
+  <section class="part">
+    <h2>Mechanical design</h2>
+    <p>The base is made of Tetrix aluminium beams, which bend far less than LEGO plastic. The keyboard sits on a tilted platform that cancels its slant, so every key is at the same height. Two motors drive one axis together through a pair of racks, one motor drives the other axis, and a small motor turns a slider-crank that presses the keys.</p>
+    <p>Early versions kept derailing. Tighter rack guides and wider gears fixed it. The size of the gears was a compromise, because bigger ones move the gantry faster but make its position coarser.</p>
+  </section>
 
-  <h2>What it does</h2>
-  <p>This was a first-year design project in a team of four. I built the entire gantry and wrote part of the sensor code. Each sensor triggers a phrase: a loud noise, motion over the ultrasonic sensor, or a colour held up to the colour sensor. The gantry types the phrase on a mounted keyboard and presses Enter, and a laptop running TextNow sends it as an SMS. A touch sensor arms and disarms the system, and the EV3's buttons drive a manual override mode for moving the gantry by hand.</p>
-  <figure>
-    <img src="messages.jpg" alt="A messaging app showing five texts: hello world, there is an obstacle, you are being too loud please shush, a complaint about touching the colour sensor, and goodbye world" loading="lazy">
-    <figcaption>The texts it sent during the demo.</figcaption>
-  </figure>
+  <section class="part">
+    <h2>Hitting the right key</h2>
+    <p>The centre of each key is stored as a pair of encoder positions, and the gantry has to land within 0.75&nbsp;cm of it. On startup, it drives to its bottom left corner, measures how far that corner has drifted, and shifts every key by the same amount. Without that, some keys were hit off-centre or missed.</p>
+    <p>In a test of 300 characters, it made 1 mistake at half speed and 6 at 80% speed.</p>
+    <dl class="limits two wide">
+      <div><dt>Right keys at 50% speed</dt><dd><strong>99.7%</strong></dd></div>
+      <div><dt>Right keys at 80% speed</dt><dd><strong>98%</strong></dd></div>
+    </dl>
+    <p><a class="button" href="https://github.com/michaelmcphee/HighPrecisionGantry">Code on GitHub</a> <a class="button" href="MTE100-Gantry-Report.pdf" target="_blank" rel="noopener">Final report (PDF)</a></p>
+  </section>
 
-  <h2>Mechanical design</h2>
-  <p>The base is built from Tetrix aluminium beams, which flex far less than LEGO plastic. The keyboard sits on a platform tilted to cancel its slant, so every key is the same height under the actuator. Two motors drive the Y axis together through a pair of racks, one motor drives X along an acrylic rack, and a small motor turns a slider-crank that presses each key.</p>
-  <p>Early versions kept derailing. Tightening the rack guides and swapping the slim 40-tooth pinions for wider 36-tooth double-bevel gears fixed it. Gear size was a trade-off: bigger gears move the gantry faster but give fewer encoder counts per centimetre, so positioning gets coarser.</p>
-
-  <h2>Calibration and accuracy</h2>
-  <p>Each key's centre is stored as a pair of encoder coordinates. Typing a phrase means driving to each key in turn and turning the key-press motor exactly one revolution. On startup, the gantry drives to its bottom-left corner to set a datum, then measures how far that datum drifted and adds the offset to every key's coordinates. Without that offset, keys were sometimes hit off-centre or missed entirely from one run to the next.</p>
-  <p>Speed was the main trade-off. In a 300-character test, the gantry made 6 mistakes at 80% motor speed (98% accuracy) and 1 mistake at 50% (99.66%).</p>
-
-  <div class="links">
-    <a class="btn" href="https://github.com/michaelmcphee/HighPrecisionGantry">
-      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-      Code on GitHub
-    </a>
-    <a class="btn" href="MTE100-Gantry-Report.pdf" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
-      Final report (PDF)
-    </a>
-  </div>
-
-  <div class="article-end">
-    <a class="label" href="../digital-caliper/">← Digital Caliper</a>
-    <a class="label" href="../../">All projects →</a>
-  </div>
+  <nav class="more" aria-label="More projects">
+    <h2>More projects</h2>
+    <ul class="list">
+      <li><a href="../ball-and-beam/">
+        <img src="../ball-and-beam/thumb.jpg" alt="" width="960" height="600" loading="lazy">
+        <h3>Ball and beam</h3>
+        <p>Rolls a steel ball to a mark on a beam and stops it there, on a real rig.</p>
+        <span>MTE 484, 2026</span>
+      </a></li>
+      <li><a href="../drone/">
+        <img src="../drone/thumb.jpg" alt="" width="960" height="600" loading="lazy">
+        <h3>Palm-sized drone</h3>
+        <p>Should follow a target and find it again after it hides. Flying in simulation so far.</p>
+        <span>Personal, 2026</span>
+      </a></li>
+      <li><a href="../capstone/">
+        <img src="../capstone/thumb.jpg" alt="" width="960" height="600" loading="lazy">
+        <h3>Wrist monitor for Parkinson's</h3>
+        <p>Case and mechanical design of a wearable, in a team of four.</p>
+        <span>Capstone, 2027</span>
+      </a></li>
+    </ul>
+  </nav>
 </main>
 
-<footer class="site-footer">
-  <div class="container">
-    <span>© 2026 Michael McPhee</span>
-    <nav class="footer-links" aria-label="Footer">
-      <a href="mailto:mimcphee@uwaterloo.ca">mimcphee@uwaterloo.ca</a>
-      <a href="https://github.com/michaelmcphee">GitHub</a>
-      <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>
-      <a href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
-    </nav>
-  </div>
+<footer class="title-block">
+  <div class="name"><strong>Michael McPhee</strong>Mechatronics Engineering, University of Waterloo</div>
+  <div><span>Email</span><a href="mailto:mimcphee@uwaterloo.ca">mimcphee@uwaterloo.ca</a></div>
+  <div><span>Code</span><a href="https://github.com/michaelmcphee">GitHub</a></div>
+  <div><span>Profile</span><a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a></div>
+  <div><span>PDF</span><a href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a></div>
 </footer>
 
 </body>

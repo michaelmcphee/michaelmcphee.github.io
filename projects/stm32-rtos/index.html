@@ -3,125 +3,142 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Multithreaded RTOS on an STM32 · Michael McPhee</title>
-  <meta name="description" content="A small real-time kernel in C and ARM assembly for an STM32 Cortex-M4: thread creation, context switching, and preemptive round-robin scheduling.">
-  <meta property="og:title" content="Multithreaded RTOS on an STM32">
-  <meta property="og:description" content="Thread creation, context switching, and preemptive scheduling on a Cortex-M4, in C and ARM assembly.">
+  <title>Real-time kernel on an STM32 · Michael McPhee</title>
+  <meta name="description" content="A small real-time kernel written from scratch in C and ARM assembly for a Cortex-M4: threads, context switching, and preemptive scheduling.">
+  <meta property="og:title" content="Real-time kernel on an STM32">
+  <meta property="og:description" content="A small real-time kernel written from scratch in C and ARM assembly for a Cortex-M4: threads, context switching, and preemptive scheduling.">
+  <meta property="og:image" content="https://michaelmcphee.github.io/assets/images/preview.png">
+  <meta property="og:url" content="https://michaelmcphee.github.io/projects/stm32-rtos/">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../../assets/images/favicon/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="../../assets/images/favicon/favicon-32x32.png">
   <link rel="apple-touch-icon" href="../../assets/images/favicon/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gidole&family=Libre+Franklin:wght@400;600&display=swap">
   <link rel="stylesheet" href="../../assets/css/style.css">
 </head>
 <body>
 
 <header class="site-header">
-  <div class="container">
+  <div class="wrap">
     <a class="brand" href="../../">Michael McPhee</a>
-    <nav class="site-nav" aria-label="Links">
-      <a href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
+    <nav class="site-links" aria-label="Links">
       <a href="https://github.com/michaelmcphee">GitHub</a>
       <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>
       <a href="mailto:mimcphee@uwaterloo.ca">Email</a>
+      <a class="button solid" href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
     </nav>
   </div>
 </header>
 
-<main class="article">
-  <nav class="crumbs"><a class="label back" href="../../">← All projects</a></nav>
+<main class="wrap article">
+  <h1>Real-time kernel on an STM32</h1>
+  <p class="lead">A small real-time kernel, written from scratch in C and ARM assembly. It creates threads, switches between them, and takes the processor back from a thread that never lets go.</p>
 
-  <h1>Multithreaded RTOS on an STM32</h1>
-  <p class="subtitle">A small real-time kernel written from scratch in C and ARM assembly for a Cortex-M4: thread creation, context switching, and preemptive round-robin scheduling.</p>
+  <figure class="hero">
+    <div class="scroller"><svg class="timing" viewBox="0 0 1130 310" role="img" aria-label="Timeline of two threads. Thread 1 runs for 20 milliseconds at a time and prints 0, then 15, then 30, then 45. At each switch, thread 2 runs very briefly and adds 3 to the counter.">
+      <text x="0" y="80">Time left</text><text x="0" y="160">Thread 1</text><text x="0" y="228">Thread 2</text>
+      <path class="thin" d="M150 104H1110M150 268H1110"/>
+      <path class="thin" d="M150 44V104"/><path d="M150 44L390 104"/><rect class="fill" x="150" y="134" width="237" height="40"/><text x="270.0" y="160" text-anchor="middle">prints 0</text><text class="grey" x="150" y="298" text-anchor="middle">0</text><path class="mark" d="M390 26V268"/><path d="M390 44L630 104"/><rect class="fill" x="393" y="134" width="234" height="40"/><text x="510.0" y="160" text-anchor="middle">prints 15</text><rect class="solid" x="387" y="202" width="6" height="40"/><text x="404" y="228">adds 3</text><text class="grey" x="390" y="298" text-anchor="middle">20</text><path class="mark" d="M630 26V268"/><path d="M630 44L870 104"/><rect class="fill" x="633" y="134" width="234" height="40"/><text x="750.0" y="160" text-anchor="middle">prints 30</text><rect class="solid" x="627" y="202" width="6" height="40"/><text x="644" y="228">adds 3</text><text class="grey" x="630" y="298" text-anchor="middle">40</text><path class="mark" d="M870 26V268"/><path d="M870 44L1110 104"/><rect class="fill" x="873" y="134" width="234" height="40"/><text x="990.0" y="160" text-anchor="middle">prints 45</text><rect class="solid" x="867" y="202" width="6" height="40"/><text x="884" y="228">adds 3</text><text class="grey" x="870" y="298" text-anchor="middle">60</text>
+      <text class="grey" x="1110" y="298" text-anchor="end">80&nbsp;ms</text>
+      <text class="small" x="398" y="38">context switch</text>
+    </svg></div>
+    <figcaption>The final test. Thread 1 prints five times the counter and never yields, so the kernel interrupts it every 20&nbsp;ms. Thread 2 adds 3 to the counter and yields right away. The output only climbs in steps of 15 if both kinds of switch work. Thread 2 is drawn wider than its real run time.</figcaption>
+  </figure>
 
   <dl class="meta">
-    <div><dt class="label">Course</dt><dd>MTE 241</dd></div>
-    <div><dt class="label">Term</dt><dd>Spring 2024</dd></div>
-    <div><dt class="label">Role</dt><dd>Solo project</dd></div>
-    <div><dt class="label">Hardware</dt><dd>STM32F401RE (Nucleo)</dd></div>
+    <div><dt>Course</dt><dd>MTE 241</dd></div>
+    <div><dt>Term</dt><dd>Spring 2024</dd></div>
+    <div><dt>Team</dt><dd>Solo project</dd></div>
+    <div><dt>Hardware</dt><dd>STM32F401RE, Cortex-M4</dd></div>
+    <div><dt>Languages</dt><dd>C and ARM assembly</dd></div>
   </dl>
 
-<pre class="terminal wide hero-media" aria-label="Test program and its console output"><span class="dim">// main.c: the final test program</span>
+  <section class="part">
+    <h2>What it does</h2>
+    <p>The kernel was built up over five labs. It can create up to 15 threads, each with its own stack and argument. A thread can hand over the processor by calling <code>osYield</code>, and a timer interrupt takes it away when the thread's time slice runs out.</p>
+<pre class="printout"><span>// The final test program</span>
 osKernelInit();
-osCreateThreadWithDeadline(preemptive_threadfcn, &amp;thread1, 20);  <span class="dim">// 20 ms time slice</span>
-osCreateThread(yield_threadfcn, &amp;thread2);                         <span class="dim">// default 200 ms</span>
-osKernelStart();
+osCreateThreadWithDeadline(preemptive_threadfcn, &amp;thread1, 20);  <span>// 20&nbsp;ms time slice</span>
+osCreateThread(yield_threadfcn, &amp;thread2);                         <span>// default 200&nbsp;ms</span>
+osKernelStart();</pre>
+  </section>
 
-<span class="dim">// UART console</span>
-<span class="ok">Thread 1: 0
-Thread 1: 0
-Thread 1: 0
-Thread 1: 15
-Thread 1: 15</span>
-<span class="dim">…</span></pre>
+  <section class="part">
+    <h2>Threads and their stacks</h2>
+    <p>Each thread gets a 1&nbsp;KB stack below the main stack. When a thread is created, the kernel writes a fake exception frame onto that stack. The first time the processor "returns" from an exception into the thread, it lands at the start of the thread's function, with the argument already in R0.</p>
+    <div class="scroller">
+      <table>
+        <thead><tr><th scope="col">Stack slot, top first</th><th scope="col">Starting value</th><th scope="col">Restored by</th></tr></thead>
+        <tbody>
+          <tr><td><code>xPSR</code></td><td>Thumb bit set</td><td>Hardware</td></tr>
+          <tr><td><code>PC</code></td><td>Address of the thread's function</td><td>Hardware</td></tr>
+          <tr><td><code>LR, R12, R3 to R1</code></td><td>Placeholders</td><td>Hardware</td></tr>
+          <tr><td><code>R0</code></td><td>Pointer to the thread's argument</td><td>Hardware</td></tr>
+          <tr><td><code>R11 to R4</code></td><td>Placeholders</td><td>Kernel, in assembly</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>A small control block for each thread holds its stack pointer, its time slice, and the time it has left.</p>
+  </section>
 
-  <p>The kernel was built up over five labs as a solo project, on a Nucleo-F401RE board in C and ARM assembly. By the end, it could create up to 15 threads, each with its own stack and argument, and switch between them both cooperatively (a thread calls <code>osYield</code>) and preemptively (a timer interrupt takes the CPU away when a thread's time slice runs out).</p>
+  <section class="part">
+    <h2>Calling the kernel</h2>
+    <p>Threads ask the kernel for things with the <code>SVC</code> instruction. An assembly handler checks the link register to see which stack the caller was using, then passes the saved registers to a C handler. That one reads the number of the call out of the instruction itself, two bytes before the saved program counter.</p>
+    <p>One call starts the kernel. It points the process stack pointer at the first thread and returns into it. Another one is <code>osYield</code>, which resets the thread's time and asks for a context switch.</p>
+  </section>
 
-  <ol class="pipeline wide" aria-label="What each lab added">
-    <li><strong>Lab 1</strong>UART output and the two stack pointers (MSP, PSP)</li>
-    <li><strong>Lab 2</strong>Supervisor calls and launching a first thread</li>
-    <li><strong>Lab 3</strong>A kernel API: init, create thread, start</li>
-    <li><strong>Lab 4</strong>Multiple threads and round-robin with yield</li>
-    <li><strong>Lab 5</strong>Thread arguments and preemptive time slices</li>
-  </ol>
-
-  <h2>Threads and their stacks</h2>
-  <p>Each thread gets a 1 KB stack carved out of RAM below the main stack. When a thread is created, the kernel writes a fake exception frame onto its stack, so the first time the CPU "returns" from an exception into that thread, it lands at the start of the thread function with its argument already in R0:</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Stack slot (top first)</th><th>Initial value</th><th>Restored by</th></tr></thead>
-      <tbody>
-        <tr><td><code>xPSR</code></td><td>Thumb bit set (<code>1 &lt;&lt; 24</code>)</td><td>Hardware</td></tr>
-        <tr><td><code>PC</code></td><td>Address of the thread function</td><td>Hardware</td></tr>
-        <tr><td><code>LR, R12, R3–R1</code></td><td>Placeholder values</td><td>Hardware</td></tr>
-        <tr><td><code>R0</code></td><td>Pointer to the thread's argument</td><td>Hardware</td></tr>
-        <tr><td><code>R11–R4</code></td><td>Placeholder values</td><td>Kernel (assembly)</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p>The thread's saved stack pointer, time slice, and remaining run time live in a small control block, one per thread.</p>
-
-  <h2>Supervisor calls</h2>
-  <p>Threads ask the kernel for things through the <code>SVC</code> instruction. The assembly handler checks bit 2 of the link register to see whether the caller was on the main or process stack, then passes the saved registers to a C handler. The C handler reads the SVC number straight out of the instruction, two bytes before the saved program counter.</p>
-  <ul>
-    <li><code>SVC #2</code> starts the kernel: point the process stack pointer at the first thread, pop R4–R11, and return with <code>0xFFFFFFFD</code> so the CPU drops into thread mode on that thread's stack.</li>
-    <li><code>SVC #3</code> is <code>osYield</code>: reset the thread's run time and request a context switch.</li>
-  </ul>
-
-  <h2>Context switching</h2>
-  <p>The switch itself runs in the PendSV exception, set to the lowest priority so it doesn't preempt other interrupt handlers. The hardware already saves R0–R3, R12, LR, PC, and xPSR on exception entry, so the handler only has to save R4–R11 onto the current thread's stack, let the scheduler pick the next thread, and restore that thread's R4–R11:</p>
-<pre class="terminal"><span class="dim">PendSV_Handler:</span>
-    MRS   R0, PSP           <span class="dim">@ current thread's stack pointer</span>
-    STMDB R0!, {R4-R11}     <span class="dim">@ save the registers hardware didn't</span>
-    BL    osSched           <span class="dim">@ store this SP, pick the next thread, load its SP</span>
+  <section class="part">
+    <h2>Switching threads</h2>
+    <p>The switch runs in the PendSV exception, at the lowest priority, so it never holds up another interrupt. The hardware saves half of the registers by itself. The handler saves the other half, lets the scheduler pick the next thread, and restores that thread's registers.</p>
+<pre class="printout">PendSV_Handler:
+    MRS   R0, PSP           <span>@ current thread's stack pointer</span>
+    STMDB R0!, {R4-R11}     <span>@ save the registers hardware didn't</span>
+    BL    osSched           <span>@ store this pointer, pick the next thread, load its pointer</span>
     MRS   R0, PSP
-    MOV   LR, #0xFFFFFFFD   <span class="dim">@ return to thread mode on the process stack</span>
-    LDMIA R0!, {R4-R11}     <span class="dim">@ restore the next thread's registers</span>
+    MOV   LR, #0xFFFFFFFD   <span>@ return to thread mode on the process stack</span>
+    LDMIA R0!, {R4-R11}     <span>@ restore the next thread's registers</span>
     MSR   PSP, R0
     BX    LR</pre>
-  <p>The scheduler is round-robin: it saves the outgoing thread's stack pointer and moves to the next thread in the table.</p>
+  </section>
 
-  <h2>Preemptive scheduling</h2>
-  <p>SysTick fires every millisecond and counts down the running thread's remaining time. When it reaches zero, the handler resets the count and pends PendSV, so a thread that never yields still gets switched out. Each thread's time slice defaults to 200 ms, or can be set per thread with <code>osCreateThreadWithDeadline</code>.</p>
-  <p>The test program at the top checks both mechanisms at once. Thread 1 has a 20 ms slice and keeps printing a shared counter times 5. Thread 2 adds 3 to the counter and immediately yields. The output only climbs in steps of 15 (0, 15, 30, …) if preemption and yielding both hand the CPU back and forth correctly.</p>
+  <section class="part">
+    <h2>Taking the processor back</h2>
+    <p>The SysTick timer fires every millisecond and counts down the time that the running thread has left. At zero, its handler resets the count and triggers PendSV, so a thread that never yields is still switched out. The scheduler is round-robin and moves on to the next thread in the table.</p>
+  </section>
 
-  <div class="article-end">
-    <a class="label" href="../vibration-rig/">← Mass-Spring-Damper Rig</a>
-    <a class="label" href="../golf-putt-tracking/">Next: Golf Putt Tracking →</a>
-  </div>
+  <nav class="more" aria-label="More projects">
+    <h2>More projects</h2>
+    <ul class="list">
+      <li><a href="../digital-caliper/">
+        <img src="../digital-caliper/thumb.jpg" alt="" width="960" height="600" loading="lazy">
+        <h3>3D-printed digital caliper</h3>
+        <p>A rack and pinion turns a potentiometer, and an Arduino converts its voltage to a distance.</p>
+        <span>MTE 201, 2023</span>
+      </a></li>
+      <li><a href="../typing-gantry/">
+        <img src="../typing-gantry/thumb.jpg" alt="" width="960" height="600" loading="lazy">
+        <h3>LEGO robot that types</h3>
+        <p>A gantry over a real keyboard that types what its sensors tell it to.</p>
+        <span>MTE 100, 2022</span>
+      </a></li>
+      <li><a href="../ball-and-beam/">
+        <img src="../ball-and-beam/thumb.jpg" alt="" width="960" height="600" loading="lazy">
+        <h3>Ball and beam</h3>
+        <p>Rolls a steel ball to a mark on a beam and stops it there, on a real rig.</p>
+        <span>MTE 484, 2026</span>
+      </a></li>
+    </ul>
+  </nav>
 </main>
 
-<footer class="site-footer">
-  <div class="container">
-    <span>© 2026 Michael McPhee</span>
-    <nav class="footer-links" aria-label="Footer">
-      <a href="mailto:mimcphee@uwaterloo.ca">mimcphee@uwaterloo.ca</a>
-      <a href="https://github.com/michaelmcphee">GitHub</a>
-      <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>
-      <a href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
-    </nav>
-  </div>
+<footer class="title-block">
+  <div class="name"><strong>Michael McPhee</strong>Mechatronics Engineering, University of Waterloo</div>
+  <div><span>Email</span><a href="mailto:mimcphee@uwaterloo.ca">mimcphee@uwaterloo.ca</a></div>
+  <div><span>Code</span><a href="https://github.com/michaelmcphee">GitHub</a></div>
+  <div><span>Profile</span><a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a></div>
+  <div><span>PDF</span><a href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a></div>
 </footer>
 
 </body>

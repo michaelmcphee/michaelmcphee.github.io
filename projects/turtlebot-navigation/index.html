@@ -3,112 +3,149 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Autonomous Navigation on a TurtleBot 4 · Michael McPhee</title>
-  <meta name="description" content="A ROS 2 navigation stack for a TurtleBot 4: PID and trajectory control, an extended Kalman filter for localization, and A* path planning on a cost map.">
-  <meta property="og:title" content="Autonomous Navigation on a TurtleBot 4">
-  <meta property="og:description" content="PID and trajectory control, EKF localization, and A* path planning in ROS 2.">
+  <title>Navigation on a TurtleBot 4 · Michael McPhee</title>
+  <meta name="description" content="A robot that plans a path around obstacles on a map it made itself, and follows it. Built up over four labs and run on a real TurtleBot 4.">
+  <meta property="og:title" content="Navigation on a TurtleBot 4">
+  <meta property="og:description" content="A robot that plans a path around obstacles on a map it made itself, and follows it. Built up over four labs and run on a real TurtleBot 4.">
   <meta property="og:image" content="https://michaelmcphee.github.io/projects/turtlebot-navigation/thumb.jpg">
+  <meta property="og:url" content="https://michaelmcphee.github.io/projects/turtlebot-navigation/">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../../assets/images/favicon/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="../../assets/images/favicon/favicon-32x32.png">
   <link rel="apple-touch-icon" href="../../assets/images/favicon/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gidole&family=Libre+Franklin:wght@400;600&display=swap">
   <link rel="stylesheet" href="../../assets/css/style.css">
+  <script type="module" src="../../assets/js/drive.js"></script>
+  <script type="module" src="../../assets/js/media.js"></script>
 </head>
 <body>
 
 <header class="site-header">
-  <div class="container">
+  <div class="wrap">
     <a class="brand" href="../../">Michael McPhee</a>
-    <nav class="site-nav" aria-label="Links">
-      <a href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
+    <nav class="site-links" aria-label="Links">
       <a href="https://github.com/michaelmcphee">GitHub</a>
       <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>
       <a href="mailto:mimcphee@uwaterloo.ca">Email</a>
+      <a class="button solid" href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
     </nav>
   </div>
 </header>
 
-<main class="article">
-  <nav class="crumbs"><a class="label back" href="../../">← All projects</a></nav>
+<main class="wrap article">
+  <h1>Navigation on a TurtleBot 4</h1>
+  <p class="lead">Give the robot a goal on a map, and it plans a path around the obstacles and follows it. The software was built up over four labs, first in simulation and then on the real robot.</p>
 
-  <h1>Autonomous Navigation on a TurtleBot 4</h1>
-  <p class="subtitle">A ROS 2 navigation stack built up over four labs, from reading sensors to planning and following collision-free paths. Developed in simulation, then run on a real TurtleBot 4.</p>
+  <div class="hero pair">
+    <figure>
+      <video data-src="path-following.mp4" poster="path-following.jpg" muted loop playsinline controls preload="none" aria-label="The TurtleBot driving through the lab course past walls and traffic cones" width="720" height="720"></video>
+      <figcaption>Following a planned path through the lab course, at twice the real speed.</figcaption>
+    </figure>
+    <figure>
+      <div class="drive" data-drive="drive.json">
+        <canvas role="img" aria-label="Map of the room from above. The robot follows a planned path between walls and obstacles to its goal."></canvas>
+        <button class="button" type="button" data-pause>Pause</button>
+      </div>
+      <figcaption>Two real runs, replayed from the robot's log at four times the real speed. The dashed line is the planned path, and the orange line is where the robot measured that it went.</figcaption>
+    </figure>
+  </div>
 
   <dl class="meta">
-    <div><dt class="label">Course</dt><dd>MTE 544</dd></div>
-    <div><dt class="label">Term</dt><dd>Fall 2026</dd></div>
-    <div><dt class="label">Team</dt><dd>3 students</dd></div>
-    <div><dt class="label">Tools</dt><dd>Python, ROS 2, RViz</dd></div>
+    <div><dt>Course</dt><dd>MTE 544</dd></div>
+    <div><dt>Term</dt><dd>Fall 2026</dd></div>
+    <div><dt>Team</dt><dd>Three people</dd></div>
+    <div><dt>Tools</dt><dd>Python, ROS 2, RViz</dd></div>
   </dl>
 
-  <figure class="wide hero-media">
-    <div class="figure-row">
-      <video src="path-following.mp4" poster="path-following.jpg" autoplay muted loop playsinline controls aria-label="The TurtleBot driving through the lab course past walls and traffic cones"></video>
-      <img src="hard-path.jpg" alt="RViz view of an A* path weaving between obstacles in the room map">
-    </div>
-    <figcaption>Left: the TurtleBot following a planned path through the lab course (2× speed). Right: an A* path (green) planned through the room map, shown in RViz.</figcaption>
-  </figure>
+  <section class="part">
+    <h2>Results</h2>
+    <p>In the two runs above, the robot was never more than 6.2&nbsp;cm from the planned path, and that was in the first metre. The RMS distance was 1.5&nbsp;cm on the long run and 1.8&nbsp;cm on the short one.</p>
+    <p>These numbers come from the robot's own estimate of its position. They show how well it follows a path, not how well it knows where it is.</p>
+  </section>
 
-  <p>The course builds a mobile robot's software one lab at a time, and each lab adds a module on top of the last. By the end, the robot could take a goal on a map, plan a path around obstacles with A*, and follow it while estimating its own pose with an extended Kalman filter. Everything ran as Python ROS 2 nodes.</p>
+  <section class="part">
+    <h2>From goal to wheels</h2>
+    <p>Each lab added a module on top of the last. By the end, every step from a goal on the map to the motion of the wheels ran as Python nodes in ROS 2.</p>
+    <ol class="steps wide">
+      <li><b>Map and goal</b>Occupancy grid of the room</li>
+      <li><b>A* planner</b>Finds a path that keeps clear of walls</li>
+      <li><b>Path follower</b>Steers toward a point further along the path</li>
+      <li><b>TurtleBot 4</b>Drives, and measures with its wheels and IMU</li>
+      <li><b>Kalman filter</b>Combines both into the position that the follower uses</li>
+    </ol>
+  </section>
 
-  <ol class="pipeline wide" aria-label="How the modules connect">
-    <li><strong>Map + goal</strong>Occupancy grid of the room</li>
-    <li><strong>A* planner</strong>Path on a cost map that keeps clear of walls</li>
-    <li><strong>Trajectory controller</strong>PID on distance and heading to a look-ahead waypoint</li>
-    <li><strong>TurtleBot 4</strong>Velocity commands, wheel odometry, IMU</li>
-    <li><strong>EKF</strong>Fuses odometry and IMU into the pose the controller uses</li>
-  </ol>
+  <section class="part">
+    <h2>Sensors and mapping</h2>
+    <p>The first lab was about getting data out of the robot. A ROS 2 node logged the IMU, the wheel odometry, and the LiDAR while the robot drove circles, spirals, and straight lines. The map was made by driving the robot around the room by hand while Nav2 turned the LiDAR scans into an occupancy grid.</p>
+    <figure class="narrow">
+      <img src="room-map.png" alt="Occupancy grid map of the lab room: white free space, black walls and obstacles" width="527" height="448">
+      <figcaption>The first map of the lab room. White is free space, and black is walls and obstacles.</figcaption>
+    </figure>
+  </section>
 
-  <h2>1 · Sensors and mapping</h2>
-  <p>The first lab was about getting data out of the robot: a ROS 2 node that subscribes to the IMU, wheel odometry, and LiDAR topics and logs them while driving open-loop circles, spirals, and straight lines. The map used later for planning was built by driving the robot around the room by hand while Nav2 assembled an occupancy grid from the LiDAR scans.</p>
-  <figure class="narrow">
-    <img src="room-map.png" alt="Occupancy grid map of the lab room: white free space, black walls and obstacles" loading="lazy">
-    <figcaption>Occupancy grid of the lab room built with Nav2. White is free space; black is walls and obstacles.</figcaption>
-  </figure>
+  <section class="part">
+    <h2>Following a path</h2>
+    <p>P, PD, and PID controllers were tuned on the distance and heading error to a goal, within the robot's limits of 0.31&nbsp;m/s and 1.9&nbsp;rad/s. Derivative action damped the heading overshoot, and a small integral term removed the last bit of steady-state error.</p>
+    <p>The controller was then extended to follow a whole path. In each cycle it finds the closest waypoint and steers toward one a little further along, so the robot flows along a curve and does not stop at every point.</p>
+    <figure>
+      <div class="row">
+        <img src="trajectory-parabola.png" alt="Logged trajectory closely following a desired parabola" width="900" height="707" loading="lazy">
+        <img src="trajectory-sigmoid.png" alt="Logged trajectory closely following a desired sigmoid" width="900" height="707" loading="lazy">
+      </div>
+      <figcaption>Logged paths and desired paths for a parabola and a sigmoid.</figcaption>
+    </figure>
+  </section>
 
-  <h2>2 · Closed-loop control</h2>
-  <p>Next came feedback. P, PD, and PID controllers were tuned on the distance and heading error to a goal, with velocity limits matching the robot (0.31 m/s and 1.9 rad/s). Proportional gains came first. A derivative gain of 0.2 then damped the heading overshoot, and an integral gain of 0.2 removed the last bit of steady-state error.</p>
-  <p>The point controller was then extended into a trajectory follower. Each cycle it finds the closest waypoint on the path and steers toward one three points further along, so the robot flows along a curve instead of stopping at every point.</p>
-  <figure class="wide">
-    <div class="figure-row">
-      <img src="trajectory-parabola.png" alt="Logged trajectory closely following a desired parabola" loading="lazy">
-      <img src="trajectory-sigmoid.png" alt="Logged trajectory closely following a desired sigmoid" loading="lazy">
-    </div>
-    <figcaption>Logged (solid) vs desired (dotted) paths for the parabola and sigmoid tests.</figcaption>
-  </figure>
+  <section class="part">
+    <h2>Knowing where it is</h2>
+    <p>Wheel odometry drifts, so an extended Kalman filter combines it with the IMU. It tracks position, heading, speed, turn rate, and acceleration, and predicts forward with a unicycle model. From that it works out what the sensors should read, and corrects itself with what they do read. Both models are nonlinear, so the filter linearizes them again at every step.</p>
+    <p>The noise covariances were tuned on the robot. Trusting the motion model more smooths the estimate but makes it slow to react. Trusting the sensors more passes their noise on to the velocity estimates.</p>
+    <figure class="wide">
+      <img src="ekf-tuning.png" alt="Six panels comparing odometry and EKF paths, estimated velocities, raw and filtered accelerations, and position estimates" width="983" height="487" loading="lazy">
+      <figcaption>A run on the robot: odometry and filtered path, estimated velocities, raw and filtered accelerations, and position estimates.</figcaption>
+    </figure>
+  </section>
 
-  <h2>3 · Localization with an extended Kalman filter</h2>
-  <p>Wheel odometry alone drifts, so the stack uses an EKF that fuses it with the IMU. The filter tracks six states, <code>[x, y, θ, ω, v, v̇]</code>, and predicts forward with a unicycle model that assumes constant angular velocity and acceleration over each step. The measurement model predicts what the sensors should read: linear and angular velocity from odometry, plus the IMU's forward acceleration <code>v̇</code> and centripetal acceleration <code>v·ω</code>. Both models are nonlinear, so the filter re-linearizes them every step using their Jacobians.</p>
-  <p>The noise covariances were set as <code>Q = q·I</code> and <code>R = r·I</code> and tuned on the robot. Lowering Q or raising R made the filter trust its motion model and smooth heavily. Raising Q or lowering R made it follow the sensors closely, which passed more noise into the velocity estimates.</p>
-  <figure class="wide">
-    <img src="ekf-tuning.png" alt="Six panels comparing odometry and EKF paths, estimated velocities, raw and filtered accelerations, and position estimates" loading="lazy">
-    <figcaption>Baseline run on the robot (Q = R = 0.5): odometry vs EKF path, estimated velocities, raw vs filtered IMU accelerations, and position estimates.</figcaption>
-  </figure>
+  <section class="part">
+    <h2>Planning with A*</h2>
+    <p>For planning, the map becomes a cost map. The closer a cell is to a wall, the more it costs, and cells above a threshold count as obstacles. A* then searches for the cheapest path. Each step costs its length plus a share of the wall cost, so one weight decides how much longer a path may be to stay clear of obstacles.</p>
+    <p>A* also needs an estimate of the distance that is left, and two were compared: straight-line distance and Manhattan distance. With the wall cost in place, both gave the same path, because the wall cost outweighs the estimate. Without it, the two paths differed.</p>
+  </section>
 
-  <h2>4 · Path planning with A*</h2>
-  <p>To plan, the occupancy grid becomes a cost map using a likelihood field: a cell's cost rises with a Gaussian (σ = 0.35 m) as it gets closer to a wall, and cells above a threshold are treated as obstacles. A* then searches the grid with a Euclidean or Manhattan heuristic. Each step's cost is its distance plus a weighted share of the cell's cost-map value, so the weight decides how much extra distance the robot accepts in exchange for clearance.</p>
-  <p>The planner's cells are converted back to world coordinates and handed to the Lab 2 trajectory controller, with the Lab 3 EKF supplying the pose.</p>
-
-  <!-- TODO (Michael): add planned vs actual path plots and tracking error from the Lab 4 report (due early December). -->
-
-  <div class="article-end">
-    <a class="label" href="../machine-learning/">← Machine Learning</a>
-    <a class="label" href="../stewart-platform/">Next: Stewart Platform →</a>
-  </div>
+  <nav class="more" aria-label="More projects">
+    <h2>More projects</h2>
+    <ul class="list">
+      <li><a href="../kalman-filter-robot/">
+        <img src="../kalman-filter-robot/thumb.jpg" alt="" width="960" height="600" loading="lazy">
+        <h3>Two-wheeled robot for Kalman filtering</h3>
+        <p>Designed, built, wired, and programmed, then modelled in MATLAB.</p>
+        <span>Low Power Futures, 2025</span>
+      </a></li>
+      <li><a href="../golf-putt-tracking/">
+        <img src="../golf-putt-tracking/thumb.jpg" alt="" width="960" height="600" loading="lazy">
+        <h3>Golf ball tracking and putt model</h3>
+        <p>Measures speed and spin from video, and predicts how far a putt rolls.</p>
+        <span>Research Grade Sports, 2024</span>
+      </a></li>
+      <li><a href="../vibration-rig/">
+        <img src="../vibration-rig/thumb.jpg" alt="" width="960" height="600" loading="lazy">
+        <h3>Mass-spring-damper rig</h3>
+        <p>Shows students forced vibration on a live plot.</p>
+        <span>Ideas Clinic, 2024</span>
+      </a></li>
+    </ul>
+  </nav>
 </main>
 
-<footer class="site-footer">
-  <div class="container">
-    <span>© 2026 Michael McPhee</span>
-    <nav class="footer-links" aria-label="Footer">
-      <a href="mailto:mimcphee@uwaterloo.ca">mimcphee@uwaterloo.ca</a>
-      <a href="https://github.com/michaelmcphee">GitHub</a>
-      <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>
-      <a href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
-    </nav>
-  </div>
+<footer class="title-block">
+  <div class="name"><strong>Michael McPhee</strong>Mechatronics Engineering, University of Waterloo</div>
+  <div><span>Email</span><a href="mailto:mimcphee@uwaterloo.ca">mimcphee@uwaterloo.ca</a></div>
+  <div><span>Code</span><a href="https://github.com/michaelmcphee">GitHub</a></div>
+  <div><span>Profile</span><a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a></div>
+  <div><span>PDF</span><a href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a></div>
 </footer>
 
 </body>
