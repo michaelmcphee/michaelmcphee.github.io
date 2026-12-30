@@ -36,7 +36,13 @@ function openingScene(root) {
     const [w, h] = course.size, azimuth = (tall ? -13 : -20) * RAD, elevation = 52 * RAD, top = Math.max(...course.boxes.map(b => b[4]));
     const area = tall ? [W * 0.05, 12, W * 0.93, 12 + W * 0.9] : [W * 0.118, 92, W * 0.868, H - 60];
     flat = new Camera(0, 90 * RAD).fit([[0, 0], [w, 0], [w, h], [0, h]], area);
-    tilted = new Camera(azimuth, elevation).fit([[0, 0, -SLAB], [w, 0], [w, h], [0, h], [0.3 * w, h, top]], area);
+    const fit = () => new Camera(azimuth, elevation).fit([[0, 0, -SLAB], [w, 0], [w, h], [0, h], [0.3 * w, h, top]], area);
+    tilted = fit();
+    const words = root.querySelector(".open-note"), clear = words.offsetLeft + words.offsetWidth + 24, corner = tilted.at(0, 0, -SLAB)[0];
+    if (!tall && corner < clear) {                                     // in narrower windows, the near corner would run through the text beside it
+      area[0] += (clear - corner) / (1 - (corner - area[0]) / (area[2] - area[0]));
+      tilted = fit();
+    }
     tilted.azimuth = azimuth; tilted.elevation = elevation;
     order = [...course.boxes].sort((a, b) => tilted.near(a[0] + a[2] / 2, a[1] + a[3] / 2, 0) - tilted.near(b[0] + b[2] / 2, b[1] + b[3] / 2, 0));
     const r = tall ? Math.min(66, W * 0.165) : clip(Math.min(W * 0.085, H * 0.155), 84, 136);
