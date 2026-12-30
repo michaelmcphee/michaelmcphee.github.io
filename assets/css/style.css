@@ -103,6 +103,7 @@ figcaption { margin-top: 10px; color: var(--grey); font-size: 15px; line-height:
 .open-note .controls { margin-top: 14px; }
 .open-note output { white-space: nowrap; }
 
+@media (max-width: 1000px) { .open h1 { font-size: 6.3vw; } }    /* leaves room for the links beside the name */
 @media (max-width: 859px) {
   :root { --frame: 8px; --side: 16px; }
   .view { padding-top: 60px; padding-bottom: 68px; }
