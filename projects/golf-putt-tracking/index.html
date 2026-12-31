@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Golf ball tracking and putt model · Michael McPhee</title>
   <meta name="description" content="Measuring the speed and spin of a putt from high-speed video, and predicting how far the ball will roll.">
+  <meta name="theme-color" content="#0F2E4A">
   <meta property="og:title" content="Golf ball tracking and putt model">
   <meta property="og:description" content="Measuring the speed and spin of a putt from high-speed video, and predicting how far the ball will roll.">
   <meta property="og:image" content="https://michaelmcphee.github.io/projects/golf-putt-tracking/thumb.jpg">
@@ -17,97 +18,130 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gidole&family=Libre+Franklin:wght@400;600&display=swap">
   <link rel="stylesheet" href="../../assets/css/style.css">
+  <noscript><link rel="stylesheet" href="../../assets/css/still.css"></noscript>
+  <script type="module" src="../../assets/js/sheet.js"></script>
   <script type="module" src="../../assets/js/putt.js"></script>
   <script type="module" src="../../assets/js/media.js"></script>
 </head>
 <body>
+<main class="sheets">
 
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="../../">Michael McPhee</a>
-    <nav class="site-links" aria-label="Links">
-      <a href="https://github.com/michaelmcphee">GitHub</a>
-      <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>
-      <a href="mailto:mimcphee@uwaterloo.ca">Email</a>
-      <a class="button solid" href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
-    </nav>
-  </div>
-</header>
-
-<main class="wrap article">
-  <h1>Golf ball tracking and putt model</h1>
-  <p class="lead">Measuring the speed and spin of a putt from high-speed video, and predicting how far the ball will roll.</p>
-
-  <figure class="hero">
-    <video data-src="tracker.mp4" poster="tracker.jpg" muted loop playsinline controls preload="none" aria-label="Slow-motion side view of a putter striking a golf ball, with a circle tracking the ball" width="1280" height="256"></video>
-    <figcaption>A putt in slow motion. The tracker fits the blue circle to the ball in every frame, and follows the lines on it to measure spin.</figcaption>
-  </figure>
-
-  <dl class="meta">
-    <div><dt>Where</dt><dd>Research Grade Sports, England</dd></div>
-    <div><dt>When</dt><dd>January to April 2024</dd></div>
-    <div><dt>Role</dt><dd>Engineering co-op</dd></div>
-    <div><dt>Tools</dt><dd>Python, OpenCV, MATLAB</dd></div>
-  </dl>
-
-  <section class="part">
-    <h2>Speed and spin from video</h2>
-    <p>A camera beside the green records each putt at a high frame rate, and a Hough circle transform finds the ball in every frame. The ball's radius is known, 21.35&nbsp;mm, so pixels can be converted to metres. The movement between frames gives the launch speed.</p>
-    <p>For spin, the lines marked on the ball are found in each frame, and their angles are followed over time. The slope of angle against time is the spin rate.</p>
-    <p>I adapted an existing MATLAB golf ball tracker to putting footage, then rewrote it in Python with OpenCV to run on an NVIDIA Jetson with a Raspberry Pi camera.</p>
-    <figure class="narrow">
-      <img src="spin-angle.png" alt="Angle of several tracked lines plotted against frame number, each roughly a straight line with a dashed linear fit" width="840" height="630">
-      <figcaption>Angles of the tracked lines during one putt. The slopes of the dashed fits give the spin rate.</figcaption>
-    </figure>
-  </section>
-
-  <section class="part">
-    <h2>How far a putt rolls</h2>
-    <p>The ball is modelled as a solid sphere that rolls without slipping and is slowed down by the green. The 5/7 comes from its rotational inertia.</p>
-    <p class="eq">a = −(5/7) · g · (μ + ρ · v)</p>
-    <p>During the co-op, the model had only the term that grows with speed, ρ. It was solved in MATLAB with <code>ode45</code> and fit with <code>fmincon</code> to 90 putts on an indoor green. It missed by 0.32&nbsp;m RMS, with slow putts predicted too long and fast ones too short.</p>
-    <p>A later refit added the constant term, μ, and the pattern went away. With μ&nbsp;=&nbsp;0.072 and ρ&nbsp;=&nbsp;0.028&nbsp;s/m, the RMS error is 0.11&nbsp;m.</p>
-    <figure class="wide">
-      <div class="putts" data-putt="putts.json">
-        <canvas role="img" aria-label="Launch speed against roll distance for 90 putts in three groups, around 2.1, 2.5, and 2.9 metres per second. The model's curve runs through the middle of each group, from about 2.6 to 5.4 metres."></canvas>
-        <div class="controls"><button class="button" type="button" data-pause>Pause</button><output data-result></output></div>
+  <section class="sheet page">
+    <header class="site-header">
+      <a class="brand" href="../../">Michael McPhee</a>
+      <nav class="links" aria-label="Links">
+        <a href="https://github.com/michaelmcphee">GitHub</a>
+        <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>
+        <a href="mailto:mimcphee@uwaterloo.ca">Email</a>
+        <a class="button solid" href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
+      </nav>
+    </header>
+    <div class="head">
+      <h1>Golf ball tracking and putt model</h1>
+      <p class="lead">Measuring the speed and spin of a putt from high-speed video, and predicting how far the ball will roll.</p>
+    </div>
+    <div class="strip"><div class="film"><video data-src="tracker.mp4" poster="tracker.jpg" muted loop playsinline controls preload="none" aria-label="Slow-motion side view of a putter striking a golf ball, with a circle tracking the ball" width="1280" height="256"></video></div></div>
+    <div class="body">
+      <div class="main">
+        <div class="putts" data-putt="putts.json">
+          <canvas role="img" aria-label="Launch speed against roll distance for 90 putts in three groups, around 2.1, 2.5, and 2.9 metres per second. The model's curve runs through the middle of each group, from about 2.6 to 5.4 metres."></canvas>
+          <div class="controls"><button class="button" type="button" data-pause>Pause</button><output data-result></output></div>
+        </div>
       </div>
-      <figcaption>The dots are where 90 real putts stopped, and the orange curve is where the model says they stop. The ball replays one putt after another at real speed. Click at any height to putt at that speed.</figcaption>
-    </figure>
+      <div class="side">
+      <div class="under">
+        <p>Above, a putt in slow motion. The tracker fits the blue circle to the ball in every frame, and follows the lines on it to measure spin.</p>
+        <p>The dots are where 90 real putts stopped, and the orange curve is where the model says they stop. The ball replays one putt after another at real speed. Click at any height to putt at that speed.</p>
+      </div>
+      <div class="card">
+        <div class="cells">
+          <dl><dt>Where</dt><dd>Research Grade Sports</dd></dl>
+          <dl><dt>When</dt><dd>January to April 2024</dd></dl>
+        </div>
+        <div class="cells">
+          <dl><dt>Role</dt><dd>Engineering <span class="nb">co-op</span></dd></dl>
+          <dl><dt>Place</dt><dd>Harrogate, England</dd></dl>
+        </div>
+        <div class="cells">
+          <dl style="--share: 2"><dt>Tools</dt><dd>Python, OpenCV, MATLAB</dd></dl>
+          <dl><dt>Sheet</dt><dd>1 of 3</dd></dl>
+        </div>
+      </div>
+      </div>
+    </div>
   </section>
 
-  <nav class="more" aria-label="More projects">
+  <section class="sheet text">
+    <section class="part">
+      <h2>Speed and spin from video</h2>
+      <p>A camera beside the green records each putt at a high frame rate, and a Hough circle transform finds the ball in every frame. The ball's radius is known, 21.35&nbsp;mm, so pixels can be converted to metres. The movement between frames gives the launch speed.</p>
+      <p>For spin, the lines marked on the ball are found in each frame, and their angles are followed over time. The slope of angle against time is the spin rate.</p>
+      <p>I adapted an existing MATLAB golf ball tracker to putting footage, then rewrote it in Python with OpenCV to run on an NVIDIA Jetson with a Raspberry Pi camera.</p>
+      <figure class="narrow">
+        <img src="spin-angle.webp" alt="Angle of several tracked lines plotted against frame number, each roughly a straight line with a dashed linear fit" width="840" height="630">
+        <figcaption>Angles of the tracked lines during one putt. The slopes of the dashed fits give the spin rate.</figcaption>
+      </figure>
+    </section>
+
+    <section class="part">
+      <h2>How far a putt rolls</h2>
+      <p>The ball is modelled as a solid sphere that rolls without slipping and is slowed down by the green. The 5/7 comes from its rotational inertia.</p>
+      <svg class="sketch" viewBox="0 0 420 190" role="img" aria-label="Sketch of the model: a ball 42.7&nbsp;mm across rolls to the right at speed v and spin omega, while the green slows it down with acceleration a">
+        <path d="M10 150H410"/><path class="thin" d="M24 150l-9 11M48 150l-9 11M72 150l-9 11M96 150l-9 11M120 150l-9 11M144 150l-9 11M168 150l-9 11M192 150l-9 11M216 150l-9 11M240 150l-9 11M264 150l-9 11M288 150l-9 11M312 150l-9 11M336 150l-9 11M360 150l-9 11M384 150l-9 11M408 150l-9 11"/>
+        <circle cx="190" cy="98" r="52"/><path class="thin" stroke-dasharray="14 4 4 4" d="M128 98H252M190 36V160"/>
+        <path class="mark" d="M190 98H318"/><path class="tip" d="M330 98l-17-5v10z"/><text x="338" y="104">v</text>
+        <path d="M120 128H74"/><path class="head" d="M62 128l17-5v10z"/><text x="44" y="134">a</text>
+        <path d="M158 40a66 66 0 0 1 66 1"/><path class="head" d="M233 47l-17-4 6-9z"/><text x="238" y="42">ω</text>
+        <path class="thin" d="M138 98V176M242 98V176M150 170H164M216 170H230"/><path class="head" d="M138 170l14-4v8zM242 170l-14-4v8z"/><text x="190" y="176" text-anchor="middle">42.7</text>
+      </svg>
+      <p class="eq">a = −(5/7) · g · (μ + ρ · v)</p>
+      <p>During the <span class="nb">co-op</span>, the model had only the term that grows with speed, ρ. It was solved in MATLAB with <code>ode45</code> and fit with <code>fmincon</code> to 90 putts on an indoor green. It missed by 0.32&nbsp;m RMS, with slow putts predicted too long and fast ones too short.</p>
+      <p>A later refit added the constant term, μ, and the pattern went away. With μ&nbsp;=&nbsp;0.072 and ρ&nbsp;=&nbsp;0.028&nbsp;s/m, the RMS error is 0.11&nbsp;m. That is the curve on the plot above.</p>
+    </section>
+    <div class="card">
+      <div class="cells">
+        <dl style="--share: 2"><dt>Title</dt><dd>Golf ball tracking and putt model</dd></dl>
+        <dl><dt>Sheet</dt><dd>2 of 3</dd></dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet band">
     <h2>More projects</h2>
-    <ul class="list">
-      <li><a href="../vibration-rig/">
-        <img src="../vibration-rig/thumb.jpg" alt="" width="960" height="600" loading="lazy">
-        <h3>Mass-spring-damper rig</h3>
-        <p>Shows students forced vibration on a live plot.</p>
-        <span>Ideas Clinic, 2024</span>
-      </a></li>
-      <li><a href="../stewart-platform/">
-        <img src="../stewart-platform/thumb.jpg" alt="" width="960" height="600" loading="lazy">
-        <h3>Stewart platform without ball joints</h3>
-        <p>Three joint designs for a platform that balances a ball, tested with motion studies.</p>
-        <span>MTE 380, 2025</span>
-      </a></li>
-      <li><a href="../stm32-rtos/">
-        <svg viewBox="0 0 160 100" aria-hidden="true"><path class="fill" d="M0 0h160v100H0z"/><path d="M10 40h18V20h26v20h52V20h26v20h18M10 80h44V60h52v20h26V60h18"/><path class="mark" d="M54 12v76M106 12v76"/></svg>
-        <h3>Real-time kernel on an STM32</h3>
-        <p>Threads, context switching, and preemptive scheduling, written from scratch in C and ARM assembly.</p>
-        <span>MTE 241, 2024</span>
-      </a></li>
+    <ul class="register list">
+      <li>
+        <span class="pic"><img src="../vibration-rig/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
+        <div class="title"><h3><a href="../vibration-rig/">Mass-spring-damper rig</a></h3></div>
+        <div class="about"><p>Shows students forced vibration on a live plot.</p></div>
+        <p class="where">Ideas Clinic, 2024</p>
+      </li>
+      <li>
+        <span class="pic"><img src="../stewart-platform/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
+        <div class="title"><h3><a href="../stewart-platform/">Stewart platform without ball joints</a></h3></div>
+        <div class="about"><p>Three joint designs for a platform that balances a ball, tested with motion studies.</p></div>
+        <p class="where">MTE 380, 2025</p>
+      </li>
+      <li>
+        <span class="pic"><svg viewBox="0 0 160 100" aria-hidden="true"><path d="M10 40h18V20h26v20h52V20h26v20h18M10 80h44V60h52v20h26V60h18"/><path class="mark" d="M54 12v76M106 12v76"/></svg></span>
+        <div class="title"><h3><a href="../stm32-rtos/">Real-time kernel on an STM32</a></h3></div>
+        <div class="about"><p>Threads, context switching, and preemptive scheduling, written from scratch in C and ARM assembly.</p></div>
+        <p class="where">MTE 241, 2024</p>
+      </li>
     </ul>
-  </nav>
+    <div class="card">
+      <div class="cells">
+        <dl style="--share: 2"><dt>Name</dt><dd>Michael McPhee</dd></dl>
+        <dl><dt>Sheet</dt><dd>3 of 3</dd></dl>
+      </div>
+      <nav class="cells" aria-label="Contact">
+        <a class="solid" href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a href="mailto:mimcphee@uwaterloo.ca">Email</a>
+        <a href="https://github.com/michaelmcphee">GitHub</a>
+        <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>
+      </nav>
+    </div>
+  </section>
+
 </main>
-
-<footer class="title-block">
-  <div class="name"><strong>Michael McPhee</strong>Mechatronics Engineering, University of Waterloo</div>
-  <div><span>Email</span><a href="mailto:mimcphee@uwaterloo.ca">mimcphee@uwaterloo.ca</a></div>
-  <div><span>Code</span><a href="https://github.com/michaelmcphee">GitHub</a></div>
-  <div><span>Profile</span><a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a></div>
-  <div><span>PDF</span><a href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a></div>
-</footer>
-
 </body>
 </html>

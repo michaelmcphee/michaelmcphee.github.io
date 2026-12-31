@@ -3,18 +3,18 @@
 export const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 export const TICK = 1 / 60;
 
-/* Match the canvas to its size on the page. Returns that size in CSS pixels. */
-export function sharpen(canvas, g) {
-  const box = canvas.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
-  canvas.width = Math.round(box.width * dpr);
-  canvas.height = Math.round(box.height * dpr);
+/* Match a canvas to a size on the page. Drawing on it is in page pixels after this. */
+export function sharpen(canvas, g, W = canvas.getBoundingClientRect().width, H = canvas.getBoundingClientRect().height) {
+  const dpr = Math.min(Math.max(window.devicePixelRatio || 1, 1), 2.5);
+  canvas.width = Math.round(W * dpr);
+  canvas.height = Math.round(H * dpr);
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
-  return [box.width, box.height];
+  return [W, H];
 }
 
-/* layout(W, H) after a change of size, step() every 1/60 s, draw(k) every frame, k being how far it is into the next step. */
-export function stage(root, { layout, step, draw }) {
-  const canvas = root.querySelector("canvas"), g = canvas.getContext("2d"), button = root.querySelector("[data-pause]");
+/* layout(W, H) when the box changes size, step() every 1/60 s, draw(k) every frame, k being how far it is into the next step. */
+export function stage(root, { box = root.querySelector("canvas"), layout, step, draw }) {
+  const button = root.querySelector("[data-pause]");
   let running = false, wanted = !calm, visible = false, ready = false, last = 0, owed = 0;
 
   function frame(now) {
@@ -29,11 +29,11 @@ export function stage(root, { layout, step, draw }) {
     const go = wanted && visible && ready && !document.hidden;
     if (go && !running) { running = true; last = performance.now(); requestAnimationFrame(frame); }
     if (!go) running = false;
-    button.textContent = wanted ? "Pause" : "Play";
+    if (button) button.textContent = wanted ? "Pause" : "Play";
   }
   const redraw = () => { if (ready && !running) draw(1); };
   function resize() {
-    const [W, H] = sharpen(canvas, g);
+    const { width: W, height: H } = box.getBoundingClientRect();
     if (!W || !H) return;
     layout(W, H);
     ready = true;
@@ -41,11 +41,17 @@ export function stage(root, { layout, step, draw }) {
     update();
   }
 
-  button.addEventListener("click", () => { wanted = !wanted; update(); });
+  button?.addEventListener("click", () => { wanted = !wanted; update(); });
   document.addEventListener("visibilitychange", update);
-  document.fonts?.load("18px Gidole").then(redraw);
+  document.fonts?.load("18px Gidole").then(() => { if (ready) resize(); });
   resize();
-  new ResizeObserver(resize).observe(canvas);
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; update(); }).observe(canvas);
-  return { play() { wanted = true; update(); } };
+  new ResizeObserver(resize).observe(box);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; update(); }).observe(box);
+  return { play() { wanted = true; update(); }, redraw, resize, get paused() { return !wanted; } };
+}
+
+/* Calls back once, when the element is about to come into view. */
+export function near(element, callback, rootMargin = "900px") {
+  const watch = new IntersectionObserver(([e]) => { if (e.isIntersecting) { watch.disconnect(); callback(); } }, { rootMargin });
+  watch.observe(element);
 }

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Michael McPhee</title>
   <meta name="description" content="Michael McPhee designs controllers and gets them working on real hardware. Fourth year Mechatronics Engineering, Artificial Intelligence option, University of Waterloo.">
+  <meta name="theme-color" content="#0F2E4A">
   <meta property="og:title" content="Michael McPhee">
   <meta property="og:description" content="Controls, robotics, and machine learning. Mechatronics Engineering, University of Waterloo.">
   <meta property="og:image" content="https://michaelmcphee.github.io/assets/images/preview.png">
@@ -17,245 +18,337 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gidole&family=Libre+Franklin:wght@400;600&display=swap">
   <link rel="stylesheet" href="assets/css/style.css">
-  <noscript><style>.open canvas, .controls, .beam canvas { display: none; }</style></noscript>
+  <noscript><link rel="stylesheet" href="assets/css/still.css"></noscript>
+  <script type="module" src="assets/js/sheet.js"></script>
   <script type="module" src="assets/js/home.js"></script>
+  <script type="module" src="assets/js/search.js"></script>
   <script type="module" src="assets/js/beam.js"></script>
-  <script type="module" src="assets/js/module.js"></script>
-  <script type="module" src="assets/js/eight.js"></script>
+  <script type="module" src="assets/js/wrist.js"></script>
   <script type="module" src="assets/js/drive.js"></script>
   <script type="module" src="assets/js/media.js"></script>
 </head>
 <body>
-<main>
+<main class="sheets">
 
-  <section class="open" data-chase>
-    <canvas tabindex="0" role="application" aria-label="Simulation of a drone following you around five buildings. Use the arrow keys to move."></canvas>
-    <noscript><img class="open-still" src="assets/images/opening.webp" alt="Drawing of a drone following a person around five buildings"></noscript>
-    <div class="open-text">
+  <!-- 1. The drone -->
+  <section class="sheet plate opening" data-opening>
+    <div class="words">
       <h1>Michael McPhee</h1>
       <p>I design controllers and get them working on real hardware. I'm in fourth year Mechatronics Engineering at the University of Waterloo, in the Artificial Intelligence option.</p>
+      <nav class="links" aria-label="Links">
+        <a class="button solid" href="assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a href="mailto:mimcphee@uwaterloo.ca">Email</a>
+        <a href="https://github.com/michaelmcphee">GitHub</a>
+        <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>
+      </nav>
     </div>
-    <nav class="site-links" aria-label="Links">
-      <a href="https://github.com/michaelmcphee">GitHub</a>
-      <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>
-      <a href="mailto:mimcphee@uwaterloo.ca">Email</a>
-      <a class="button solid" href="assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
-    </nav>
-    <div class="open-note">
-      <p><strong>You're the target. Go hide.</strong>My drone's flight controller is running this, in simulation. The real one is still being designed.</p>
-      <div class="controls"><button class="button" type="button" data-pause>Pause</button><output data-record></output></div>
+    <div class="field" data-model="projects/drone/model.json" data-views="projects/drone/views.webp" tabindex="0" role="application" aria-label="Drawing of a palm-sized drone, 155 mm wide. A simulation of the drone takes off from it and follows the pointer. The arrow keys move the target.">
+      <canvas></canvas>
+      <canvas class="solid"></canvas>
+      <canvas class="over"></canvas>
+      <noscript><img src="assets/images/opening.webp" alt="Drawing of the drone from above, from the side, and from the front, with sizes in millimetres" width="1000" height="620"></noscript>
     </div>
-  </section>
-
-  <section class="ruled">
-    <div class="wrap view split">
-      <h2>Keeping track of something you can't see</h2>
-      <div class="lead">
-        <p>When a target goes behind a building or a tree, a drone has to work out where it could be by now and choose where to look next. I want to study this in graduate school: a neural network that predicts where the hidden target may be over time, and a planner trained with reinforcement learning that picks the viewpoint, both tested against rule-based methods.</p>
-        <p>The drone above uses simple rules. The orange dots are its guesses, and it flies to wherever it can check the most of them at once.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="ruled band">
-    <div class="wrap view">
-      <div class="split">
-        <h2>Ball and beam, on the real rig</h2>
-        <div class="lead">
-          <p>A steel ball rolls along a beam, and the only thing to control is the voltage on the motor that tilts it. The controller has to roll the ball from one mark to the other and stop it there. The orange line is the ball's position from the rig's own sensor.</p>
-        </div>
-      </div>
-      <div class="beam" data-beam="projects/ball-and-beam/run.json">
-        <video data-src="projects/ball-and-beam/rig.mp4" poster="projects/ball-and-beam/rig.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
-        <canvas role="img" aria-label="Video of the ball rolling between two marks at 0.10 and 0.25 metres, with its measured position plotted below. It passes the first mark by 5 millimetres and the second by half a millimetre, then stays there."></canvas>
-      </div>
-      <div class="controls end"><button class="button" type="button" data-pause>Pause</button></div>
-      <dl class="limits">
-        <div><dt>Overshoot</dt><dd><strong>3.9%</strong><i style="--used: 8.7%"></i>45% allowed</dd></div>
-        <div><dt>Settling time</dt><dd><strong>2.1 s</strong><i style="--used: 24.7%"></i>8.5 s allowed</dd></div>
-        <div><dt>Error at rest</dt><dd><strong>1.1 mm</strong><i style="--used: 18.3%"></i>6 mm allowed</dd></div>
-      </dl>
-      <div class="split after">
-        <p>Worst of four moves in a row, against the course requirements.</p>
-        <div>
-          <p>This was a lab project for two in MTE 484. I did all of the modelling, control design, and code, and my partner wrote the reports.</p>
-          <p><a class="button" href="projects/ball-and-beam/">How the controller works</a></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="ruled">
-    <div class="wrap view">
-      <h2>Experience</h2>
-      <ol class="jobs">
-        <li class="first">
-          <p class="when"><span>Jan – Aug 2026</span> <span>Brampton, ON</span></p>
-          <div>
-            <h3>MDA Space</h3>
-            <p class="role">Mission Operations Engineering Student</p>
-            <ul>
-              <li>Tested and troubleshot Canadarm2 flight camera hardware returned from orbit using an oscilloscope, breakout box, and variable DC power supply</li>
-              <li>Wrote a Python script to automate oscilloscope data collection for full test runs, then analyzed results in MATLAB and flagged anomalies to support the investigation</li>
-              <li>Led a study on electrolytic capacitor aging in the Canadarm2 Robotic Workstation video monitors, assessing the risk to on-orbit spares and presenting a swap recommendation to the Canadian Space Agency</li>
-              <li>Initiated procurement of all parts and subcontracted assembly of cable harnesses and circuit card assemblies for two camera development projects</li>
-            </ul>
-          </div>
-        </li>
-        <li>
-          <p class="when"><span>May – Aug 2025</span> <span>Markham, ON</span></p>
-          <div>
-            <h3>Low Power Futures</h3>
-            <p class="role">Robotics Engineering</p>
-            <p>Designed, built, wired, and programmed a two-wheeled robot, then modelled it in MATLAB with a Kalman filter that estimates its position and orientation.</p>
-            <p><a href="projects/kalman-filter-robot/">See the robot</a></p>
-          </div>
-          <a class="shot" href="projects/kalman-filter-robot/" tabindex="-1" aria-hidden="true"><img src="projects/kalman-filter-robot/thumb.jpg" alt="" width="960" height="600" loading="lazy"></a>
-        </li>
-        <li>
-          <p class="when"><span>Sep – Dec 2024</span> <span>Waterloo, ON</span></p>
-          <div>
-            <h3>University of Waterloo Ideas Clinic</h3>
-            <p class="role">Engineering Research Assistant</p>
-            <p>Built a mass-spring-damper rig that shows students forced vibration on a live plot. Redesigned a conveyor gearbox, taking it from under 10 minutes of runtime to continuous operation.</p>
-            <p><a href="projects/vibration-rig/">See the rig and the gearbox</a></p>
-          </div>
-          <a class="shot" href="projects/vibration-rig/" tabindex="-1" aria-hidden="true"><img src="projects/vibration-rig/thumb.jpg" alt="" width="960" height="600" loading="lazy"></a>
-        </li>
-        <li>
-          <p class="when"><span>Jan – Apr 2024</span> <span>Harrogate, England</span></p>
-          <div>
-            <h3>Research Grade Sports</h3>
-            <p class="role">Engineering Co-op</p>
-            <p>Measured the speed and spin of golf balls from video with OpenCV on an NVIDIA Jetson, and modelled how far a putt rolls to about 0.3 m RMS error. A later refit brought that down to 0.11 m.</p>
-            <p><a href="projects/golf-putt-tracking/">See the tracking and the model</a></p>
-          </div>
-          <a class="shot" href="projects/golf-putt-tracking/" tabindex="-1" aria-hidden="true"><img src="projects/golf-putt-tracking/thumb.jpg" alt="" width="960" height="600" loading="lazy"></a>
-        </li>
+    <div class="notes">
+      <h2>Notes</h2>
+      <ol>
+        <li>My flight controller is flying this, in simulation.</li>
+        <li>The frame is ready to print. The circuit board is next.</li>
+        <li>Sizes in mm.</li>
       </ol>
+      <button class="button" type="button" data-pause>Pause</button>
+    </div>
+    <div class="card">
+      <table class="parts">
+        <tbody>
+          <tr><td>9</td><td>Flow sensor</td><td>faces down</td><td>1</td></tr>
+          <tr><td>8</td><td>Battery</td><td>one cell, 530 mAh</td><td>1</td></tr>
+          <tr><td>7</td><td>Wi-Fi antenna</td><td>on the front wall</td><td>1</td></tr>
+          <tr><td>6</td><td>Frame</td><td>PLA, printed</td><td>1</td></tr>
+          <tr><td>5</td><td>Circuit board</td><td>50 × 50</td><td>1</td></tr>
+          <tr><td>4</td><td>Motor</td><td>8.5 × 20, brushed</td><td>4</td></tr>
+          <tr><td>3</td><td>Screw</td><td>M3 × 10, steel</td><td>4</td></tr>
+          <tr><td>2</td><td>Processor</td><td>ESP32-S3 module</td><td>1</td></tr>
+          <tr><td>1</td><td>Propeller</td><td>75&nbsp;mm across</td><td>4</td></tr>
+        </tbody>
+        <tfoot><tr><th scope="col">Item</th><th scope="col">Part</th><th scope="col">Description</th><th scope="col">Qty</th></tr></tfoot>
+      </table>
+      <dl class="cells">
+        <div class="title" style="--share: 1.6"><dt>Title</dt><dd><a href="projects/drone/">Palm-sized drone</a></dd></div>
+        <div><dt>Drawn by</dt><dd>Michael McPhee</dd></div>
+      </dl>
+      <dl class="cells">
+        <div><dt>Date</dt><dd>2026-12-30</dd></div>
+        <div><dt>Planned mass</dt><dd>71&nbsp;g</dd></div>
+        <div><dt>Projection</dt><dd><svg class="projection" viewBox="0 0 58 23" role="img" aria-label="Third angle"><circle cx="12" cy="11.5" r="9"/><circle cx="12" cy="11.5" r="4.5"/><path d="M32 7L54 2.5v18L32 16z"/></svg></dd></div>
+        <div><dt>Sheet</dt><dd>1 of 8</dd></div>
+      </dl>
+      <nav class="cells" aria-label="Contact">
+        <a class="solid" href="assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a href="mailto:mimcphee@uwaterloo.ca">Email</a>
+        <a href="https://github.com/michaelmcphee">GitHub</a>
+        <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>
+      </nav>
     </div>
   </section>
 
-  <section class="ruled opens" data-scroll>
-    <div class="wrap opens-view">
-      <div class="opens-text">
-        <h2>A wrist monitor for Parkinson's</h2>
-        <p>Our capstone project is a monitor worn on the wrist by people with Parkinson's disease. It has a display, a heart rate sensor, skin conductance electrodes, and a microphone. A second sensor on the ankle sends it motion data over Bluetooth.</p>
-        <p>I'm doing the mechanical design in a team of four. The case is 12.6 mm thick, with a battery tray built into the body. A teammate designed the circuit board. Nothing has been printed yet.</p>
-        <p><a class="button" href="projects/capstone/">Cut it open</a></p>
+  <!-- 2. Research -->
+  <section class="sheet search" data-search>
+    <div class="words">
+      <h2>Keeping track of something you can't see</h2>
+      <p>When a target goes behind a building, a drone has to work out where it could be by now and choose where to look next.</p>
+      <p>I want to study this in graduate school: a neural network that predicts where the hidden target may be, and a planner trained with reinforcement learning that picks the next viewpoint.</p>
+      <p>This one uses simple rules. The orange dots are its guesses, and it flies to wherever it can check the most of them at once.</p>
+      <div class="controls"><button class="button" type="button" data-pause>Pause</button></div>
+    </div>
+    <div class="field" data-model="projects/drone/model.json" tabindex="0" role="application" aria-label="Simulation of a drone looking for you between five buildings. The arrow keys move you.">
+      <canvas></canvas>
+      <canvas></canvas>
+      <noscript><img src="assets/images/search.webp" alt="Five buildings from above. Hatching covers what the drone can't see, and orange dots show where the target could be." width="920" height="572"></noscript>
+    </div>
+    <div class="card">
+      <dl class="cells">
+        <div class="title" style="--share: 1.7"><dt>Title</dt><dd>Hide and search</dd></div>
+        <div><dt>Hidden for</dt><dd data-hidden>0.0&nbsp;s</dd></div>
+        <div><dt>Your best</dt><dd data-best>0.0&nbsp;s</dd></div>
+        <div><dt>Sheet</dt><dd>2 of 8</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 3. Ball and beam -->
+  <section class="sheet rig" data-beam="projects/ball-and-beam/run.json">
+    <div class="rig-view">
+      <video data-src="projects/ball-and-beam/rig.mp4" poster="projects/ball-and-beam/rig.webp" width="1248" height="692" muted loop playsinline preload="none" aria-label="The real rig: a motor tilts a beam, and a steel ball rolls between marks at 100 and 250 millimetres"></video>
+      <canvas aria-hidden="true"></canvas>
+    </div>
+    <div class="plot">
+      <canvas tabindex="0" role="slider" aria-label="Time in the video, in seconds" aria-valuemin="0" aria-valuemax="20" aria-valuenow="12"></canvas>
+      <button class="button" type="button" data-pause>Pause</button>
+      <noscript><img src="projects/ball-and-beam/plot.webp" alt="Position of the ball over 20 seconds: four moves between 100 and 250 millimetres" width="854" height="488"></noscript>
+    </div>
+    <div class="card">
+      <div class="about">
+        <h2>Ball and beam</h2>
+        <p>Team of two. I did the modelling, control, and code.</p>
       </div>
-      <div class="module" data-module="projects/capstone/model.json">
-        <img src="projects/capstone/module.webp" alt="Exploded view of the wrist module: lens, display, battery, case, circuit board, back plate, screws, and cradle" width="1000" height="1200" loading="lazy">
-        <canvas aria-hidden="true"></canvas>
+      <table class="results">
+        <thead><tr><th scope="col">Worst of eight moves</th><th scope="col">Limit</th><th scope="col">Measured</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Overshoot</th><td>45%</td><td>3.9%</td></tr>
+          <tr><th scope="row">Settling time</th><td>8.5&nbsp;s</td><td>2.1&nbsp;s</td></tr>
+          <tr><th scope="row">Error at rest</th><td>6&nbsp;mm</td><td>1.1&nbsp;mm</td></tr>
+        </tbody>
+      </table>
+      <dl class="cells">
+        <div><dt>Designed in</dt><dd>MATLAB and Simulink</dd></div>
+        <div><dt>Runs on</dt><dd>Arduino at 1,000&nbsp;Hz</dd></div>
+      </dl>
+      <div class="cells">
+        <dl><dt>Course</dt><dd>MTE 484</dd></dl>
+        <dl><dt>Term</dt><dd>Fall 2026</dd></dl>
+        <dl><dt>Sheet</dt><dd>3 of 8</dd></dl>
+        <a class="solid" href="projects/ball-and-beam/">How it works</a>
       </div>
     </div>
   </section>
 
-  <section class="ruled">
-    <div class="wrap view flight">
-      <div>
-        <h2>A drone of my own</h2>
-        <p>I'm designing a palm-sized drone with its own circuit board, frame, and flight code. In the end it should follow a moving target and find it again after it is hidden.</p>
-        <p>Here it flies a figure eight in gusty wind, in simulation, with sensor noise, delay, and uneven motors. It stays on its path with an RMS error of 1.6 cm. Click near it to push it away.</p>
-        <p><a class="button" href="projects/drone/">How it flies</a></p>
-      </div>
-      <div class="eight" data-eight>
-        <canvas role="img" aria-label="Simulation of the drone flying a figure eight in gusty wind, with its distance from the target plotted below"></canvas>
-        <div class="controls"><button class="button solid" type="button" data-push>Push it</button><button class="button" type="button" data-pause>Pause</button><output data-result></output></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="ruled">
-    <div class="wrap view">
-      <div class="split">
-        <h2>Navigation on a TurtleBot 4</h2>
-        <div class="lead">
-          <p>Give the robot a goal on a map, and it plans a path around the obstacles with A*, then follows it while an extended Kalman filter estimates where it is. A team of three built it over four labs in MTE 544, first in simulation and then on the real robot.</p>
-          <p><a class="button" href="projects/turtlebot-navigation/">How it navigates</a></p>
+  <!-- 4. Experience -->
+  <section class="sheet band">
+    <h2>Experience</h2>
+    <ol class="register jobs">
+      <li class="names" aria-hidden="true"><span>Dates</span><span>Company</span><span>Work</span></li>
+      <li class="first">
+        <p class="when">Jan – Aug 2026 <span>Brampton, ON</span></p>
+        <div>
+          <h3>MDA Space</h3>
+          <p class="role">Mission Operations Engineering Student</p>
         </div>
-      </div>
-      <div class="pair">
-        <figure>
-          <video data-src="projects/turtlebot-navigation/path-following.mp4" poster="projects/turtlebot-navigation/path-following.jpg" width="720" height="720" muted loop playsinline controls preload="none" aria-label="The TurtleBot driving through the lab course past walls and traffic cones"></video>
-          <figcaption>Following a planned path through the lab course, at twice the real speed.</figcaption>
-        </figure>
-        <figure>
-          <div class="drive" data-drive="projects/turtlebot-navigation/drive.json">
-            <canvas role="img" aria-label="Map of the room from above. The robot follows a planned path between walls and obstacles to its goal."></canvas>
-            <button class="button" type="button" data-pause>Pause</button>
-          </div>
-          <figcaption>Two real runs on the map the robot made of the room, at four times the real speed. The dashed line is the planned path, and the orange line is where the robot measured that it went.</figcaption>
-        </figure>
+        <ul>
+          <li>Tested and troubleshot Canadarm2 flight camera hardware returned from orbit using an oscilloscope, breakout box, and variable DC power supply</li>
+          <li>Wrote a Python script to automate oscilloscope data collection for full test runs, then analyzed results in MATLAB and flagged anomalies to support the investigation</li>
+          <li>Led a study on electrolytic capacitor aging in the Canadarm2 Robotic Workstation video monitors, assessing the risk to on-orbit spares and presenting a swap recommendation to the Canadian Space Agency</li>
+          <li>Initiated procurement of all parts and subcontracted assembly of cable harnesses and circuit card assemblies for two camera development projects</li>
+        </ul>
+      </li>
+      <li>
+        <p class="when">May – Aug 2025 <span>Markham, ON</span></p>
+        <div>
+          <h3>Low Power Futures</h3>
+          <p class="role">Robotics Engineering</p>
+        </div>
+        <div>
+          <p>Designed, built, wired, and programmed a two-wheeled robot, then modelled it in MATLAB with a Kalman filter that estimates its position and orientation.</p>
+          <p><a href="projects/kalman-filter-robot/">See the robot</a></p>
+        </div>
+        <a class="pic" href="projects/kalman-filter-robot/" tabindex="-1" aria-hidden="true"><img src="projects/kalman-filter-robot/thumb.jpg" alt="" width="960" height="600" loading="lazy"></a>
+      </li>
+      <li>
+        <p class="when">Sep – Dec 2024 <span>Waterloo, ON</span></p>
+        <div>
+          <h3>University of Waterloo Ideas Clinic</h3>
+          <p class="role">Engineering Research Assistant</p>
+        </div>
+        <div>
+          <p>Built a mass-spring-damper rig that shows students forced vibration on a live plot. Redesigned a conveyor gearbox, taking it from under 10 minutes of runtime to continuous operation.</p>
+          <p><a href="projects/vibration-rig/">See the rig and the gearbox</a></p>
+        </div>
+        <a class="pic" href="projects/vibration-rig/" tabindex="-1" aria-hidden="true"><img src="projects/vibration-rig/thumb.jpg" alt="" width="960" height="600" loading="lazy"></a>
+      </li>
+      <li>
+        <p class="when">Jan – Apr 2024 <span>Harrogate, England</span></p>
+        <div>
+          <h3>Research Grade Sports</h3>
+          <p class="role">Engineering Co-op</p>
+        </div>
+        <div>
+          <p>Measured the speed and spin of golf balls from video with OpenCV on an NVIDIA Jetson, and modelled how far a putt rolls to about 0.3&nbsp;m RMS error. A later refit brought that down to 0.11&nbsp;m.</p>
+          <p><a href="projects/golf-putt-tracking/">See the tracking and the model</a></p>
+        </div>
+        <a class="pic" href="projects/golf-putt-tracking/" tabindex="-1" aria-hidden="true"><img src="projects/golf-putt-tracking/thumb.jpg" alt="" width="960" height="600" loading="lazy"></a>
+      </li>
+    </ol>
+    <div class="card">
+      <div class="cells">
+        <dl class="title" style="--share: 1.6"><dt>Title</dt><dd>Experience</dd></dl>
+        <dl><dt>Total</dt><dd>20 months</dd></dl>
+        <dl><dt>Sheet</dt><dd>4 of 8</dd></dl>
       </div>
     </div>
   </section>
 
-  <section class="ruled">
-    <div class="wrap view">
-      <h2>More projects</h2>
-      <ul class="list">
-        <li><a href="https://michaelmcphee.github.io/spinny-circles/">
-          <img src="projects/spinny-circles/thumb.jpg" alt="" width="960" height="600" loading="lazy">
-          <h3>Spinny Circles</h3>
-          <p>Draw anything, and a chain of spinning arrows draws it back using a Fourier series.</p>
-          <span>For fun, 2026</span>
-        </a></li>
-        <li><a href="projects/stewart-platform/">
-          <img src="projects/stewart-platform/thumb.jpg" alt="" width="960" height="600" loading="lazy">
-          <h3>Stewart platform without ball joints</h3>
-          <p>Three joint designs for a platform that balances a ball, tested with motion studies.</p>
-          <span>MTE 380, 2025</span>
-        </a></li>
-        <li><a href="projects/stm32-rtos/">
-          <svg viewBox="0 0 160 100" aria-hidden="true"><path class="fill" d="M0 0h160v100H0z"/><path d="M10 40h18V20h26v20h52V20h26v20h18M10 80h44V60h52v20h26V60h18"/><path class="mark" d="M54 12v76M106 12v76"/></svg>
-          <h3>Real-time kernel on an STM32</h3>
-          <p>Threads, context switching, and preemptive scheduling, written from scratch in C and ARM assembly.</p>
-          <span>MTE 241, 2024</span>
-        </a></li>
-        <li><a href="projects/digital-caliper/">
-          <img src="projects/digital-caliper/thumb.jpg" alt="" width="960" height="600" loading="lazy">
-          <h3>3D-printed digital caliper</h3>
-          <p>A rack and pinion turns a potentiometer, and an Arduino converts its voltage to a distance.</p>
-          <span>MTE 201, 2023</span>
-        </a></li>
-        <li><a href="projects/typing-gantry/">
-          <img src="projects/typing-gantry/thumb.jpg" alt="" width="960" height="600" loading="lazy">
-          <h3>LEGO robot that types</h3>
-          <p>A gantry over a real keyboard that types what its sensors tell it to and sends it as a text message.</p>
-          <span>MTE 100, 2022</span>
-        </a></li>
-      </ul>
+  <!-- 5. Wrist monitor -->
+  <section class="sheet plate wrist" data-wrist="projects/capstone/model.json">
+    <div class="words">
+      <h2>A wrist monitor for Parkinson's</h2>
+      <p>Our capstone project is a monitor worn on the wrist by people with Parkinson's disease. It has a display, a heart rate sensor, skin conductance electrodes, and a microphone. A second sensor on the ankle sends it motion data over Bluetooth.</p>
+      <p>I'm doing the mechanical design in a team of four. Nothing has been printed yet.</p>
+    </div>
+    <div class="field" role="img" aria-label="Exploded view of the wrist monitor with nine numbered parts, and flat views with its sizes: 48.8 by 42.8 by 12.6 millimetres">
+      <canvas class="solid"></canvas>
+      <canvas class="over"></canvas>
+      <noscript><img src="projects/capstone/drawing.webp" alt="Exploded view of the wrist monitor with numbered parts, and flat views with sizes" width="1000" height="700" loading="lazy"></noscript>
+    </div>
+    <div class="card">
+      <table class="parts">
+        <tbody>
+          <tr><td>9</td><td>Cradle</td><td>flexible TPU</td><td>1</td></tr>
+          <tr><td>8</td><td>Screw and insert</td><td>M1.6</td><td>4</td></tr>
+          <tr><td>7</td><td>Back plate</td><td>window for the heart sensor</td><td>1</td></tr>
+          <tr><td>6</td><td>Circuit board</td><td>45 × 35, a teammate's design</td><td>1</td></tr>
+          <tr><td>5</td><td>Button</td><td>held in by the circuit board</td><td>2</td></tr>
+          <tr><td>4</td><td>Case</td><td>printed, battery tray built in</td><td>1</td></tr>
+          <tr><td>3</td><td>Battery</td><td>150 mAh</td><td>1</td></tr>
+          <tr><td>2</td><td>Display</td><td>1.8 inch, on a folded ribbon</td><td>1</td></tr>
+          <tr><td>1</td><td>Lens</td><td>1&nbsp;mm clear acrylic</td><td>1</td></tr>
+        </tbody>
+        <tfoot><tr><th scope="col">Item</th><th scope="col">Part</th><th scope="col">Description</th><th scope="col">Qty</th></tr></tfoot>
+      </table>
+      <dl class="cells">
+        <div class="title" style="--share: 1.6"><dt>Title</dt><dd>Wrist monitor</dd></div>
+        <div><dt>Mechanical design</dt><dd>Michael McPhee</dd></div>
+      </dl>
+      <div class="cells">
+        <dl><dt>Course</dt><dd>MTE 481</dd></dl>
+        <dl><dt>Planned mass</dt><dd>24&nbsp;g</dd></dl>
+        <dl><dt>Sheet</dt><dd>5 of 8</dd></dl>
+        <a class="solid" href="projects/capstone/">Take it apart</a>
+      </div>
     </div>
   </section>
 
-  <section class="ruled">
-    <div class="wrap view about">
-      <div class="study">
-        <h2>Education</h2>
-        <img src="assets/images/profile-image/avatar.jpeg" alt="Michael McPhee" width="470" height="450" loading="lazy">
-        <h3>University of Waterloo</h3>
+  <!-- 6. TurtleBot -->
+  <section class="sheet robot">
+    <div class="words">
+      <h2>Navigation on a TurtleBot 4</h2>
+      <p>Give the robot a goal on a map, and it plans a path around the obstacles with A*, then follows it while an extended Kalman filter estimates where it is.</p>
+      <p>A team of three built it over four labs, first in simulation and then on the real robot.</p>
+      <div class="film"><video data-src="projects/turtlebot-navigation/path-following.mp4" poster="projects/turtlebot-navigation/path-following.jpg" width="720" height="720" muted loop playsinline controls preload="none" aria-label="The TurtleBot following a planned path through the lab course, past walls and traffic cones, at twice the real speed"></video></div>
+    </div>
+    <div class="drive" data-drive="projects/turtlebot-navigation/drive.json">
+      <canvas role="img" aria-label="Floor plan of the lab course. The robot follows a planned path between walls and obstacles to its goal."></canvas>
+      <button class="button" type="button" data-pause>Pause</button>
+      <noscript><img src="projects/turtlebot-navigation/plan.webp" alt="Floor plan of the lab course with one of the runs" width="860" height="632" loading="lazy"></noscript>
+    </div>
+    <div class="card">
+      <div class="cells">
+        <dl class="title" style="--share: 1.7"><dt>Title</dt><dd>Two runs through the lab course</dd></dl>
+        <dl><dt>Course</dt><dd>MTE 544</dd></dl>
+        <dl><dt>Term</dt><dd>Fall 2026</dd></dl>
+        <dl><dt>Sheet</dt><dd>6 of 8</dd></dl>
+        <a class="solid" href="projects/turtlebot-navigation/">How it navigates</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. More projects -->
+  <section class="sheet band">
+    <h2>More projects</h2>
+    <ul class="register list">
+      <li>
+        <span class="pic"><img src="projects/stewart-platform/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
+        <div class="title"><h3><a href="projects/stewart-platform/">Stewart platform without ball joints</a></h3></div>
+        <div class="about"><p>Three joint designs for a platform that balances a ball, tested with motion studies.</p></div>
+        <p class="where">MTE 380, 2025</p>
+      </li>
+      <li>
+        <span class="pic"><svg viewBox="0 0 160 100" aria-hidden="true"><path d="M10 40h18V20h26v20h52V20h26v20h18M10 80h44V60h52v20h26V60h18"/><path class="mark" d="M54 12v76M106 12v76"/></svg></span>
+        <div class="title"><h3><a href="projects/stm32-rtos/">Real-time kernel on an STM32</a></h3></div>
+        <div class="about"><p>Threads, context switching, and preemptive scheduling, written from scratch in C and ARM assembly.</p></div>
+        <p class="where">MTE 241, 2024</p>
+      </li>
+      <li>
+        <span class="pic"><img src="projects/spinny-circles/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
+        <div class="title"><h3><a href="https://michaelmcphee.github.io/spinny-circles/">Spinny Circles</a></h3></div>
+        <div class="about"><p>Draw anything, and a chain of spinning arrows draws it back using a Fourier series.</p></div>
+        <p class="where">For fun, 2026</p>
+      </li>
+      <li>
+        <span class="pic"><img src="projects/digital-caliper/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
+        <div class="title"><h3><a href="projects/digital-caliper/">3D-printed digital caliper</a></h3></div>
+        <div class="about"><p>A rack and pinion turns a potentiometer, and an Arduino converts its voltage to a distance.</p></div>
+        <p class="where">MTE 201, 2023</p>
+      </li>
+      <li>
+        <span class="pic"><img src="projects/typing-gantry/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
+        <div class="title"><h3><a href="projects/typing-gantry/">LEGO robot that types</a></h3></div>
+        <div class="about"><p>A gantry over a real keyboard that types what its sensors tell it to and sends it as a text message.</p></div>
+        <p class="where">MTE 100, 2022</p>
+      </li>
+    </ul>
+    <div class="card">
+      <div class="cells">
+        <dl class="title" style="--share: 1.6"><dt>Title</dt><dd>More projects</dd></dl>
+        <dl><dt>Years</dt><dd>2022 – 2026</dd></dl>
+        <dl><dt>Sheet</dt><dd>7 of 8</dd></dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Education, skills, and the rest -->
+  <section class="sheet person">
+    <div class="study">
+      <h2>Education</h2>
+      <img src="assets/images/profile-image/avatar.jpeg" alt="Michael McPhee" width="470" height="450" loading="lazy">
+      <h3>University of Waterloo</h3>
+      <div>
         <p>BASc in Mechatronics Engineering, Artificial Intelligence option, graduating April 2027</p>
         <p>92% cumulative average. Dean's Honours List in 2A and 2B, and Term Distinction in 3A and 3B.</p>
       </div>
-      <div>
-        <h2>Skills</h2>
-        <dl class="table">
-          <div><dt>Programming</dt><dd>Python, MATLAB, Simulink, C/C++, ARM assembly, Git, Linux</dd></div>
-          <div><dt>Machine learning</dt><dd>PyTorch, scikit-learn, XGBoost, neural networks, transformers, decision trees, ensembles</dd></div>
-          <div><dt>Controls and robotics</dt><dd>System identification, pole placement, PID, discrete-time control, Kalman filtering, ROS 2</dd></div>
-          <div><dt>Embedded</dt><dd>STM32, Arduino, NVIDIA Jetson, RTOS, I²C, SPI, UART</dd></div>
-          <div><dt>Design and test</dt><dd>SolidWorks, AutoCAD, 3D printing, machining, soldering, oscilloscopes</dd></div>
-        </dl>
-      </div>
     </div>
-  </section>
-
-  <section class="ruled">
-    <div class="wrap view">
-      <div class="split">
+    <div class="skills">
+      <h2>Skills</h2>
+      <dl class="table">
+        <div><dt>Programming</dt><dd>Python, MATLAB, Simulink, C/C++, ARM assembly, Git, Linux</dd></div>
+        <div><dt>Machine learning</dt><dd>PyTorch, scikit-learn, XGBoost, neural networks, transformers, decision trees, ensembles</dd></div>
+        <div><dt>Controls and robotics</dt><dd>System identification, pole placement, PID, discrete-time control, Kalman filtering, ROS 2</dd></div>
+        <div><dt>Embedded</dt><dd>STM32, Arduino, NVIDIA Jetson, RTOS, I²C, SPI, UART</dd></div>
+        <div><dt>Design and test</dt><dd>SolidWorks, AutoCAD, 3D printing, machining, soldering, oscilloscopes</dd></div>
+      </dl>
+    </div>
+    <div class="beside">
+      <div>
         <h2>Outside of engineering</h2>
-        <p class="lead">I've acted in a few short films that a friend wrote and directed (Red Room Productions). I also have Grade 8 piano, DELF B2 in French, and Champion rank in Rocket League.</p>
+        <p>I've acted in a few short films that a friend wrote and directed (Red Room Productions). I also have Grade 8 piano, DELF B2&nbsp;in French, and Champion rank in Rocket League.</p>
       </div>
       <ul class="films">
         <li><a href="https://www.youtube.com/watch?v=Qz7eqj6hZqw&amp;t=1124s" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/Qz7eqj6hZqw/sddefault.jpg" alt="" width="640" height="480" style="aspect-ratio: 1.42" loading="lazy"><h3>Hitchhike</h3>My scene starts at 18:44</a></li>
@@ -263,16 +356,21 @@
         <li><a href="https://www.youtube.com/watch?v=bakMYyi4cUs" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/bakMYyi4cUs/sddefault.jpg" alt="" width="640" height="480" style="aspect-ratio: 1.86" loading="lazy"><h3>The Art of Dying</h3>Teaser, the full film is coming</a></li>
       </ul>
     </div>
+    <div class="card">
+      <dl class="cells">
+        <div class="title" style="--share: 1.6"><dt>Name</dt><dd>Michael McPhee</dd></div>
+        <div><dt>Email</dt><dd>mimcphee@uwaterloo.ca</dd></div>
+        <div><dt>Sheet</dt><dd>8 of 8</dd></div>
+      </dl>
+      <nav class="cells" aria-label="Contact">
+        <a class="solid" href="assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a href="mailto:mimcphee@uwaterloo.ca">Email</a>
+        <a href="https://github.com/michaelmcphee">GitHub</a>
+        <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>
+      </nav>
+    </div>
   </section>
 
 </main>
-
-<footer class="title-block">
-  <div class="name"><strong>Michael McPhee</strong>Mechatronics Engineering, University of Waterloo</div>
-  <div><span>Email</span><a href="mailto:mimcphee@uwaterloo.ca">mimcphee@uwaterloo.ca</a></div>
-  <div><span>Code</span><a href="https://github.com/michaelmcphee">GitHub</a></div>
-  <div><span>Profile</span><a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a></div>
-  <div><span>PDF</span><a href="assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a></div>
-</footer>
 </body>
 </html>

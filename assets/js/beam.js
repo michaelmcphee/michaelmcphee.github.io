@@ -1,130 +1,133 @@
-/* The real ball and beam rig on video, with its own sensor data drawn under it like a chart recorder.
-   The horizontal scale of the plot is the beam itself, so the trace hangs straight below the ball. */
+/* Sheet 3: the real ball and beam rig on video, with the log of its own sensor drawn where a laptop stood.
+   The plot is the timeline of the video: moving along it moves the video. */
 
-import { line, shape, write as label, arrowhead, INK, MARK, GREY } from "./drawing.js";
-import { sharpen, calm } from "./stage.js";
+import { SHEET, INK, SOFT, FAINT, MARK, NAVY, CENTRE, line, write, circle, hatched, tag, widthOf } from "./drawing.js";
+import { sharpen, calm, near } from "./stage.js";
 
-const UNITS = 1364, PER_MM = 2.852, ZERO = 202.04;       // video pixels, and where a position in mm sits on them
-const TARGETS = [100, 250], BAND = { 100: 6, 250: 10 };  // mm, with the allowed error at rest
-const LIMITS = [100 - 67.5, 250 + 67.5];                 // 45% of a 150 mm step past each target
-const WINDOW = 8, LOOP = 20;                             // seconds on the chart, and in the video
+const PICTURE = 1248, ZERO = 145.63, PER_MM = 2.2816;       // pixels: width of the video, and where a position in mm is in it
+const LOOP = 20, START = 12.4;                              // s
+const LIMITS = [100 - 67.5, 250 + 67.5];                    // mm: 45% of a 150 mm move past each mark
+const LOW = 20, HIGH = 330;                                 // mm at the bottom and the top of the plot
+const clip = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 
-export async function mountBeam(root) {
-  const video = root.querySelector("video"), canvas = root.querySelector("canvas"), button = root.parentElement.querySelector("[data-pause]"), g = canvas.getContext("2d");
+async function mountBeam(root) {
+  const video = root.querySelector("video"), [above, plot] = root.querySelectorAll("canvas"), button = root.querySelector("[data-pause]"), f = above.getContext("2d"), g = plot.getContext("2d");
   const run = await (await fetch(root.dataset.beam)).json(), n = run.tenths.length;
-  let W = 0, H = 0, now = 95 / 30, hover = null, wanted = !calm, near = false;
+  let now = START, wanted = !calm, visible = false, resume = 0, next = null, left = 0, right = 1;
 
   const wrap = t => ((t % LOOP) + LOOP) % LOOP;
   const position = t => { const i = wrap(t) * run.rate, a = Math.floor(i) % n; return (run.tenths[a] + (run.tenths[(a + 1) % n] - run.tenths[a]) * (i % 1)) / 10; };
-  const target = t => { t = wrap(t); let v = run.target.at(-1)[1]; for (const [at, mm] of run.target) if (t >= at) v = mm; return v; };
+  const goal = t => run.target.filter(([at]) => at <= wrap(t)).at(-1)?.[1] ?? run.target.at(-1)[1];
 
-  /* How far the ball goes past each target, and when. */
-  const peaks = run.target.map(([at, mm]) => {
-    const out = mm === 250 ? 1 : -1;
-    let best = { past: -Infinity };
-    for (let t = 0.8; t < 4.5; t += 1 / run.rate) { const past = (position(at + t) - mm) * out; if (past > best.past) best = { time: at + t, past, mm }; }
-    return best;
-  });
+  /* ---------- Drawing ---------- */
 
-  function layout() {
-    [W, H] = sharpen(canvas, g);
-    draw();
+  /* The two marks, on flags over the beam. The orange one is where the ball should be. */
+  function flags() {
+    const W = above.clientWidth, H = above.clientHeight, k = video.offsetWidth / PICTURE, size = W < 640 ? 17 : 19, half = size * 0.85;
+    f.clearRect(0, 0, W, H);
+    for (const mm of [100, 250]) {
+      const on = mm === goal(now), x = video.offsetLeft + k * (ZERO + PER_MM * mm), y = 60 * k, w = widthOf(f, mm + " mm", size) + 20;
+      line(f, [[x, y + half], [x, 102 * k]], { width: 2, color: on ? MARK : "#FFFFFF" });
+      f.fillStyle = on ? MARK : "#FFFFFF";
+      f.fillRect(x - w / 2, y - half, w, 2 * half);
+      write(f, mm + " mm", x, y, { size, color: NAVY, align: "center", middle: true });
+    }
   }
 
-  const write = (text, x, y, { size = small() ? 15 : 17, halo, ...rest } = {}) => label(g, text, x, y, { size, halo: halo && "#FFFFFF", ...rest });
-  const small = () => W < 640;
-  /* Thin line with a zigzag, the drafting sign for a part that is cut off. */
-  const cut = (a, b) => {
-    const d = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / d, (b[1] - a[1]) / d], v = [-u[1], u[0]], z = small() ? 4 : 7, p = (s, o) => [a[0] + u[0] * s + v[0] * o, a[1] + u[1] * s + v[1] * o];
-    line(g, [a, p(d / 2 - z, 0), p(d / 2 - z / 2, -z), p(d / 2 + z / 2, z), p(d / 2 + z, 0), b], { width: 1 });
-  };
+  function chart() {
+    const W = plot.clientWidth, H = plot.clientHeight, small = W < 560, size = small ? 16 : 19, top = small ? 66 : 74, bottom = H - (small ? 34 : 44);
+    left = small ? 46 : 84; right = W - (small ? 18 : 30);
+    const X = t => left + (right - left) * t / LOOP, Y = mm => bottom - (bottom - top) * (mm - LOW) / (HIGH - LOW);
+    g.clearRect(0, 0, W, H);
+    g.lineJoin = g.lineCap = "round";
+    write(g, small ? "Position of the ball, mm" : "Position of the ball in mm, from the rig's own sensor", small ? 14 : 24, small ? 32 : 36, { size });
+
+    hatched(g, left, Y(HIGH), right - left, Y(LIMITS[1]) - Y(HIGH));                     // the limits for overshoot
+    hatched(g, left, Y(LIMITS[0]), right - left, Y(LOW) - Y(LIMITS[0]));
+    for (const mm of LIMITS) line(g, [[left, Y(mm)], [right, Y(mm)]]);
+    write(g, "45% overshoot is the limit", right, Y(LIMITS[1]) + 21, { size: small ? 15 : 17, color: SOFT, align: "right" });
+    for (let t = 0; t <= LOOP; t += 5) {
+      line(g, [[X(t), bottom], [X(t), bottom + 6]]);
+      write(g, t ? String(t) : "0 s", X(t), bottom + (small ? 24 : 28), { size: 16, color: SOFT, align: "center" });
+    }
+    const steps = [[0, run.target.at(-1)[1]]];
+    for (const [t, mm] of run.target) steps.push([t, steps.at(-1)[1]], [t, mm]);
+    line(g, [...steps, [LOOP, steps.at(-1)[1]]].map(([t, mm]) => [X(t), Y(mm)]), { width: 1.2, dash: CENTRE });
+    for (const mm of [100, 250]) write(g, String(mm), left - (small ? 7 : 12), Y(mm), { size, align: "right", middle: true });
+
+    const all = run.tenths.map((v, i) => [X(i / run.rate), Y(v / 10)]), here = [X(now), Y(position(now))];
+    line(g, all, { width: 1.6, color: FAINT });
+    line(g, [...all.slice(0, Math.floor(now * run.rate) + 1), here], { width: small ? 2.6 : 3.2, color: MARK });
+    circle(g, here, small ? 6 : 7, { fill: MARK, width: 0 });
+    const text = position(now).toFixed(0) + " mm", over = here[0] + 16 + widthOf(g, text, size) + 18 > right;
+    tag(g, text, here[0] + (over ? -16 : 16), here[1], { size, left: over });
+  }
 
   function draw() {
-    if (!W) return;
-    const k = W / UNITS, strip = video.offsetTop, X = mm => (ZERO + PER_MM * mm) * k, Y = v => strip + v * k;
-    const top = Y(236) + 6, rate = (H - top - 6) / WINDOW, right = 1062 * k, left = X(small() ? 4 : -8);
-    const at = position(now);
-    g.clearRect(0, 0, W, H);
-
-    // Gauge above the beam: both targets, and the overshoot limits as hatched stops
-    const y = strip - (small() ? 12 : 20), stop = small() ? 9 : 13;
-    line(g, [[X(12), y], [X(338), y]], { width: 1 });
-    [[X(12), X(LIMITS[0])], [X(LIMITS[1]), X(338)]].forEach(([a, b]) => {
-      g.save(); g.beginPath(); g.rect(a, y - stop, b - a, stop); g.clip(); g.beginPath();
-      for (let x = a - stop; x < b; x += 5) { g.moveTo(x, y); g.lineTo(x + stop, y - stop); }
-      g.strokeStyle = INK; g.lineWidth = 1; g.stroke(); g.restore();
-      g.strokeStyle = INK; g.lineWidth = 1; g.strokeRect(a, y - stop, b - a, stop);
-    });
-    const limit = small() ? "45%" : W < 1150 ? "45% limit" : "Overshoot limit, 45%";
-    write(limit, X(338), y - stop - 9, { align: "right" });
-    write(limit, X(12), y - stop - 9);
-    for (const mm of TARGETS) {
-      line(g, [[X(mm), y - stop], [X(mm), y]], { width: 1.4 });
-      write((mm / 1000).toFixed(2) + " m", X(mm), y - stop - 9, { align: "center" });
-    }
-    const aim = X(target(now));
-    line(g, [[aim, y - stop], [aim, y]], { width: 4 });
-    shape(g, [[X(at), y + 1], [X(at) - 6, y + 11], [X(at) + 6, y + 11]], MARK, 0);
-
-    // Where the photo was cut
-    cut([72 * k, Y(217)], [204 * k, Y(217)]);
-    cut([976 * k, Y(217)], [1082 * k, Y(217)]);
-    cut([1082 * k, Y(217)], [1082 * k, Y(597)]);
-
-    // Time grid, newest at the top
-    for (let s = 2; s <= WINDOW; s += 2) {
-      const v = top + s * rate;
-      if (v > H - 3) continue;
-      line(g, [[left, v], [right, v]], { width: 1, color: "#DEE5E4" });
-      write(`${s} s ago`, left, v - 6, { color: GREY, size: small() ? 14 : 15 });
-    }
-    g.save();
-    g.beginPath(); g.rect(0, top, right + 12, H - top); g.clip();
-    const steps = [];                                       // the target over the window, as [seconds ago, mm] corners
-    let last = target(now);
-    steps.push([0, last]);
-    for (let s = 0; s <= WINDOW; s += 0.02) { const v = target(now - s); if (v !== last) { steps.push([s, last], [s, v]); last = v; } }
-    steps.push([WINDOW, last]);
-    shape(g, [...steps.map(([s, mm]) => [X(mm - BAND[mm]), top + s * rate]), ...[...steps].reverse().map(([s, mm]) => [X(mm + BAND[mm]), top + s * rate])], "#E4EAE9", 0);
-    line(g, steps.map(([s, mm]) => [X(mm), top + s * rate]), { width: 1.2 });
-    const trace = [];
-    for (let s = 0; s <= WINDOW; s += 1 / run.rate) trace.push([X(position(now - s)), top + s * rate]);
-    g.lineJoin = "round";
-    line(g, trace, { color: MARK, width: small() ? 2 : 2.75 });
-    for (const p of peaks) {                                // label each overshoot as it scrolls past
-      const age = wrap(now - p.time);
-      if (age < 0.35 || age > WINDOW - 0.3) continue;
-      const v = top + age * rate, inner = p.mm === 250 ? -1 : 1, x = X(p.mm) + inner * (small() ? 9 : 34);
-      if (!small()) { line(g, [[X(p.mm) + inner * 5, v], [x - inner * 6, v]], { width: 0.9 }); arrowhead(g, [x, v], [X(p.mm) + inner * 5, v], 8); }
-      write(`${p.past.toFixed(1)} mm past${small() ? "" : " the target"}`, x, v + (small() ? -5 : 5), { align: inner < 0 ? "right" : "left", halo: true });
-    }
-    g.restore();
-
-    line(g, [[X(at), Y(176)], [X(at), top]], { color: MARK, width: 1 });
-    if (hover !== null && hover > top && hover < H) {
-      const s = (hover - top) / rate, v = position(now - s), x = X(v);
-      line(g, [[left, hover], [right, hover]], { width: 0.8, color: GREY });
-      g.beginPath(); g.arc(x, hover, 5, 0, 7); g.fillStyle = MARK; g.fill(); g.lineWidth = 2; g.strokeStyle = "#FFFFFF"; g.stroke();
-      write(`${(v / 1000).toFixed(3)} m`, x + 14, hover - 9, { halo: true, size: 19 });
-    }
+    if (!plot.clientWidth) return;
+    flags();
+    chart();
+    plot.setAttribute("aria-valuenow", now.toFixed(1));
+    plot.setAttribute("aria-valuetext", `${now.toFixed(1)} seconds, ball at ${position(now).toFixed(0)} millimetres`);
   }
+  function layout() { sharpen(above, f, above.clientWidth, above.clientHeight); sharpen(plot, g, plot.clientWidth, plot.clientHeight); draw(); }
 
-  /* Draw in step with the video, one plot for each video frame when the browser can tell us about them. */
-  const frame = (t, info) => { now = info ? info.mediaTime : video.currentTime; draw(); next(); };
-  const next = () => { if (!video.paused) video.requestVideoFrameCallback ? video.requestVideoFrameCallback(frame) : requestAnimationFrame(t => frame(t)); };
-  video.addEventListener("play", next);
+  /* ---------- Playing ---------- */
+
+  /* One plot for each frame of the video. */
+  function frame(t, info) {
+    if (video.paused) return;
+    now = wrap(info ? info.mediaTime : video.currentTime);
+    draw();
+    follow();
+  }
+  const follow = () => video.requestVideoFrameCallback ? video.requestVideoFrameCallback(frame) : requestAnimationFrame(t => frame(t));
+  video.addEventListener("play", follow);
+
+  /* The whole clip goes into memory first, so that it can jump to any moment at once. */
+  let loading = false;
+  async function load() {
+    if (loading) return;
+    loading = true;
+    const direct = video.dataset.src;
+    video.addEventListener("loadedmetadata", () => { video.currentTime = now; update(); });
+    try { video.src = URL.createObjectURL(await (await fetch(direct)).blob()); } catch { video.src = direct; }
+    video.addEventListener("error", () => { if (video.src.startsWith("blob:")) video.src = direct; });
+  }
   function update() {
-    if (near && !video.src) video.src = video.dataset.src;
-    if (near && wanted) video.play().catch(() => { wanted = false; button.textContent = "Play"; }); else video.pause();
+    if (visible) load();
+    if (visible && wanted && !resume && video.readyState) video.play().catch(() => {}); else video.pause();
     button.textContent = wanted ? "Pause" : "Play";
   }
-  button.addEventListener("click", () => { wanted = !wanted; update(); });
-  canvas.addEventListener("pointermove", e => { hover = e.clientY - canvas.getBoundingClientRect().top; if (video.paused) draw(); });
-  canvas.addEventListener("pointerleave", () => { hover = null; if (video.paused) draw(); });
-  new IntersectionObserver(([e]) => { near = e.isIntersecting; update(); }, { rootMargin: "200px" }).observe(root);
-  new ResizeObserver(layout).observe(canvas);
+  button.addEventListener("click", () => { wanted = !wanted; clearTimeout(resume); resume = 0; update(); });
+
+  /* Moving along the plot. The video goes on by itself shortly after the last move. */
+  function seek(t) {
+    now = clip(t, 0, LOOP - 0.04);
+    load();
+    video.pause();
+    if (video.seeking || !video.readyState) next = now; else video.currentTime = now;
+    clearTimeout(resume);
+    resume = setTimeout(() => { resume = 0; update(); }, 1100);
+    draw();
+  }
+  video.addEventListener("seeked", () => { if (next !== null) { video.currentTime = next; next = null; } });
+  const time = e => (e.clientX - plot.getBoundingClientRect().left - left) / (right - left) * LOOP;
+  plot.addEventListener("pointermove", e => { if (e.pointerType === "mouse" || e.buttons) seek(time(e)); });
+  plot.addEventListener("pointerdown", e => seek(time(e)));
+  plot.addEventListener("keydown", e => {
+    const by = { ArrowLeft: -0.25, ArrowDown: -0.25, ArrowRight: 0.25, ArrowUp: 0.25, PageDown: -2, PageUp: 2 }[e.key];
+    if (!by && e.key !== "Home" && e.key !== "End") return;
+    e.preventDefault();
+    seek(e.key === "Home" ? 0 : e.key === "End" ? LOOP : now + by);
+  });
+
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; update(); }, { threshold: 0.15 }).observe(root);
+  new ResizeObserver(layout).observe(root);
   document.fonts?.load("18px Gidole").then(draw);
   layout();
+  update();
+  root.scene = { seek, position, get now() { return now; }, video };
 }
 
-document.querySelectorAll("[data-beam]").forEach(mountBeam);
+for (const root of document.querySelectorAll("[data-beam]")) near(root, () => mountBeam(root));

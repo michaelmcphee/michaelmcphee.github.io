@@ -1,23 +1,20 @@
-/* Engineering drawing on a canvas: a tilting parallel projection, dimension lines, hatching, buildings and the drone.
-   World axes are in metres: x to the right, y away from the viewer, z up. */
+/* Colours and pen strokes for every drawing on the site. All canvases take their colours from here, the pages from style.css.
+   Drafting rules: thin lines for sizes, long and short dashes for centre lines, numbers upright in a gap of their line. */
 
-import { ROTORS, HOVER, rotation } from "./flight.js";
-
-export const INK = "#15191C", PAPER = "#F4F6F5", MARK = "#E5480D", GREY = "#5A646B", FAINT = "#AEBABA";
+export const SHEET = "#0F2E4A", INK = "#E9F1F6", SOFT = "#9FB6C6", FAINT = "#46647C";     // the paper, lines and text, labels, thin lines
+export const MARK = "#FF6A2B", NUMBER = "#FF8A55", NAVY = "#0B2238";                       // orange, orange for small text, text on orange
+export const DEEP = "#06121D", WALL = "#0A2136", SEEN = "#1C4868", HATCH = "#47667F";      // outline of solid parts, sides of buildings, what the drone sees, hatching
 export const FONT = 'Gidole, "DIN Alternate", Bahnschrift, sans-serif';
-const WHITE = "#FFFFFF", SHADE = "#DDE4E2";
+export const CENTRE = [16, 4, 3, 4], PHANTOM = [14, 4, 3, 4, 3, 4];                        // dash patterns
 
-/* Parallel projection. Elevation 90 degrees is a plan view, lower values show the sides of things. */
+/* Parallel projection. Elevation 90 degrees is a plan view, lower values show the sides of things. Metres, z up. */
 export class Camera {
   constructor(azimuth = 0, elevation = Math.PI / 2, scale = 1, ox = 0, oy = 0) {
     Object.assign(this, { scale, ox, oy });
     this.turn(azimuth, elevation);
   }
   turn(azimuth, elevation) {
-    this.c = Math.cos(azimuth);
-    this.s = Math.sin(azimuth);
-    this.up = Math.sin(elevation);
-    this.side = Math.cos(elevation);
+    Object.assign(this, { azimuth, elevation, c: Math.cos(azimuth), s: Math.sin(azimuth), up: Math.sin(elevation), side: Math.cos(elevation) });
     return this;
   }
   at(x, y, z = 0) {
@@ -28,8 +25,6 @@ export class Camera {
     const X = (px - this.ox) / this.scale, Y = (this.oy - py) / this.scale / this.up;
     return [X * this.c - Y * this.s, X * this.s + Y * this.c];
   }
-  /* Larger is closer to the viewer. */
-  near(x, y, z) { return z * this.up - (y * this.c - x * this.s) * this.side; }
   /* Scale and centre so that these world points fill a rectangle of the canvas. */
   fit(points, [x0, y0, x1, y1]) {
     this.scale = 1; this.ox = 0; this.oy = 0;
@@ -42,7 +37,7 @@ export class Camera {
   }
 }
 
-/* ---------- Lines ---------- */
+/* ---------- Lines and text ---------- */
 
 export function trace(g, points, close = false) {
   g.beginPath();
@@ -62,153 +57,114 @@ export function shape(g, points, fill, width = 1, color = INK) {
   if (fill) { g.fillStyle = fill; g.fill(); }
   if (width) { g.strokeStyle = color; g.lineWidth = width; g.stroke(); }
 }
+export function circle(g, [x, y], r, { fill = null, color = INK, width = 1, dash = [] } = {}) {
+  g.beginPath();
+  g.arc(x, y, r, 0, 2 * Math.PI);
+  if (fill) { g.fillStyle = fill; g.fill(); }
+  if (width) { g.strokeStyle = color; g.lineWidth = width; g.setLineDash(dash); g.stroke(); g.setLineDash([]); }
+}
 
-/* A label. halo is the colour of a soft edge that keeps it readable on top of lines. */
-export function write(g, text, x, y, { size = 17, color = INK, align = "left", halo = null } = {}) {
+/* A label on its baseline, or centred on y with middle. halo is the colour of a soft edge that keeps it readable on top of lines. */
+export function write(g, text, x, y, { size = 17, color = INK, align = "left", halo = null, middle = false } = {}) {
   g.font = `${size}px ${FONT}`;
   g.textAlign = align;
-  if (halo) { g.lineJoin = "round"; g.lineWidth = 5; g.strokeStyle = halo; g.strokeText(text, x, y); }
+  if (middle) y += size * 0.34;
+  if (halo) { g.lineJoin = "round"; g.lineWidth = 6; g.strokeStyle = halo; g.strokeText(text, x, y); }
   g.fillStyle = color;
   g.fillText(text, x, y);
 }
+export function widthOf(g, text, size = 17) { g.font = `${size}px ${FONT}`; return g.measureText(text).width; }
 
 /* Filled arrowhead at the end of a to b. */
-export function arrowhead(g, a, b, size = 9, color = INK) {
+export function arrowhead(g, a, b, size = 11, color = INK) {
   const t = Math.atan2(b[1] - a[1], b[0] - a[0]), w = 0.17;
-  g.beginPath();
-  g.moveTo(b[0], b[1]);
-  g.lineTo(b[0] - size * Math.cos(t - w), b[1] - size * Math.sin(t - w));
-  g.lineTo(b[0] - size * Math.cos(t + w), b[1] - size * Math.sin(t + w));
-  g.closePath();
+  trace(g, [b, [b[0] - size * Math.cos(t - w), b[1] - size * Math.sin(t - w)], [b[0] - size * Math.cos(t + w), b[1] - size * Math.sin(t + w)]], true);
   g.fillStyle = color;
   g.fill();
 }
 
-/* Dimension line between two floor points, moved sideways by out. The number lies on the floor too. */
-export function dimension(g, cam, a, b, out, text, { size = 15, color = INK, grow = 1 } = {}) {
-  const A = [a[0] + out[0], a[1] + out[1]], B = [b[0] + out[0], b[1] + out[1]], over = 1.18, gap = 0.18;
-  for (const [p] of [[a], [b]]) line(g, [cam.at(p[0] + out[0] * gap, p[1] + out[1] * gap), cam.at(p[0] + out[0] * over, p[1] + out[1] * over)], { color, width: 0.75 });
-  const mid = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2], from = [0, 1].map(i => mid[i] + (A[i] - mid[i]) * grow), to = [0, 1].map(i => mid[i] + (B[i] - mid[i]) * grow);
-  const p = cam.at(...from), q = cam.at(...to);
-  line(g, [p, q], { color, width: 0.75 });
-  if (grow < 0.98) return;
-  arrowhead(g, q, p, 10, color);
-  arrowhead(g, p, q, 10, color);
-  const length = Math.hypot(b[0] - a[0], b[1] - a[1]), e = [(b[0] - a[0]) / length, (b[1] - a[1]) / length];
-  const o = cam.at(0, 0), u = cam.at(...e), v = cam.at(e[1], -e[0]), k = 1 / cam.scale;
+/* Parallel lines at 45 degrees inside a rectangle: not allowed here. */
+export function hatched(g, x, y, w, h, { step = 7, color = INK, width = 0.8 } = {}) {
   g.save();
-  const m = cam.at(...mid);
-  g.transform((u[0] - o[0]) * k, (u[1] - o[1]) * k, (v[0] - o[0]) * k, (v[1] - o[1]) * k, m[0], m[1]);
-  write(g, text, 0, -6, { size, color, align: "center" });
+  g.beginPath(); g.rect(x, y, w, h); g.clip();
+  g.beginPath();
+  for (let c = x - h; c < x + w; c += step) { g.moveTo(c, y + h); g.lineTo(c + h, y); }
+  g.strokeStyle = color; g.lineWidth = width; g.stroke();
   g.restore();
 }
 
-/* Parallel lines at 45 degrees over a rectangle of floor. */
-export function hatch([w, h], step = 0.034) {
-  const lines = [];
-  for (let c = step; c < w + h; c += step) lines.push([[Math.max(0, c - h), Math.min(c, h)], [Math.min(c, w), Math.max(0, c - w)]]);
-  return lines;
+/* A value in a box, next to the point it belongs to. */
+export function tag(g, text, x, y, { size = 18, left = false, fill = SHEET, color = INK, border = INK } = {}) {
+  const w = widthOf(g, text, size) + 18, h = size + 11, x0 = left ? x - w : x;
+  g.fillStyle = fill; g.fillRect(x0, y - h / 2, w, h);
+  if (border) { g.strokeStyle = border; g.lineWidth = 1; g.strokeRect(x0, y - h / 2, w, h); }
+  write(g, text, x0 + 9, y, { size, color, middle: true });
+  return w;
 }
 
-/* ---------- Buildings ---------- */
+/* ---------- Sizes, in page pixels ---------- */
 
-/* Corners of a box seen on the page: the outline of everything it covers. */
-export function silhouette(cam, [x, y, w, d], h) {
-  const p = (i, j, z) => cam.at(x + i * w, y + j * d, z);
-  return cam.s < 0
-    ? [p(0, 1, h), p(1, 1, h), p(1, 0, h), p(1, 0, 0), p(0, 0, 0), p(0, 1, 0)]
-    : [p(0, 1, h), p(1, 1, h), p(1, 0, h), p(1, 0, 0), p(0, 0, 0), p(0, 0, h)];
-}
-
-export function building(g, cam, [x, y, w, d], h, { ink = 1 } = {}) {
-  const p = (i, j, z) => cam.at(x + i * w, y + j * d, z), top = [p(0, 0, h), p(1, 0, h), p(1, 1, h), p(0, 1, h)];
-  if (h > 1e-3 && cam.side > 1e-3) {
-    if (cam.s < 0) shape(g, [p(0, 0, 0), p(0, 1, 0), p(0, 1, h), p(0, 0, h)], SHADE, 1.4);
-    shape(g, [p(0, 0, 0), p(1, 0, 0), p(1, 0, h), p(0, 0, h)], WHITE, 0);
-    g.globalAlpha = ink;
-    const n = Math.round(w / 0.022);                    // upright shading lines
-    g.beginPath();
-    for (let i = 1; i < n; i++) { const a = p(i / n, 0, 0), b = p(i / n, 0, h); g.moveTo(...a); g.lineTo(...b); }
-    g.strokeStyle = FAINT;
-    g.lineWidth = 0.8;
-    g.stroke();
-    g.globalAlpha = 1;
-    shape(g, [p(0, 0, 0), p(1, 0, 0), p(1, 0, h), p(0, 0, h)], null, 1.4);
+/* Size between two points, on a line at height y (level) or at x (upright). The extension lines leave a small gap at the part. */
+export function level(g, a, b, y, text, { size = 17, color = INK } = {}) {
+  const [x0, x1] = [Math.min(a[0], b[0]), Math.max(a[0], b[0])], m = (x0 + x1) / 2, half = widthOf(g, text, size) / 2 + 7;
+  for (const p of [a, b]) { const d = Math.sign(y - p[1]) || 1; line(g, [[p[0], p[1] + 5 * d], [p[0], y + 6 * d]], { width: 0.9, color }); }
+  if (x1 - x0 > 2 * half + 26) {
+    line(g, [[x0, y], [m - half, y]], { width: 0.9, color }); line(g, [[m + half, y], [x1, y]], { width: 0.9, color });
+    arrowhead(g, [m, y], [x0, y], 11, color); arrowhead(g, [m, y], [x1, y], 11, color);
+    write(g, text, m, y, { size, color, align: "center", middle: true });
+  } else {                                                   // too narrow: arrows from outside, number beside them
+    line(g, [[x0 - 22, y], [x0, y]], { width: 0.9, color }); line(g, [[x1, y], [x1 + 22, y]], { width: 0.9, color });
+    arrowhead(g, [x0 - 22, y], [x0, y], 11, color); arrowhead(g, [x1 + 22, y], [x1, y], 11, color);
+    write(g, text, x1 + 28, y, { size, color, middle: true });
   }
-  shape(g, top, WHITE, 1.4);
 }
-
-/* ---------- The drone, from the sizes in its parts list (mm) ---------- */
-
-const RING = Array.from({ length: 28 }, (_, i) => [Math.cos(i / 14 * Math.PI), Math.sin(i / 14 * Math.PI)]);
-const PROP_R = 37.5, PROP_Z = 21;
-const corner = ROTORS.map(([x, y]) => [Math.sign(x) * 40, Math.sign(y) * 40]);
-
-/* Every visible face of a solid box, as [normal, corners], in body axes. */
-function faces([cx, cy, cz], [w, d, h]) {
-  const v = (i, j, k) => [cx + i * w / 2, cy + j * d / 2, cz + k * h / 2];
-  return [
-    [[0, 0, 1], [v(-1, -1, 1), v(1, -1, 1), v(1, 1, 1), v(-1, 1, 1)]],
-    [[0, 0, -1], [v(-1, -1, -1), v(1, -1, -1), v(1, 1, -1), v(-1, 1, -1)]],
-    [[1, 0, 0], [v(1, -1, -1), v(1, 1, -1), v(1, 1, 1), v(1, -1, 1)]],
-    [[-1, 0, 0], [v(-1, -1, -1), v(-1, 1, -1), v(-1, 1, 1), v(-1, -1, 1)]],
-    [[0, 1, 0], [v(-1, 1, -1), v(1, 1, -1), v(1, 1, 1), v(-1, 1, 1)]],
-    [[0, -1, 0], [v(-1, -1, -1), v(1, -1, -1), v(1, -1, 1), v(-1, -1, 1)]],
-  ];
-}
-const BATTERY = faces([0, 0, -5.1], [18, 58, 6.2]), SENSOR = faces([-19, 0, -5.3], [16, 21.6, 6.5]);
-const ANTENNA = faces([30, 0, -1], [8, 30, 1]), BOARD = faces([0, 0, 4.5], [50, 50, 1]);
-const SOCKETS = [faces([0, 7.6, 10.5], [18, 2.5, 11]), faces([0, -7.6, 10.5], [18, 2.5, 11])], CHIP = faces([0, 0, 18.1], [21, 17.8, 4.2]);
-const ARMS = corner.map(([x, y]) => { const a = Math.atan2(y, x), n = [-Math.sin(a) * 3, Math.cos(a) * 3]; return [[n[0], n[1]], [x + n[0], y + n[1]], [x - n[0], y - n[1]], [-n[0], -n[1]]]; });
-
-/* pose: {pos, quat, motors}. spin: propeller angles. ghost: hidden lines only, for when something is in front. */
-export function drone(g, cam, pose, { spin = [0, 0, 0, 0], ghost = false, width = 1, thrust = 0 } = {}) {
-  const R = rotation(pose.quat), [px, py, pz] = pose.pos;
-  const at = (x, y, z) => { x /= 1000; y /= 1000; z /= 1000; return cam.at(px + R[0][0] * x + R[0][1] * y + R[0][2] * z, py + R[1][0] * x + R[1][1] * y + R[1][2] * z, pz + R[2][0] * x + R[2][1] * y + R[2][2] * z); };
-  const near = (x, y, z) => cam.near(R[0][0] * x + R[0][1] * y + R[0][2] * z, R[1][0] * x + R[1][1] * y + R[1][2] * z, R[2][0] * x + R[2][1] * y + R[2][2] * z);
-  const ring = (x, y, z, r) => RING.map(([c, s]) => at(x + r * c, y + r * s, z));
-
-  if (ghost) {
-    for (const [x, y] of corner) line(g, ring(x, y, PROP_Z, PROP_R), { close: true, width: 0.9, dash: [3, 3] });
-    line(g, [at(corner[0][0], corner[0][1], 0), at(corner[2][0], corner[2][1], 0)], { width: 0.9, dash: [3, 3] });
-    line(g, [at(corner[1][0], corner[1][1], 0), at(corner[3][0], corner[3][1], 0)], { width: 0.9, dash: [3, 3] });
-    return;
+export function upright(g, a, b, x, text, { size = 17, color = INK } = {}) {
+  const [y0, y1] = [Math.min(a[1], b[1]), Math.max(a[1], b[1])], m = (y0 + y1) / 2;
+  for (const p of [a, b]) { const d = Math.sign(x - p[0]) || 1; line(g, [[p[0] + 5 * d, p[1]], [x + 6 * d, p[1]]], { width: 0.9, color }); }
+  if (y1 - y0 > size + 34) {
+    line(g, [[x, y0], [x, m - size * 0.75]], { width: 0.9, color }); line(g, [[x, m + size * 0.75], [x, y1]], { width: 0.9, color });
+    arrowhead(g, [x, m], [x, y0], 11, color); arrowhead(g, [x, m], [x, y1], 11, color);
+    write(g, text, x, m, { size, color, align: "center", middle: true });
+  } else {
+    line(g, [[x, y0 - 22], [x, y0]], { width: 0.9, color }); line(g, [[x, y1], [x, y1 + 22]], { width: 0.9, color });
+    arrowhead(g, [x, y0 - 22], [x, y0], 11, color); arrowhead(g, [x, y1 + 22], [x, y1], 11, color);
+    write(g, text, x + (x >= a[0] ? 10 : -10), m, { size, color, align: x >= a[0] ? "left" : "right", middle: true });
   }
+}
 
-  const solid = (f, fill) => { for (const [n, c] of f) if (near(...n) > 0) shape(g, c.map(p => at(...p)), fill, width); };
-  const post = (x, y, z0, z1, r, fill) => {              // upright cylinder: sides first, then its top
-    const a = ring(x, y, z0, r), b = ring(x, y, z1, r), d = [at(x, y, z1)[0] - at(x, y, z0)[0], at(x, y, z1)[1] - at(x, y, z0)[1]];
-    let lo = 0, hi = 0, m = -Infinity, k = Infinity;
-    a.forEach((p, i) => { const s = p[0] * -d[1] + p[1] * d[0]; if (s > m) { m = s; hi = i; } if (s < k) { k = s; lo = i; } });
-    const half = []; for (let i = hi; i !== lo; i = (i + 1) % 28) half.push(i); half.push(lo);
-    const other = []; for (let i = lo; i !== hi; i = (i + 1) % 28) other.push(i); other.push(hi);
-    const low = q => q.reduce((s, i) => s + a[i][0] * d[0] + a[i][1] * d[1], 0) / q.length, base = low(half) < low(other) ? half : other;
-    shape(g, [...base.map(i => a[i]), ...[...base].reverse().map(i => b[i])], fill, width);
-    shape(g, b, fill, width);
-  };
+/* A note with a line to the feature it describes: arrow at `to`, elbow, then a short shelf under the text. */
+export function leader(g, to, elbow, text, { size = 17, color = INK } = {}) {
+  const w = widthOf(g, text, size) + 8, way = elbow[0] < to[0] ? -1 : 1, end = [elbow[0] + way * w, elbow[1]];
+  line(g, [to, elbow, end], { width: 0.9, color });
+  arrowhead(g, elbow, to, 11, color);
+  write(g, text, (elbow[0] + end[0]) / 2, elbow[1] - 6, { size, color, align: "center" });
+}
 
-  solid(BATTERY, WHITE);
-  solid(SENSOR, WHITE);
-  solid(ANTENNA, WHITE);
-  for (const a of ARMS) shape(g, a.map(([x, y]) => at(x, y, 0)), WHITE, width);
-  const stack = () => { solid(BOARD, WHITE); SOCKETS.forEach(s => solid(s, INK)); solid(CHIP, INK); };
-  const parts = [[near(0, 0, 8), stack], ...corner.map(([x, y]) => [near(x, y, 8), () => { post(x, y, -12, 14, 5.8, WHITE); post(x, y, 14, 18, 4.2, SHADE); }])];
-  parts.sort((a, b) => a[0] - b[0]).forEach(p => p[1]());
+/* Part number in a circle, with a line to a dot on the part. */
+export function balloon(g, number, at, part, { r = 14, lit = false, fill = SHEET } = {}) {
+  const color = lit ? MARK : INK, d = Math.hypot(part[0] - at[0], part[1] - at[1]) || 1;
+  line(g, [[at[0] + (part[0] - at[0]) / d * r, at[1] + (part[1] - at[1]) / d * r], part], { width: 0.9, color });
+  circle(g, part, 2.5, { fill: color, width: 0 });
+  circle(g, at, r, { fill: lit ? MARK : fill, color, width: 1.2 });
+  write(g, String(number), ...at, { align: "center", middle: true, color: lit ? NAVY : INK });
+}
 
-  corner.map((c, i) => [near(c[0], c[1], PROP_Z), c, i]).sort((a, b) => a[0] - b[0]).forEach(([, [x, y], i]) => {
-    const front = x > 0;
-    g.globalAlpha = 0.3;
-    shape(g, ring(x, y, PROP_Z, PROP_R), WHITE, 0);
-    g.globalAlpha = 1;
-    line(g, ring(x, y, PROP_Z, PROP_R), { close: true, width: width * 1.25, color: front ? MARK : INK });
-    const c = Math.cos(spin[i]), s = Math.sin(spin[i]), blade = [];
-    for (const [u, v] of [[-37, 0], [-26, 3.6], [-6, 1.6], [6, -1.6], [26, -3.6], [37, 0], [26, 1.2], [6, 1.6], [-6, -1.6], [-26, -1.2]]) blade.push(at(x + u * c - v * s, y + u * s + v * c, PROP_Z));
-    shape(g, blade, front ? MARK : INK, 0);
-  });
+/* The target: a circle with four short lines, like the mark of a hole on a plan. */
+export function target(g, [x, y], { r = 15, width = 2, dash = [] } = {}) {
+  circle(g, [x, y], r, { color: MARK, width, dash });
+  for (const [u, v] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) line(g, [[x + u * r * 0.33, y + v * r * 0.33], [x + u * r * 1.66, y + v * r * 1.66]], { color: MARK, width: 1.2 });
+}
 
-  if (thrust) corner.forEach(([x, y], i) => {
-    const a = at(x, y, PROP_Z), b = at(x, y, PROP_Z + thrust * pose.motors[i] / HOVER);
-    line(g, [a, b], { color: MARK, width: 2 });
-    arrowhead(g, a, b, 11, MARK);
-  });
+/* A fill of thin parallel lines, for shapes that are cut through. */
+export function hatchFill(g, { step = 7, color = INK, width = 0.9, ground = SHEET } = {}) {
+  const dpr = g.getTransform().a, n = Math.round(step * dpr), tile = document.createElement("canvas"), t = tile.getContext("2d");
+  tile.width = tile.height = n;
+  t.fillStyle = ground; t.fillRect(0, 0, n, n);
+  t.strokeStyle = color; t.lineWidth = width * dpr;
+  t.beginPath();
+  for (const o of [-n, 0, n]) { t.moveTo(o - 2, n + 2); t.lineTo(o + n + 2, -2); }
+  t.stroke();
+  const fill = g.createPattern(tile, "repeat");
+  fill.setTransform(new DOMMatrix().scale(1 / dpr));
+  return fill;
 }

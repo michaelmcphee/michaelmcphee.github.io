@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mass-spring-damper rig · Michael McPhee</title>
   <meta name="description" content="A rig that lets students shake a spring and a mass at different speeds and watch how the mass responds on a live plot.">
+  <meta name="theme-color" content="#0F2E4A">
   <meta property="og:title" content="Mass-spring-damper rig">
   <meta property="og:description" content="A rig that lets students shake a spring and a mass at different speeds and watch how the mass responds on a live plot.">
   <meta property="og:image" content="https://michaelmcphee.github.io/projects/vibration-rig/thumb.jpg">
@@ -17,102 +18,149 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gidole&family=Libre+Franklin:wght@400;600&display=swap">
   <link rel="stylesheet" href="../../assets/css/style.css">
+  <noscript><link rel="stylesheet" href="../../assets/css/still.css"></noscript>
+  <script type="module" src="../../assets/js/sheet.js"></script>
+  <script type="module" src="../../assets/js/labels.js"></script>
   <script type="module" src="../../assets/js/media.js"></script>
 </head>
 <body>
+<main class="sheets">
 
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="../../">Michael McPhee</a>
-    <nav class="site-links" aria-label="Links">
-      <a href="https://github.com/michaelmcphee">GitHub</a>
-      <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>
-      <a href="mailto:mimcphee@uwaterloo.ca">Email</a>
-      <a class="button solid" href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
-    </nav>
-  </div>
-</header>
-
-<main class="wrap article">
-  <div class="intro">
-  <h1>Mass-spring-damper rig</h1>
-  <p class="lead">A rig that lets students shake a spring and a mass at different speeds and watch how the mass responds on a live plot.</p>
-
-  <figure class="hero">
-    <video data-src="rig.mp4" poster="rig.jpg" muted loop playsinline controls preload="none" aria-label="The rig shaking a hanging mass while a laptop plots input and output displacement" width="540" height="604"></video>
-    <figcaption>Turning up the motor speed raises the driving frequency. The laptop plots the input in blue and the motion of the mass in red.</figcaption>
-  </figure>
-  </div>
-
-  <dl class="meta">
-    <div><dt>Where</dt><dd>University of Waterloo Ideas Clinic</dd></div>
-    <div><dt>When</dt><dd>September to December 2024</dd></div>
-    <div><dt>Role</dt><dd>Engineering research assistant</dd></div>
-    <div><dt>Tools</dt><dd>Arduino, Python, SolidWorks</dd></div>
-  </dl>
-
-  <section class="part">
-    <h2>What it shows</h2>
-    <p>The Ideas Clinic runs hands-on engineering activities for students. I designed and built this rig there to show forced vibration: how a spring and a mass respond when their support is shaken at different frequencies.</p>
-  </section>
-
-  <section class="part">
-    <h2>How it works</h2>
-    <p>A DC motor at the base turns a short crank, which moves the top of the spring up and down through a pulley on the crossbar. The motor arm, the motor bracket, and the pulley parts were designed in SolidWorks.</p>
-    <p>An encoder on the motor gives the input displacement, and an ultrasonic sensor measures where the mass is. An Arduino reads both and sends them over UART.</p>
-  </section>
-
-  <section class="part">
-    <h2>Live plot</h2>
-    <p>A Python app plots both displacements as they arrive, so students can compare them as the frequency changes. The ultrasonic sensor sometimes glitches, so the app drops readings that are out of range or jump by more than 5&nbsp;cm.</p>
-    <p><a class="button" href="https://github.com/michaelmcphee/Python_RealTime_Serial_Plotter">Plotter code on GitHub</a></p>
-  </section>
-
-  <section class="part">
-    <h2>Conveyor gearbox</h2>
-    <p>I also redesigned the gearbox on one of the Clinic's conveyor demos, with a new enclosure, lid, and shafts. It used to last less than 10 minutes and now runs continuously.</p>
-    <figure class="wide">
-      <div class="row fit" style="--shares: 1.007fr .762fr .857fr">
-        <img src="gearbox-assembly.jpg" alt="SolidWorks render of the gearbox assembly with its gears inside the enclosure" width="1100" height="1092">
-        <img src="gearbox-enclosure.jpg" alt="SolidWorks render of the gearbox enclosure" width="1100" height="1443" loading="lazy">
-        <img src="gearbox-lid.jpg" alt="SolidWorks render of the gearbox lid" width="1100" height="1283" loading="lazy">
+  <section class="sheet page">
+    <header class="site-header">
+      <a class="brand" href="../../">Michael McPhee</a>
+      <nav class="links" aria-label="Links">
+        <a href="https://github.com/michaelmcphee">GitHub</a>
+        <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>
+        <a href="mailto:mimcphee@uwaterloo.ca">Email</a>
+        <a class="button solid" href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
+      </nav>
+    </header>
+    <div class="body tall">
+      <div class="main">
+        <div class="drawing" data-track="labels.json"><video data-src="rig.mp4" poster="rig.jpg" muted loop playsinline controls preload="none" aria-label="The rig shaking a hanging mass while a laptop plots input and output displacement" width="540" height="604"></video><canvas aria-hidden="true"></canvas></div>
       </div>
-      <figcaption>The full assembly, the enclosure, and the lid.</figcaption>
-    </figure>
+      <div class="side">
+    <div class="head">
+      <h1>Mass-spring-damper rig</h1>
+      <p class="lead">A rig that lets students shake a spring and a mass at different speeds and watch how the mass responds on a live plot.</p>
+    </div>
+      <div class="under">
+        <p>Turning up the motor speed raises the driving frequency. The laptop plots the input in blue and the motion of the mass in red.</p>
+      </div>
+      <div class="card">
+        <table class="parts">
+          <tbody>
+            <tr><td>6</td><td>Live plot</td><td>Python app</td><td>1</td></tr>
+            <tr><td>5</td><td>Arduino</td><td>reads both sensors</td><td>1</td></tr>
+            <tr><td>4</td><td>Speed knob</td><td>sets the driving frequency</td><td>1</td></tr>
+            <tr><td>3</td><td>Motor and crank</td><td>shakes the top of the spring</td><td>1</td></tr>
+            <tr><td>2</td><td>Mass</td><td>on a spring, slides on the post</td><td>1</td></tr>
+            <tr><td>1</td><td>Pulley</td><td>3D-printed</td><td>1</td></tr>
+          </tbody>
+          <tfoot><tr><th scope="col">Item</th><th scope="col">Part</th><th scope="col">Description</th><th scope="col">Qty</th></tr></tfoot>
+        </table>
+        <div class="cells">
+          <dl><dt>Where</dt><dd>University of Waterloo Ideas Clinic</dd></dl>
+        </div>
+        <div class="cells">
+          <dl><dt>When</dt><dd>September to December 2024</dd></dl>
+          <dl><dt>Role</dt><dd>Research assistant</dd></dl>
+        </div>
+        <div class="cells">
+          <dl style="--share: 2"><dt>Tools</dt><dd>Arduino, Python, SolidWorks</dd></dl>
+          <dl><dt>Sheet</dt><dd>1 of 3</dd></dl>
+        </div>
+      </div>
+      </div>
+    </div>
   </section>
 
-  <nav class="more" aria-label="More projects">
+  <section class="sheet text">
+    <section class="part">
+      <h2>What it shows</h2>
+      <p>The Ideas Clinic runs hands-on engineering activities for students. I designed and built this rig there to show forced vibration: how a spring and a mass respond when their support is shaken at different frequencies.</p>
+    </section>
+
+    <section class="part">
+      <h2>How it works</h2>
+      <p>A DC motor at the base turns a short crank, which moves the top of the spring up and down through a pulley on the crossbar. The motor arm, the motor bracket, and the pulley parts were designed in SolidWorks.</p>
+      <p>An encoder on the motor gives the input displacement, and an ultrasonic sensor measures where the mass is. An Arduino reads both and sends them over UART.</p>
+    </section>
+
+    <section class="part">
+      <h2>Live plot</h2>
+      <p>A Python app plots both displacements as they arrive, so students can compare them as the frequency changes. The ultrasonic sensor sometimes glitches, so the app drops readings that are out of range or jump by more than 5&nbsp;cm.</p>
+    </section>
+
+    <section class="part">
+      <h2>Conveyor gearbox</h2>
+      <p>I also redesigned the gearbox on one of the Clinic's conveyor demos, with a new enclosure, lid, and shafts. It used to last less than 10 minutes and now runs continuously.</p>
+      <figure class="wide">
+        <div class="labelled">
+          <div class="drawing" data-marks='[[7,470,215,640,60],[6,548,335,760,130],[5,300,370,80,480],[4,545,520,960,270],[3,551,634,960,560],[1,800,470,1010,400],[2,426,820,190,960]]'><img src="gearbox.webp" alt="CAD of the gearbox: a large gear and a pinion held between bearings in the new enclosure and lid" width="1100" height="1092"><canvas aria-hidden="true"></canvas></div>
+          <table class="parts">
+            <tbody>
+              <tr><td>7</td><td>Arm</td><td>on the output shaft</td><td>1</td></tr>
+              <tr><td>6</td><td>Bearing</td><td>two for each shaft</td><td>4</td></tr>
+              <tr><td>5</td><td>Large gear</td><td>turns the arm</td><td>1</td></tr>
+              <tr><td>4</td><td>Pinion</td><td>drives the large gear</td><td>1</td></tr>
+              <tr><td>3</td><td>Shaft</td><td>redesigned</td><td>2</td></tr>
+              <tr><td>2</td><td>Lid</td><td>redesigned</td><td>1</td></tr>
+              <tr><td>1</td><td>Enclosure</td><td>redesigned</td><td>1</td></tr>
+            </tbody>
+            <tfoot><tr><th scope="col">Item</th><th scope="col">Part</th><th scope="col">Description</th><th scope="col">Qty</th></tr></tfoot>
+          </table>
+        </div>
+      </figure>
+    </section>
+    <div class="card">
+      <div class="cells">
+        <dl style="--share: 2"><dt>Title</dt><dd>Mass-spring-damper rig</dd></dl>
+        <dl><dt>Sheet</dt><dd>2 of 3</dd></dl>
+      </div>
+      <div class="cells">
+        <a class="solid" href="https://github.com/michaelmcphee/Python_RealTime_Serial_Plotter">Plotter code on GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet band">
     <h2>More projects</h2>
-    <ul class="list">
-      <li><a href="../stewart-platform/">
-        <img src="../stewart-platform/thumb.jpg" alt="" width="960" height="600" loading="lazy">
-        <h3>Stewart platform without ball joints</h3>
-        <p>Three joint designs for a platform that balances a ball, tested with motion studies.</p>
-        <span>MTE 380, 2025</span>
-      </a></li>
-      <li><a href="../stm32-rtos/">
-        <svg viewBox="0 0 160 100" aria-hidden="true"><path class="fill" d="M0 0h160v100H0z"/><path d="M10 40h18V20h26v20h52V20h26v20h18M10 80h44V60h52v20h26V60h18"/><path class="mark" d="M54 12v76M106 12v76"/></svg>
-        <h3>Real-time kernel on an STM32</h3>
-        <p>Threads, context switching, and preemptive scheduling, written from scratch in C and ARM assembly.</p>
-        <span>MTE 241, 2024</span>
-      </a></li>
-      <li><a href="../digital-caliper/">
-        <img src="../digital-caliper/thumb.jpg" alt="" width="960" height="600" loading="lazy">
-        <h3>3D-printed digital caliper</h3>
-        <p>A rack and pinion turns a potentiometer, and an Arduino converts its voltage to a distance.</p>
-        <span>MTE 201, 2023</span>
-      </a></li>
+    <ul class="register list">
+      <li>
+        <span class="pic"><img src="../stewart-platform/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
+        <div class="title"><h3><a href="../stewart-platform/">Stewart platform without ball joints</a></h3></div>
+        <div class="about"><p>Three joint designs for a platform that balances a ball, tested with motion studies.</p></div>
+        <p class="where">MTE 380, 2025</p>
+      </li>
+      <li>
+        <span class="pic"><svg viewBox="0 0 160 100" aria-hidden="true"><path d="M10 40h18V20h26v20h52V20h26v20h18M10 80h44V60h52v20h26V60h18"/><path class="mark" d="M54 12v76M106 12v76"/></svg></span>
+        <div class="title"><h3><a href="../stm32-rtos/">Real-time kernel on an STM32</a></h3></div>
+        <div class="about"><p>Threads, context switching, and preemptive scheduling, written from scratch in C and ARM assembly.</p></div>
+        <p class="where">MTE 241, 2024</p>
+      </li>
+      <li>
+        <span class="pic"><img src="../digital-caliper/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
+        <div class="title"><h3><a href="../digital-caliper/">3D-printed digital caliper</a></h3></div>
+        <div class="about"><p>A rack and pinion turns a potentiometer, and an Arduino converts its voltage to a distance.</p></div>
+        <p class="where">MTE 201, 2023</p>
+      </li>
     </ul>
-  </nav>
+    <div class="card">
+      <div class="cells">
+        <dl style="--share: 2"><dt>Name</dt><dd>Michael McPhee</dd></dl>
+        <dl><dt>Sheet</dt><dd>3 of 3</dd></dl>
+      </div>
+      <nav class="cells" aria-label="Contact">
+        <a class="solid" href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a href="mailto:mimcphee@uwaterloo.ca">Email</a>
+        <a href="https://github.com/michaelmcphee">GitHub</a>
+        <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>
+      </nav>
+    </div>
+  </section>
+
 </main>
-
-<footer class="title-block">
-  <div class="name"><strong>Michael McPhee</strong>Mechatronics Engineering, University of Waterloo</div>
-  <div><span>Email</span><a href="mailto:mimcphee@uwaterloo.ca">mimcphee@uwaterloo.ca</a></div>
-  <div><span>Code</span><a href="https://github.com/michaelmcphee">GitHub</a></div>
-  <div><span>Profile</span><a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a></div>
-  <div><span>PDF</span><a href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a></div>
-</footer>
-
 </body>
 </html>

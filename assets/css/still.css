@@ -1,0 +1,13 @@
+/* Only for visitors without JavaScript: the moving drawings become pictures, and buttons that can't do anything go away. */
+
+.field canvas, .plot canvas, .graph canvas, .rig-view canvas, .drive canvas, .chart canvas, .putts canvas, .drawing canvas, .module canvas, [data-pause], .viewer .controls, .putts .controls, .eight .controls { display: none !important; }
+.field, .plot { height: auto !important; aspect-ratio: auto !important; }
+.field img, .plot img, .drive img, .chart img { width: 100%; }
+@media (max-width: 1239px) { .viewer .field img { position: static; height: auto; } }
+
+@media (min-width: 1240px) {
+  .plate { height: auto !important; display: flow-root; }
+  .plate .words, .plate .notes, .plate .field, .plate > .card { position: static; width: auto; max-width: 720px; }
+  .plate .field { max-width: 1000px; margin: 24px auto; }
+  .plate > .card { width: 436px; margin: 28px calc(-1 * var(--pad)) calc(-1 * var(--pad)) auto; }
+}

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>3D-printed digital caliper · Michael McPhee</title>
   <meta name="description" content="A distance sensor built from scratch: a 3D-printed rack and pinion turns a potentiometer, and an Arduino converts its voltage to a distance.">
+  <meta name="theme-color" content="#0F2E4A">
   <meta property="og:title" content="3D-printed digital caliper">
   <meta property="og:description" content="A distance sensor built from scratch: a 3D-printed rack and pinion turns a potentiometer, and an Arduino converts its voltage to a distance.">
   <meta property="og:image" content="https://michaelmcphee.github.io/projects/digital-caliper/thumb.jpg">
@@ -17,102 +18,135 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gidole&family=Libre+Franklin:wght@400;600&display=swap">
   <link rel="stylesheet" href="../../assets/css/style.css">
+  <noscript><link rel="stylesheet" href="../../assets/css/still.css"></noscript>
+  <script type="module" src="../../assets/js/sheet.js"></script>
+  <script type="module" src="../../assets/js/labels.js"></script>
+  <script type="module" src="../../assets/js/plots.js"></script>
 </head>
 <body>
+<main class="sheets">
 
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="../../">Michael McPhee</a>
-    <nav class="site-links" aria-label="Links">
-      <a href="https://github.com/michaelmcphee">GitHub</a>
-      <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>
-      <a href="mailto:mimcphee@uwaterloo.ca">Email</a>
-      <a class="button solid" href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
-    </nav>
-  </div>
-</header>
-
-<main class="wrap article">
-  <div class="intro">
-  <h1>3D-printed digital caliper</h1>
-  <p class="lead">A distance sensor built from scratch. A 3D-printed rack and pinion turns a potentiometer, and an Arduino converts its voltage to a distance.</p>
-
-  <figure class="hero">
-    <img src="caliper.jpg" alt="The black 3D-printed caliper: a housing with a potentiometer and pinion gear riding on a toothed rack" width="909" height="497">
-    <figcaption>The finished caliper. The jaws are marked in red at the bottom left.</figcaption>
-  </figure>
-  </div>
-
-  <dl class="meta">
-    <div><dt>Course</dt><dd>MTE 201</dd></div>
-    <div><dt>Term</dt><dd>Fall 2023</dd></div>
-    <div><dt>Team</dt><dd>Four people</dd></div>
-    <div><dt>My part</dt><dd>CAD, 3D printing, and code</dd></div>
-    <div><dt>Tools</dt><dd>SolidWorks, Arduino, Excel</dd></div>
-  </dl>
-
-  <section class="part">
-    <h2>Design</h2>
-    <p>The task was to measure distance without a ready-made distance sensor. The object sits between the jaws, and as the rack slides, it turns a pinion on a potentiometer. I did the CAD, the 3D printing, and the Arduino code, and teammates did the calibration, the uncertainty analysis, and the report.</p>
-    <p>The potentiometer turns about 200°, and the device had to measure up to 10&nbsp;cm, so the pinion has a pitch diameter of 6&nbsp;cm. The rack, the pinion, the housing, and a sleeve that guides the rack were all printed. Several prints failed or warped before the fits came out right.</p>
-    <figure>
-      <img src="cad.jpg" alt="SolidWorks model of the rack, pinion, and housing" width="1400" height="902" loading="lazy">
-      <figcaption>The rack, the pinion, and the housing in SolidWorks.</figcaption>
-    </figure>
+  <section class="sheet page">
+    <header class="site-header">
+      <a class="brand" href="../../">Michael McPhee</a>
+      <nav class="links" aria-label="Links">
+        <a href="https://github.com/michaelmcphee">GitHub</a>
+        <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>
+        <a href="mailto:mimcphee@uwaterloo.ca">Email</a>
+        <a class="button solid" href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
+      </nav>
+    </header>
+    <div class="head">
+      <h1>3D-printed digital caliper</h1>
+      <p class="lead">A distance sensor built from scratch. A 3D-printed rack and pinion turns a potentiometer, and an Arduino converts its voltage to a distance.</p>
+    </div>
+    <div class="body">
+      <div class="main">
+        <div class="drawing" data-marks='[["level",210,713,369,713,782,"Measured distance"],["level",178,713,1357,682,846,"188"],["level",369,118,620,118,72,"40"],["upright",369,118,369,713,144,"95"],["level",1744,275,1600,713,782,"23"],["note",698,337,1064,243,"Turns a potentiometer"],[2,239,1166,224,1440],[1,644,1299,612,1440],[3,1312,1441,1216,1512]]' data-small='[["level",119,532,217,532,602,"Measured distance"],["level",100,532,820,513,681,"188"],["level",217,168,370,168,110,"40"],["upright",217,168,217,532,76,"95"],["level",927,264,839,532,681,"23"],["note",417,303,465,232,"Potentiometer"],[2,69,926,105,1138],[1,304,1011,302,1161],[3,744,1106,685,1173]]'><picture><source media="(max-width: 699px)" srcset="drawing-small.webp" width="1080" height="1237"><img src="drawing.webp" alt="Drawing of the caliper from the front, from the side, and taken apart: rack, pinion, and housing" width="1900" height="1577"></picture><canvas aria-hidden="true"></canvas></div>
+      </div>
+      <div class="side">
+        <img src="caliper.jpg" alt="The black 3D-printed caliper: a housing with a potentiometer and pinion gear riding on a toothed rack" width="909" height="497" loading="lazy">
+      <div class="under">
+        <p>The finished caliper, and the printed parts drawn from the CAD files. The jaws are marked in red at the bottom left of the photo. Sizes in millimetres.</p>
+      </div>
+      <div class="card">
+        <table class="parts">
+          <tbody>
+            <tr><td>3</td><td>Rack</td><td>carries one jaw</td><td>1</td></tr>
+            <tr><td>2</td><td>Pinion</td><td>turns the potentiometer</td><td>1</td></tr>
+            <tr><td>1</td><td>Housing</td><td>guides the rack</td><td>1</td></tr>
+          </tbody>
+          <tfoot><tr><th scope="col">Item</th><th scope="col">Part</th><th scope="col">Description</th><th scope="col">Qty</th></tr></tfoot>
+        </table>
+        <div class="cells">
+          <dl><dt>Course</dt><dd>MTE 201</dd></dl>
+          <dl><dt>Term</dt><dd>Fall 2023</dd></dl>
+          <dl><dt>Team</dt><dd>Four people</dd></dl>
+        </div>
+        <div class="cells">
+          <dl><dt>My part</dt><dd>CAD, 3D printing, and code</dd></dl>
+        </div>
+        <div class="cells">
+          <dl style="--share: 2"><dt>Tools</dt><dd>SolidWorks, Arduino, Excel</dd></dl>
+          <dl><dt>Sheet</dt><dd>1 of 3</dd></dl>
+        </div>
+      </div>
+      </div>
+    </div>
   </section>
 
-  <section class="part">
-    <h2>Electronics</h2>
-    <p>The Arduino Uno reads the potentiometer with its 10-bit converter and shows the distance on an LCD.</p>
-    <figure class="narrow">
-      <img src="electronics.jpg" alt="Arduino Uno on a 3D-printed mount, wired to a breadboard and an LCD" width="784" height="762" loading="lazy">
-    </figure>
+  <section class="sheet text">
+    <section class="part">
+      <h2>Design</h2>
+      <p>The task was to measure distance without a ready-made distance sensor. The object sits between the jaws, and as the rack slides, it turns a pinion on a potentiometer. I did the CAD, the 3D printing, and the Arduino code, and teammates did the calibration, the uncertainty analysis, and the report.</p>
+      <p>The potentiometer turns about 200°, and the device had to measure up to 10&nbsp;cm, so the pinion has a pitch diameter of 6&nbsp;cm. The rack, the pinion, the housing, and a sleeve that guides the rack were all printed. Several prints failed or warped before the fits came out right.</p>
+    </section>
+
+    <section class="part">
+      <h2>Electronics</h2>
+      <p>The Arduino Uno reads the potentiometer with its 10-bit converter and shows the distance on an LCD.</p>
+      <figure class="narrow">
+        <img src="electronics.jpg" alt="Arduino Uno on a 3D-printed mount, wired to a breadboard and an LCD" width="784" height="762" loading="lazy">
+      </figure>
+    </section>
+
+    <section class="part">
+      <h2>Calibration</h2>
+      <p>The team measured 8 precision gauge blocks three times each and fit a line from the reading to the true distance, with an R² of 0.9978.</p>
+      <p class="eq">distance in inches = 4.186 − 0.0045 × reading</p>
+      <figure>
+        <div class="graph" data-plot="plots.json#calibration"><canvas role="img" aria-label="True distance against the reading of the converter for 27 measurements. They lie close to a straight line that falls from 4 inches to zero."></canvas><noscript><img src="calibration.webp" alt="True distance against the reading of the converter for 27 measurements. They lie close to a straight line that falls from 4 inches to zero." width="1400" height="712" loading="lazy"></noscript></div>
+        <figcaption>True distance against the reading of the converter, for all gauge blocks.</figcaption>
+      </figure>
+      <p>The largest error was 0.13&nbsp;in. The errors also followed a pattern, most likely because the potentiometer slipped inside the pinion. It was not made to be driven by a gear and had to be shimmed with paper. A potentiometer with a keyed shaft would be the first thing to change.</p>
+    </section>
+    <div class="card">
+      <div class="cells">
+        <dl style="--share: 2"><dt>Title</dt><dd>3D-printed digital caliper</dd></dl>
+        <dl><dt>Sheet</dt><dd>2 of 3</dd></dl>
+      </div>
+      <div class="cells">
+        <a class="solid" href="MTE201-Executive-Summary.pdf" target="_blank" rel="noopener">Executive summary (PDF)</a>
+      </div>
+    </div>
   </section>
 
-  <section class="part">
-    <h2>Calibration</h2>
-    <p>The team measured 8 precision gauge blocks three times each and fit a line from the reading to the true distance, with an R² of 0.9978.</p>
-    <p class="eq">distance in inches = 4.186 − 0.0045 × reading</p>
-    <figure>
-      <img src="calibration-curve.png" alt="Calibration plot of true distance against analog reading with a linear fit" width="1100" height="541" loading="lazy">
-      <figcaption>True distance against the reading of the converter, for all gauge blocks.</figcaption>
-    </figure>
-    <p>The largest error was 0.13&nbsp;in. The errors also followed a pattern, most likely because the potentiometer slipped inside the pinion. It was not made to be driven by a gear and had to be shimmed with paper. A potentiometer with a keyed shaft would be the first thing to change.</p>
-    <p><a class="button" href="MTE201-Executive-Summary.pdf" target="_blank" rel="noopener">Executive summary (PDF)</a></p>
-  </section>
-
-  <nav class="more" aria-label="More projects">
+  <section class="sheet band">
     <h2>More projects</h2>
-    <ul class="list">
-      <li><a href="../typing-gantry/">
-        <img src="../typing-gantry/thumb.jpg" alt="" width="960" height="600" loading="lazy">
-        <h3>LEGO robot that types</h3>
-        <p>A gantry over a real keyboard that types what its sensors tell it to.</p>
-        <span>MTE 100, 2022</span>
-      </a></li>
-      <li><a href="../ball-and-beam/">
-        <img src="../ball-and-beam/thumb.jpg" alt="" width="960" height="600" loading="lazy">
-        <h3>Ball and beam</h3>
-        <p>Rolls a steel ball to a mark on a beam and stops it there, on a real rig.</p>
-        <span>MTE 484, 2026</span>
-      </a></li>
-      <li><a href="../drone/">
-        <img src="../drone/thumb.jpg" alt="" width="960" height="600" loading="lazy">
-        <h3>Palm-sized drone</h3>
-        <p>Should follow a target and find it again after it hides. Flying in simulation so far.</p>
-        <span>Personal, 2026</span>
-      </a></li>
+    <ul class="register list">
+      <li>
+        <span class="pic"><img src="../typing-gantry/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
+        <div class="title"><h3><a href="../typing-gantry/">LEGO robot that types</a></h3></div>
+        <div class="about"><p>A gantry over a real keyboard that types what its sensors tell it to.</p></div>
+        <p class="where">MTE 100, 2022</p>
+      </li>
+      <li>
+        <span class="pic"><img src="../ball-and-beam/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
+        <div class="title"><h3><a href="../ball-and-beam/">Ball and beam</a></h3></div>
+        <div class="about"><p>Rolls a steel ball to a mark on a beam and stops it there, on a real rig.</p></div>
+        <p class="where">MTE 484, 2026</p>
+      </li>
+      <li>
+        <span class="pic"><img src="../drone/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
+        <div class="title"><h3><a href="../drone/">Palm-sized drone</a></h3></div>
+        <div class="about"><p>Should follow a target and find it again after it hides. Flying in simulation so far.</p></div>
+        <p class="where">Personal, 2026</p>
+      </li>
     </ul>
-  </nav>
+    <div class="card">
+      <div class="cells">
+        <dl style="--share: 2"><dt>Name</dt><dd>Michael McPhee</dd></dl>
+        <dl><dt>Sheet</dt><dd>3 of 3</dd></dl>
+      </div>
+      <nav class="cells" aria-label="Contact">
+        <a class="solid" href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a href="mailto:mimcphee@uwaterloo.ca">Email</a>
+        <a href="https://github.com/michaelmcphee">GitHub</a>
+        <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>
+      </nav>
+    </div>
+  </section>
+
 </main>
-
-<footer class="title-block">
-  <div class="name"><strong>Michael McPhee</strong>Mechatronics Engineering, University of Waterloo</div>
-  <div><span>Email</span><a href="mailto:mimcphee@uwaterloo.ca">mimcphee@uwaterloo.ca</a></div>
-  <div><span>Code</span><a href="https://github.com/michaelmcphee">GitHub</a></div>
-  <div><span>Profile</span><a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a></div>
-  <div><span>PDF</span><a href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a></div>
-</footer>
-
 </body>
 </html>
