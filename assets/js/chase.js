@@ -35,6 +35,7 @@ export const HEIGHT = 0.15;                 // flying height
 const GROUND = 0.012, LIFTOFF = 1.2;        // height of its legs, and seconds to climb
 const STANDOFF = 0.24;                      // distance it tries to keep from the target
 const GUESSES = 140;
+const SKIN = 0.015;                         // the target can get this close to a building
 const TICK = 1 / 60;
 
 const clip = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
@@ -160,9 +161,10 @@ export class Course {
 
 /* ---------- The chase ---------- */
 
-/* lead: the drone needs about 0.1 s to tilt, so it hears about an acceleration this much earlier than
+/* target: its speed when nobody moves it. run: how fast it gets to a visitor who comes in, or around a building.
+   lead: the drone needs about 0.1 s to tilt, so it hears about an acceleration this much earlier than
    about the position and speed that go with it. brake: speed allowed toward a building, per metre of room. */
-export const SPEEDS = { target: 0.7, drone: 0.85, accel: 3, smooth: 12, gain: 2.6, lead: 0.1, brake: 2.6 };
+export const SPEEDS = { target: 0.7, run: 6, drone: 0.85, accel: 3, smooth: 12, gain: 2.6, lead: 0.1, brake: 2.6 };
 
 export class Chase {
   constructor(course, random = Math.random, speeds = SPEEDS) {
@@ -172,6 +174,8 @@ export class Chase {
     this.target = [...course.target];
     this.targetVel = [0, 0];
     this.pointer = null;                    // where the visitor points, in metres
+    this.pace = speeds.run;                 // how fast the target gets there. Slower for the arrow keys
+    this.caught = false;                    // it has reached the pointer, and from then on it is exactly there
     this.stroll = { aim: [...course.target], until: 0 };
     this.time = 0;
     this.steps = 0;
@@ -189,8 +193,8 @@ export class Chase {
     this.seen = true;
     this.hidden = 0;                        // s since the target was last seen
     this.longest = 0;
-    this.lastSpeed = 0.3;
-    this.guesses = Array.from({ length: GUESSES }, () => ({ x: this.target[0], y: this.target[1], heading: 0, pace: this.between(0.5, 1.2) }));
+    this.last = { at: [...course.target], speed: 0.3 };         // when it was last seen
+    this.guesses = Array.from({ length: GUESSES }, () => ({ x: this.target[0], y: this.target[1], heading: 0, speed: 0, pace: this.between(0.5, 1.2) }));
   }
 
   between(a, b) { return a + (b - a) * this.random(); }
@@ -228,44 +232,77 @@ export class Chase {
     return [GROUND + rise * u * u * (3 - 2 * u), rise * 6 * u * (1 - u) / LIFTOFF, u < 1 ? rise * (6 - 12 * u) / LIFTOFF ** 2 : 0];
   }
 
-  /* The target runs to the pointer around the buildings. With no pointer it picks its own places to hide. */
+  /* The target is exactly where the visitor points, or against the wall when they point at a building.
+     With no visitor it picks its own places to hide. */
   moveTarget() {
-    const c = this.course;
-    let aim;
-    if (this.pointer) aim = c.settle(this.pointer, 0.045, 0.05);
-    else {
+    const c = this.course, old = this.target;
+    if (this.pointer) {
+      const aim = this.aim();
+      if (this.caught && c.clear(old, aim)) this.target = aim; else this.run(aim, this.pace, SKIN, -1);
+      this.caught = this.pace >= this.speeds.run && (this.caught || dist(this.target, aim) < 1e-6);
+    } else {
+      this.caught = false;
       if (this.time > this.stroll.until) {
         const tries = Array.from({ length: 6 }, () => this.spot(0.05, 0.05)), here = this.drone.pos;
         this.stroll = { aim: tries.find(q => !c.sees(here, q)) || tries[0], until: this.time + this.between(1.4, 3.4) };
       }
-      aim = this.stroll.aim;
+      this.run(this.stroll.aim, this.speeds.target, 0.045, 0.04);
     }
-    const next = c.route(this.target, aim, 0.045, 0.04) || this.target;
-    const d = dist(next, this.target), go = Math.min(d, this.speeds.target * TICK);
-    this.targetVel = d > 1e-9 ? [0, 1].map(i => (next[i] - this.target[i]) / d * go / TICK) : [0, 0];
-    this.target = this.target.map((v, i) => v + this.targetVel[i] * TICK);
+    this.targetVel = this.targetVel.map((v, i) => v + ((this.target[i] - old[i]) / TICK - v) * 0.3);
+  }
+
+  /* The place for the target that is closest to the pointer. It may be past the edge of the course, because the picture is a little wider. */
+  aim() { return this.course.settle(this.pointer, SKIN, -1); }
+
+  /* Where to draw the target at this moment. The pointer can have moved since the last step. */
+  get mark() {
+    const aim = this.pointer && this.caught && this.aim();
+    return aim && this.course.clear(this.target, aim) ? aim : this.target;
+  }
+
+  /* One frame on the way to a place, around the buildings. */
+  run(aim, pace, pad, margin) {
+    const c = this.course;
+    for (let left = pace * TICK, i = 0; left > 1e-9 && i < 5; i++) {
+      const next = c.route(this.target, aim, pad, margin, Math.min(pad, c.nearest(this.target).gap - 1e-4)) || aim, d = dist(next, this.target), part = d > left ? left / d : 1;
+      this.target = this.target.map((v, j) => v + (next[j] - v) * part);
+      left -= d;
+      if (next === aim) break;
+    }
   }
 
   /* Target in view: hover a short way from it, on the side that is easiest to reach. */
   follow(here) {
     const c = this.course, t = this.target, speed = Math.hypot(...this.targetVel);
     this.hidden = 0;
-    this.lastSpeed = Math.max(speed, 0.15);
+    this.last = { at: t, speed: clip(speed, 0.15, 0.7) };
     const heading = Math.atan2(this.targetVel[1], this.targetVel[0]);
     for (const g of this.guesses) {
       g.x = t[0] + this.between(-0.012, 0.012);
       g.y = t[1] + this.between(-0.012, 0.012);
       g.heading = heading + this.between(-0.7, 0.7);
+      g.speed = speed * g.pace;
     }
     const side = Math.atan2(here[1] - t[1], here[0] - t[0]);
     for (let i = 0; i < 18; i++) {
       const a = side + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * 0.35, q = [t[0] + STANDOFF * Math.cos(a), t[1] + STANDOFF * Math.sin(a)];
-      if (c.free(q, PAD + 0.004, EDGE) && c.clear(t, q)) { this.goal = q; break; }
+      if (c.free(q, PAD + 0.004, EDGE) && c.clear(t, q)) { this.goal = q; return; }
     }
+    this.goal = c.settle(t, PAD + 0.004, EDGE);             // no room around it, such as in a corner
   }
 
-  /* Target hidden: spread the guesses at the speed it had, drop the ones the drone can see are wrong,
-     and fly to the viewpoint that would uncover the most of the rest. */
+  /* A place that the drone can't see. At first close to where the target was last seen, and later anywhere. */
+  hideout(here) {
+    const c = this.course, reach = 0.12 + 0.3 * this.hidden, around = () => reach * (this.between(-1, 1) + this.between(-1, 1) + this.between(-1, 1));
+    for (let i = 0; i < 40; i++) {
+      const q = i < 24 ? this.last.at.map(v => v + around()) : this.spot(0.015, 0.05);
+      if (c.free(q, 0.015, 0.04) && !c.sees(here, q)) return q;
+    }
+    return null;
+  }
+
+  /* Target hidden: the guesses go on at the speed it had, and slow down. The ones in the drone's view are wrong, so they start again
+     at one of the others, or somewhere new, because a visitor can be fast. The drone flies to where it would uncover the most of them. */
   search(here) {
     const c = this.course;
     this.hidden += TICK;
@@ -273,14 +310,15 @@ export class Chase {
     this.replan -= TICK;
     for (const g of this.guesses) {
       g.heading += this.between(-2, 2) * Math.sqrt(TICK);
-      const q = [g.x + Math.cos(g.heading) * this.lastSpeed * g.pace * TICK, g.y + Math.sin(g.heading) * this.lastSpeed * g.pace * TICK];
+      g.speed += (this.last.speed * g.pace - g.speed) * TICK / 0.12;
+      const q = [g.x + Math.cos(g.heading) * g.speed * TICK, g.y + Math.sin(g.heading) * g.speed * TICK];
       if (c.free(q, 0.015, 0.04)) [g.x, g.y] = q; else g.heading = this.between(0, 2 * Math.PI);
     }
     const wrong = [], possible = [];
     for (const g of this.guesses) (c.sees(here, [g.x, g.y]) ? wrong : possible).push(g);
     for (const g of wrong) {
-      if (possible.length) { const o = this.pick(possible); g.x = o.x; g.y = o.y; g.heading = this.between(0, 2 * Math.PI); }
-      else for (let i = 0; i < 30; i++) { const q = this.spot(0.015, 0.05); if (!c.sees(here, q)) { [g.x, g.y] = q; break; } }
+      const o = possible.length && this.random() < 0.85 ? this.pick(possible) : null, q = o ? [o.x, o.y] : this.hideout(here);
+      if (q) { [g.x, g.y] = q; g.heading = this.between(0, 2 * Math.PI); g.speed = Math.min(g.speed, 0.7); }
     }
     if (this.replan > 0 && dist(here, this.goal) > 0.04) return;
     this.replan = 0.35;

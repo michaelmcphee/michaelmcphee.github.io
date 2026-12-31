@@ -150,8 +150,9 @@ export function balloon(g, number, at, part, { r = 14, lit = false, fill = SHEET
 }
 
 /* The target: a circle with four short lines, like the mark of a hole on a plan. halo is the colour of an edge that sets it off from what is behind it. */
-export function target(g, [x, y], { r = 15, width = 2, dash = [], halo = null } = {}) {
-  const cross = pen => { for (const [u, v] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) line(g, [[x + u * r * 0.33, y + v * r * 0.33], [x + u * r * 1.66, y + v * r * 1.66]], pen); };
+export function target(g, [x, y], { r = 15, width = 2, dash = [], halo = null, open = 0 } = {}) {      // open: from 0 to 1, how much of the cross is taken out of the middle
+  const from = r * 0.33 + (r * 0.67 - 4) * open, to = r * 1.66 + (8 - r * 0.66) * open;
+  const cross = pen => { for (const [u, v] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) line(g, [[x + u * from, y + v * from], [x + u * to, y + v * to]], pen); };
   if (halo) { circle(g, [x, y], r, { color: halo, width: width + 5 }); cross({ color: halo, width: 6 }); }
   circle(g, [x, y], r, { color: MARK, width, dash });
   cross({ color: MARK, width: 1.2 });

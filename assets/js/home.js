@@ -3,7 +3,7 @@
    Until the 3D part has loaded, and in browsers without it, the city is drawn with plain lines. */
 
 import { SHEET, INK, SOFT, MARK, WALL, SEEN, HATCH, CENTRE, PHANTOM, line, shape, circle, write, level, upright, leader, arrowhead, target, widthOf, hatchFill } from "./drawing.js";
-import { Chase, courseFor } from "./chase.js";
+import { Chase, courseFor, SPEEDS } from "./chase.js";
 import { euler } from "./flight.js";
 import { loadDrone, Craft, CORNERS, ARM, PROP, PROP_TOP, LEG } from "./craft.js";
 import { Board, dress, light } from "./model.js";
@@ -90,6 +90,7 @@ function opening(root) {
   const field = root.querySelector(".field"), [solid, over] = field.querySelectorAll("canvas"), g = over.getContext("2d"), button = root.querySelector("[data-pause]"), detail = enlarged(root.querySelector(".detail"));
   const show = { hidden: root.querySelector("[data-hidden]"), best: root.querySelector("[data-best]") };
   let W = 0, H = 0, k = 0.4, chase = null, course = null, art = null, hatch = null, trail = [], best = 0, held = 0;
+  let cursor = null, finger = false, grip = 0;               // where the visitor's cursor is on the page, and how far the target has opened up around it (0 to 1)
 
   const mm = ([x, y]) => [(x - course.size[0] / 2) * 1000, (y - course.size[1] / 2) * 1000];
   const page = (x, y, z = 0) => { const [u, v] = mm([x, y]), q = k * EYE / (EYE - z * 1000); return [W / 2 + u * q, H / 2 - v * q]; };        // m to pixels: the camera looks straight down
@@ -117,6 +118,7 @@ function opening(root) {
   function step() {
     if (chase.pointer && held && chase.time > held) { chase.pointer = null; held = 0; }
     chase.step();
+    grip = clip(grip + (chase.caught ? 0.09 : -0.09), 0, 1);
     detail.spin(chase.drone.motors);
     trail.push([...chase.drone.pos]);
     if (trail.length > 140) trail.shift();
@@ -137,10 +139,10 @@ function opening(root) {
     for (const [u, v] of CORNERS) circle(g, page(pos[0] + u / 1000, pos[1] + v / 1000, pos[2]), PROP * k * 1.07, { fill: "#E9F1F64D" });
   }
 
-  const label = (text, x, y) => { const half = widthOf(g, text, 18) / 2 + 8; write(g, text, clip(x, half, W - half), y, { size: 18, align: "center", halo: SHEET }); };
+  const label = (text, x, y, pen) => { const half = widthOf(g, text, 18) / 2 + 8; write(g, text, clip(x, half, W - half), y, { size: 18, align: "center", halo: SHEET, ...pen }); };
 
   function draw() {
-    const { drone, target: you, guesses, seen } = chase, [x, y, z] = drone.pos, view = chase.course.view(drone.pos).map(q => q.map((v, i) => clip(v, -0.05 * course.size[i], 1.05 * course.size[i])));
+    const { drone, mark: you, guesses, seen } = chase, [x, y, z] = drone.pos, view = chase.course.view(drone.pos).map(q => q.map((v, i) => clip(v, -0.05 * course.size[i], 1.05 * course.size[i])));
     g.clearRect(0, 0, W, H);
     if (art) {
       art.city.update({ pos: [...mm([x, y]), z * 1000], quat: drone.quat, view: view.map(mm), guesses: seen ? null : guesses.map(q => mm([q.x, q.y])) });
@@ -150,18 +152,23 @@ function opening(root) {
     detail.draw(drone, Math.min(1, chase.time * 3));
 
     const spot = page(...you), it = page(x, y, z), far = Math.hypot(spot[0] - it[0], spot[1] - it[1]), size = clip(k / 0.352, 0.8, 1.15), r = 112 * k;
+    const open = grip * grip * (3 - 2 * grip), ring = 13 * size + ((finger ? 36 : 25) - 13 * size) * open;             // a ring around the visitor's cursor or finger
     line(g, trail.map(q => page(q[0], q[1], 0.15)), { dash: [2, 4] });
     circle(g, it, r, { width: 1.1 });
-    const side = it[0] + r > W - 20 ? -1 : 1, up = it[1] - r > 12;                     // the letter stays inside the drawing
+    const beside = far < r + ring + 40 && spot[0] > it[0], side = it[0] + r > W - 20 || beside && it[0] - r > 20 ? -1 : 1, up = it[1] - r > 12;          // the letter stays inside the drawing, and off the target
     write(g, "A", it[0] + side * (r * 0.78 + 9), it[1] + (up ? 1 - r * 0.78 : r * 0.78 + 12), { size: 19, align: "center", halo: SHEET });
-    target(g, spot, { r: 13 * size, dash: seen ? [] : [4, 4], halo: seen ? null : SHEET });
-    if (seen && far > r + 46) {
-      const u = [(spot[0] - it[0]) / far, (spot[1] - it[1]) / far], a = [it[0] + u[0] * r, it[1] + u[1] * r], b = [spot[0] - u[0] * 24, spot[1] - u[1] * 24];
+    if (cursor && chase.caught) {                            // over a roof, a line ties the target at the wall to the cursor
+      const d = Math.hypot(cursor[0] - spot[0], cursor[1] - spot[1]);
+      if (d > ring) line(g, [cursor, spot.map((v, i) => v + (cursor[i] - v) * ring / d)], { color: MARK, width: 1.4 });
+    }
+    target(g, spot, { r: ring, width: 2 + 0.6 * open, dash: seen ? [] : [4 + 3 * open, 4 + open], halo: seen ? null : SHEET, open });
+    if (seen && far > r + ring + 33) {
+      const u = [(spot[0] - it[0]) / far, (spot[1] - it[1]) / far], a = [it[0] + u[0] * r, it[1] + u[1] * r], b = [spot[0] - u[0] * (ring + 11), spot[1] - u[1] * (ring + 11)];
       line(g, [a, b], { color: MARK, width: 1.2 });
       arrowhead(g, a, b, 9, MARK);
     }
-    if (chase.pointer) label("You", spot[0], spot[1] < 44 ? spot[1] + 40 : spot[1] - 25 * size);
-    if (!seen) label(`Lost ${chase.pointer ? "you" : "it"} ${chase.hidden.toFixed(1)} s ago`, it[0], it[1] < r + 34 ? it[1] + r + 24 : it[1] - r - 12);
+    if (chase.pointer) label("You", spot[0], spot[1] < ring + 34 ? spot[1] + ring + 27 : spot[1] - ring - 13, { size: 20, color: MARK });
+    if (!seen && chase.hidden > 0.25) label(`Lost ${chase.pointer ? "you" : "it"} ${chase.hidden.toFixed(1)} s ago`, it[0], it[1] < r + 34 ? it[1] + r + 24 : it[1] - r - 12);
     show.hidden.textContent = (seen ? 0 : chase.hidden).toFixed(1) + " s";
     show.best.textContent = best ? best.toFixed(1) + " s" : "–";
   }
@@ -170,8 +177,11 @@ function opening(root) {
 
   function follow(e) {
     const o = field.getBoundingClientRect();
-    chase.pointer = floor(e.clientX - o.left, e.clientY - o.top);
-    held = e.pointerType === "mouse" ? 0 : chase.time + 4;    // a finger is remembered for a few seconds
+    cursor = [e.clientX - o.left, e.clientY - o.top];
+    chase.pointer = floor(...cursor);
+    chase.pace = SPEEDS.run;
+    finger = e.pointerType !== "mouse";
+    held = finger ? chase.time + 4 : 0;                       // a finger is remembered for a few seconds
   }
   field.addEventListener("pointermove", follow);
   field.addEventListener("pointerdown", follow);
@@ -181,7 +191,8 @@ function opening(root) {
     if (!move) return;
     e.preventDefault();
     chase.pointer = (chase.pointer || chase.target).map((v, i) => clip(v + move[i] * 0.12, 0, course.size[i]));
-    held = 0;
+    chase.pace = 1.2;
+    cursor = null; finger = false; held = 0;
   });
   field.addEventListener("blur", () => { chase.pointer = null; });
 
