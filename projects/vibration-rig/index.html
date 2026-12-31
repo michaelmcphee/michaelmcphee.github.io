@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mass-spring-damper teaching rig · Michael McPhee</title>
-  <meta name="description" content="A rig that lets students shake a spring and a mass at different speeds and watch how the mass responds on a live plot.">
+  <meta name="description" content="A rig that teaches students about vibration. They shake a mass on a spring at different speeds and watch how it responds.">
   <meta name="theme-color" content="#0F2E4A">
   <meta property="og:title" content="Mass-spring-damper teaching rig">
-  <meta property="og:description" content="A rig that lets students shake a spring and a mass at different speeds and watch how the mass responds on a live plot.">
+  <meta property="og:description" content="A rig that teaches students about vibration. They shake a mass on a spring at different speeds and watch how it responds.">
   <meta property="og:image" content="https://michaelmcphee.github.io/projects/vibration-rig/thumb.jpg">
   <meta property="og:url" content="https://michaelmcphee.github.io/projects/vibration-rig/">
   <meta name="twitter:card" content="summary_large_image">
@@ -43,19 +43,19 @@
       <div class="side">
     <div class="head">
       <h1>Mass-spring-damper teaching rig</h1>
-      <p class="lead">A rig that lets students shake a spring and a mass at different speeds and watch how the mass responds on a live plot.</p>
+      <p class="lead">A rig that teaches students about vibration. They shake a mass on a spring at different speeds and watch how it responds.</p>
     </div>
       <div class="under">
-        <p>Turning up the motor speed raises the driving frequency. The laptop plots the input in blue and the motion of the mass in red.</p>
+        <p>The laptop plots the shaking in blue and the mass in red.</p>
       </div>
       <div class="card">
         <table class="parts">
           <tbody>
             <tr><td>6</td><td>Live plot</td><td>Python app</td><td>1</td></tr>
-            <tr><td>5</td><td>Arduino</td><td>reads both sensors</td><td>1</td></tr>
-            <tr><td>4</td><td>Speed knob</td><td>sets the driving frequency</td><td>1</td></tr>
-            <tr><td>3</td><td>Motor and crank</td><td>shakes the top of the spring</td><td>1</td></tr>
-            <tr><td>2</td><td>Mass</td><td>on a spring, slides on the post</td><td>1</td></tr>
+            <tr><td>5</td><td>Arduino</td><td>reads the sensors</td><td>1</td></tr>
+            <tr><td>4</td><td>Speed knob</td><td>sets how fast</td><td>1</td></tr>
+            <tr><td>3</td><td>Motor and crank</td><td>shake the spring</td><td>1</td></tr>
+            <tr><td>2</td><td>Mass</td><td>on a spring</td><td>1</td></tr>
             <tr><td>1</td><td>Pulley</td><td>3D-printed</td><td>1</td></tr>
           </tbody>
           <tfoot><tr><th scope="col">Item</th><th scope="col">Part</th><th scope="col">Description</th><th scope="col">Qty</th></tr></tfoot>
@@ -78,24 +78,13 @@
 
   <section class="sheet text">
     <section class="part">
-      <h2>Forced vibration</h2>
-      <p>The Ideas Clinic runs hands-on engineering activities for students. I designed and built this rig there to show forced vibration: how a spring and a mass respond when their support is shaken at different frequencies.</p>
-    </section>
-
-    <section class="part">
       <h2>How it works</h2>
-      <p>A DC motor at the base turns a short crank, which moves the top of the spring up and down through a pulley on the crossbar. The motor arm, the motor bracket, and the pulley parts were designed in SolidWorks.</p>
-      <p>An encoder on the motor gives the input displacement, and an ultrasonic sensor measures where the mass is. An Arduino reads both and sends them over UART.</p>
+      <p>A motor shakes the top of the spring. An Arduino measures the motor and the mass, and a Python app that I wrote plots both live.</p>
     </section>
 
     <section class="part">
-      <h2>Live plotting in Python</h2>
-      <p>A Python app plots both displacements as they arrive, so students can compare them as the frequency changes. The ultrasonic sensor sometimes glitches, so the app drops readings that are out of range or jump by more than 5&nbsp;cm.</p>
-    </section>
-
-    <section class="part">
-      <h2>Conveyor gearbox redesign</h2>
-      <p>I also redesigned the gearbox on one of the Clinic's conveyor demos, with a new enclosure, lid, and shafts. It used to last less than 10 minutes and now runs continuously.</p>
+      <h2>Conveyor gearbox</h2>
+      <p>The gearbox in one of the Clinic's conveyor demos used to fail in under 10 minutes. I redesigned it, and now it runs continuously.</p>
       <figure class="wide">
         <div class="labelled">
           <div class="drawing" data-marks='[[7,470,215,640,60],[6,548,335,760,130],[5,300,370,80,480],[4,545,520,960,270],[3,551,634,960,560],[1,800,470,1010,400],[2,426,820,190,960]]'><img src="gearbox.webp" alt="CAD of the gearbox: a large gear and a pinion held between bearings in the new enclosure and lid" width="1100" height="1092"><canvas aria-hidden="true"></canvas></div>
@@ -131,19 +120,19 @@
       <li>
         <span class="pic"><img src="../stewart-platform/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
         <div class="title"><h3><a href="../stewart-platform/">Stewart platform joint redesign</a></h3></div>
-        <div class="about"><p>Three joint designs for a platform that balances a ball, tested with motion studies.</p></div>
+        <div class="about"><p>Can a ball-balancing platform work without ball joints?</p></div>
         <p class="where">MTE 380, 2025</p>
       </li>
       <li>
         <span class="pic"><img src="../stm32-rtos/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
         <div class="title"><h3><a href="../stm32-rtos/">Multithreaded RTOS on an STM32</a></h3></div>
-        <div class="about"><p>Threads, context switching, and preemptive scheduling, written from scratch in C and ARM assembly.</p></div>
+        <div class="about"><p>A small real-time kernel in C and ARM assembly.</p></div>
         <p class="where">MTE 241, 2024</p>
       </li>
       <li>
         <span class="pic"><img src="../digital-caliper/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
         <div class="title"><h3><a href="../digital-caliper/"><span class="nb">Potentiometer-based</span> digital caliper</a></h3></div>
-        <div class="about"><p>A rack and pinion turns a potentiometer, and an Arduino converts its voltage to a distance.</p></div>
+        <div class="about"><p>A caliper made from a gear and a potentiometer.</p></div>
         <p class="where">MTE 201, 2023</p>
       </li>
     </ul>

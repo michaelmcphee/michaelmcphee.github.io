@@ -33,7 +33,7 @@
   <section class="sheet opening" data-opening="projects/drone/model.json">
     <div class="words">
       <h1>Michael McPhee</h1>
-      <p>I design controllers and get them working on real hardware. I'm in fourth year Mechatronics Engineering at the University of Waterloo, in the Artificial Intelligence option.</p>
+      <p>I design controllers and get them working on real hardware. I'm in my fourth year of Mechatronics Engineering at the University of Waterloo, with the AI option.</p>
       <nav class="links" aria-label="Links">
         <a class="button solid" href="assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
         <a href="mailto:mimcphee@uwaterloo.ca">Email</a>
@@ -50,8 +50,8 @@
       <button class="button" type="button" data-pause>Pause</button>
     </div>
     <div class="about">
-      <p>Hide behind a building. The orange dots are where the drone thinks you could be, and it flies to where it can check the most of them.</p>
-      <p>I want to study this in graduate school: a neural network that predicts where a hidden target may be, and a planner trained with reinforcement learning that picks where to look next.</p>
+      <p>Hide behind a building. The orange dots are where the drone thinks you might be.</p>
+      <p>This is what I want to study in graduate school: drones that learn to predict where a hidden target went, and where to look next.</p>
     </div>
     <div class="detail" data-views="projects/drone/views.webp" role="img" aria-label="The same drone enlarged, from above and from its side. It is 155 mm wide and 33 mm high.">
       <canvas></canvas>
@@ -142,7 +142,7 @@
           <p class="role">Robotics Engineering</p>
         </div>
         <div>
-          <p>Designed, built, wired, and programmed a two-wheeled robot, then modelled it in MATLAB with a Kalman filter that estimates its position and orientation.</p>
+          <p>Designed, built, and programmed a two-wheeled robot, and wrote a Kalman filter in MATLAB that works out where it is.</p>
           <p><a href="projects/kalman-filter-robot/">See the robot</a></p>
         </div>
         <a class="pic" href="projects/kalman-filter-robot/" tabindex="-1" aria-hidden="true"><img src="projects/kalman-filter-robot/thumb.jpg" alt="" width="960" height="600" loading="lazy"></a>
@@ -154,7 +154,7 @@
           <p class="role">Engineering Research Assistant</p>
         </div>
         <div>
-          <p>Built a mass-spring-damper rig that shows students forced vibration on a live plot. Redesigned a conveyor gearbox, taking it from under 10 minutes of runtime to continuous operation.</p>
+          <p>Built a rig that teaches students about vibration. Redesigned a conveyor gearbox that used to last under 10 minutes, and now it runs continuously.</p>
           <p><a href="projects/vibration-rig/">See the rig and the gearbox</a></p>
         </div>
         <a class="pic" href="projects/vibration-rig/" tabindex="-1" aria-hidden="true"><img src="projects/vibration-rig/thumb.jpg" alt="" width="960" height="600" loading="lazy"></a>
@@ -166,7 +166,7 @@
           <p class="role">Engineering Co-op</p>
         </div>
         <div>
-          <p>Measured the speed and spin of golf balls from video with OpenCV on an NVIDIA Jetson, and modelled how far a putt rolls to about 0.3&nbsp;m RMS error. A later refit brought that down to 0.11&nbsp;m.</p>
+          <p>Wrote a program that measures the speed and spin of a golf ball from video, and a model that predicts how far a putt rolls.</p>
           <p><a href="projects/golf-putt-tracking/">See the tracking and the model</a></p>
         </div>
         <a class="pic" href="projects/golf-putt-tracking/" tabindex="-1" aria-hidden="true"><img src="projects/golf-putt-tracking/thumb.jpg" alt="" width="960" height="600" loading="lazy"></a>
@@ -185,8 +185,7 @@
   <section class="sheet plate wrist" data-wrist="projects/capstone/model.json">
     <div class="words">
       <h2>Wrist monitor for Parkinson's</h2>
-      <p>Our capstone project is a monitor worn on the wrist by people with Parkinson's disease. It has a display, a heart rate sensor, skin conductance electrodes, and a microphone. A second sensor on the ankle sends it motion data over Bluetooth.</p>
-      <p>I'm doing the mechanical design in a team of four. Nothing has been printed yet.</p>
+      <p>Some people with Parkinson's suddenly freeze while walking and can't move their feet. My capstone team is building a wearable that monitors this, and I'm doing the mechanical design.</p>
     </div>
     <div class="field" role="img" aria-label="Exploded view of the wrist monitor with nine numbered parts, and flat views with its sizes: 48.8 by 42.8 by 12.6 millimetres">
       <canvas class="solid"></canvas>
@@ -196,15 +195,15 @@
     <div class="card">
       <table class="parts">
         <tbody>
-          <tr><td>9</td><td>Cradle</td><td>flexible TPU</td><td>1</td></tr>
-          <tr><td>8</td><td>Screw and insert</td><td>M1.6</td><td>4</td></tr>
-          <tr><td>7</td><td>Back plate</td><td>window for the heart sensor</td><td>1</td></tr>
-          <tr><td>6</td><td>Circuit board</td><td>45 × 35, a teammate's design</td><td>1</td></tr>
-          <tr><td>5</td><td>Button</td><td>held in by the circuit board</td><td>2</td></tr>
-          <tr><td>4</td><td>Case</td><td>printed, battery tray built in</td><td>1</td></tr>
+          <tr><td>9</td><td>Cradle</td><td>flexible, goes on a strap</td><td>1</td></tr>
+          <tr><td>8</td><td>Screw</td><td>M1.6</td><td>4</td></tr>
+          <tr><td>7</td><td>Back plate</td><td>faces the skin</td><td>1</td></tr>
+          <tr><td>6</td><td>Circuit board</td><td>a teammate's design</td><td>1</td></tr>
+          <tr><td>5</td><td>Button</td><td>one on each side</td><td>2</td></tr>
+          <tr><td>4</td><td>Case</td><td>3D-printed</td><td>1</td></tr>
           <tr><td>3</td><td>Battery</td><td>150 mAh</td><td>1</td></tr>
-          <tr><td>2</td><td>Display</td><td>1.8 inch, on a folded ribbon</td><td>1</td></tr>
-          <tr><td>1</td><td>Lens</td><td>1&nbsp;mm clear acrylic</td><td>1</td></tr>
+          <tr><td>2</td><td>Display</td><td>1.8 inch</td><td>1</td></tr>
+          <tr><td>1</td><td>Lens</td><td>clear acrylic</td><td>1</td></tr>
         </tbody>
         <tfoot><tr><th scope="col">Item</th><th scope="col">Part</th><th scope="col">Description</th><th scope="col">Qty</th></tr></tfoot>
       </table>
@@ -225,8 +224,8 @@
   <section class="sheet robot">
     <div class="words">
       <h2>Autonomous navigation on a TurtleBot 4</h2>
-      <p>Give the robot a goal on a map, and it plans a path around the obstacles with A*, then follows it while an extended Kalman filter estimates where it is.</p>
-      <p>A team of three built it over four labs, first in simulation and then on the real robot.</p>
+      <p>Give the robot a goal, and it finds its own way there.</p>
+      <p>Our team of three built up the software over four labs.</p>
       <div class="film"><video data-src="projects/turtlebot-navigation/path-following.mp4" poster="projects/turtlebot-navigation/path-following.jpg" width="720" height="720" muted loop playsinline controls preload="none" aria-label="The TurtleBot following a planned path through the lab course, past walls and traffic cones, at twice the real speed"></video></div>
     </div>
     <div class="drive" data-drive="projects/turtlebot-navigation/drive.json">
@@ -252,31 +251,31 @@
       <li>
         <span class="pic"><img src="projects/stewart-platform/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
         <div class="title"><h3><a href="projects/stewart-platform/">Stewart platform joint redesign</a></h3></div>
-        <div class="about"><p>Three joint designs for a platform that balances a ball, tested with motion studies.</p></div>
+        <div class="about"><p>Can a ball-balancing platform work without ball joints?</p></div>
         <p class="where">MTE 380, 2025</p>
       </li>
       <li>
         <span class="pic"><img src="projects/stm32-rtos/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
         <div class="title"><h3><a href="projects/stm32-rtos/">Multithreaded RTOS on an STM32</a></h3></div>
-        <div class="about"><p>Threads, context switching, and preemptive scheduling, written from scratch in C and ARM assembly.</p></div>
+        <div class="about"><p>A small real-time kernel in C and ARM assembly.</p></div>
         <p class="where">MTE 241, 2024</p>
       </li>
       <li>
         <span class="pic"><img src="projects/spinny-circles/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
         <div class="title"><h3><a href="https://michaelmcphee.github.io/spinny-circles/">Spinny Circles</a></h3></div>
-        <div class="about"><p>Draw anything, and a chain of spinning arrows draws it back using a Fourier series.</p></div>
+        <div class="about"><p>Draw anything, and a chain of spinning arrows draws it back.</p></div>
         <p class="where">For fun, 2026</p>
       </li>
       <li>
         <span class="pic"><img src="projects/digital-caliper/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
         <div class="title"><h3><a href="projects/digital-caliper/"><span class="nb">Potentiometer-based</span> digital caliper</a></h3></div>
-        <div class="about"><p>A rack and pinion turns a potentiometer, and an Arduino converts its voltage to a distance.</p></div>
+        <div class="about"><p>A caliper made from a gear and a potentiometer.</p></div>
         <p class="where">MTE 201, 2023</p>
       </li>
       <li>
         <span class="pic"><img src="projects/typing-gantry/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
         <div class="title"><h3><a href="projects/typing-gantry/">Keyboard-typing gantry</a></h3></div>
-        <div class="about"><p>A LEGO gantry over a real keyboard that types what its sensors tell it to and sends it as a text message.</p></div>
+        <div class="about"><p>A LEGO robot that types on a real keyboard.</p></div>
         <p class="where">MTE 100, 2022</p>
       </li>
     </ul>

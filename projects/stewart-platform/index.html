@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Stewart platform joint redesign · Michael McPhee</title>
-  <meta name="description" content="Can a platform that balances a ball work without ball joints? A mobility analysis and three SolidWorks designs, checked with motion studies.">
+  <meta name="description" content="Can a platform that balances a ball work without ball joints? Three designs in SolidWorks. The third one works.">
   <meta name="theme-color" content="#0F2E4A">
   <meta property="og:title" content="Stewart platform joint redesign">
-  <meta property="og:description" content="Can a platform that balances a ball work without ball joints? A mobility analysis and three SolidWorks designs, checked with motion studies.">
+  <meta property="og:description" content="Can a platform that balances a ball work without ball joints? Three designs in SolidWorks. The third one works.">
   <meta property="og:image" content="https://michaelmcphee.github.io/projects/stewart-platform/thumb.jpg">
   <meta property="og:url" content="https://michaelmcphee.github.io/projects/stewart-platform/">
   <meta name="twitter:card" content="summary_large_image">
@@ -38,7 +38,7 @@
     </header>
     <div class="head">
       <h1>Stewart platform joint redesign</h1>
-      <p class="lead">Can a platform that balances a ball work without ball joints? Three designs were drawn in SolidWorks and checked with motion studies.</p>
+      <p class="lead">Can a platform that balances a ball work without ball joints? I tried three designs in SolidWorks. The third one works.</p>
     </div>
     <div class="body">
       <div class="main">
@@ -46,7 +46,7 @@
       </div>
       <div class="side">
       <div class="under">
-        <p>The original platform and the second design, drawn from the SolidWorks files. Sizes in millimetres.</p>
+        <p>The original platform and my second design. Sizes in millimetres.</p>
       </div>
       <div class="card">
         <table class="parts">
@@ -79,81 +79,29 @@
 
   <section class="sheet text">
     <section class="part">
-      <h2>Overview</h2>
-      <p>The team built a Stewart platform that balances a ping pong ball. A webcam follows the ball, and three legs with servo motors tilt a plate to keep it in the centre. Each leg has two hinges and a ball joint where it meets the plate.</p>
-      <p>The course also asked each team to look into engineering questions about its platform. My part was whether the ball joints could be replaced. I designed the alternatives and made the motion studies that tested them. It was a study for the report, and the new legs were not built.</p>
-    </section>
-
-    <section class="part">
-      <h2>What the ball joints do</h2>
-      <p>The platform has 7 moving links: 3 cranks, 3 couplers, and the plate. Each has 6 degrees of freedom before it is connected. The six hinges take away 5 each, and the three ball joints take away 3 each.</p>
-      <p class="eq">7 × 6 − (6 × 5 + 3 × 3) = 3</p>
-      <p>Three motors and three degrees of freedom mean that the motor angles fully set the position of the plate. A replacement has to keep that count. It also has to keep the same motion for the same motor angles.</p>
-    </section>
-
-    <section class="part">
-      <h2>Design 1: universal joints</h2>
-      <p>A universal joint allows only two rotations. Using one in place of each ball joint takes away three more degrees of freedom and leaves none, so the mechanism locks. SolidWorks confirmed it.</p>
-      <p class="eq">7 × 6 − 6 × 5 − 3 × 4 = 0</p>
+      <h2>First design</h2>
+      <p>A ball joint turns in three directions, but a universal joint only turns in two. With a plain swap, the platform locks.</p>
       <figure>
         <div class="drawing" data-marks='[["text",375,839,"Ball joint, three rotations","center"],["text",1125,839,"Universal joint, two rotations","center"]]' data-small='[["text",375,839,"Ball joint","center"],["text",1125,839,"Universal joint","center"]]'><img src="joints.webp" alt="The top of a leg in the original, with a ball joint under the plate, and in the first design, with a universal joint there" width="1500" height="893" loading="lazy"><canvas aria-hidden="true"></canvas></div>
-        <figcaption>The top of a leg in the original and in the first design.</figcaption>
       </figure>
     </section>
 
     <section class="part">
-      <h2>Design 2: two universal joints per leg</h2>
-      <p>A second universal joint in place of a hinge in each leg brings the count back to 3. The motion study showed that the motion was wrong, though. The plate always stayed level, so it could never roll a ball back to the centre.</p>
-      <p class="eq">7 × 6 − 3 × 5 − 6 × 4 = 3</p>
-      <figure class="wide">
-        <div class="labelled">
-          <div class="drawing" data-marks='[[1,274,1368,162,1551],[2,546,1310,388,1542],[3,685,1275,605,1505],[4,762,1241,969,1458],[3,759,1150,969,1334],[2,745,994,969,1200],[5,722,746,969,997],[2,700,499,969,780],[3,682,346,969,609],[4,675,250,969,480],[6,691,157,969,314]]'><img src="leg.webp" alt="One leg of the second design, taken apart along its two links" width="1200" height="1615" loading="lazy"><canvas aria-hidden="true"></canvas></div>
-          <table class="parts">
-            <tbody>
-              <tr><td>6</td><td>Plate mount</td><td>has its own fork</td><td>1</td></tr>
-              <tr><td>5</td><td>Upper link</td><td>carries the plate</td><td>1</td></tr>
-              <tr><td>4</td><td>Cross</td><td>joins two forks</td><td>2</td></tr>
-              <tr><td>3</td><td>Fork</td><td>one half of a joint</td><td>3</td></tr>
-              <tr><td>2</td><td>Fork holder</td><td>clamps around the link</td><td>3</td></tr>
-              <tr><td>1</td><td>Lower link</td><td>turned by the motor</td><td>1</td></tr>
-            </tbody>
-            <tfoot><tr><th scope="col">Item</th><th scope="col">Part</th><th scope="col">Description</th><th scope="col">Qty</th></tr></tfoot>
-          </table>
-        </div>
-        <figcaption>One leg of the second design, taken apart. The joints are orange.</figcaption>
-      </figure>
+      <h2>Second design</h2>
+      <p>With two universal joints in each leg it moves again, but the plate always stays level, so it could never roll a ball back to the centre.</p>
       <figure>
         <div class="drawing" data-marks='[["text",356,594,"Second design","center"],["text",1029,594,"Original","center"]]'><video data-src="second-design.mp4" poster="second-design.webp" muted loop playsinline controls preload="none" aria-label="Motion study of the second design next to the original platform, both with the same motor angles" width="1280" height="612"></video><canvas aria-hidden="true"></canvas></div>
-        <figcaption>The second design next to the original. Its plate slides around but never tilts.</figcaption>
       </figure>
     </section>
 
     <section class="part">
-      <h2>Final design: universal joint plus a revolute</h2>
-      <p>A universal joint is only missing one rotation, so the final design adds it back with a hinge directly below. All three axes meet in one point, which is what makes the pair behave like a ball joint. If they did not, turning the joint would also shift the plate. Each leg gets one more link.</p>
-      <p class="eq">10 × 6 − 9 × 5 − 3 × 4 = 3</p>
-      <p>In the motion study, the plate and the legs move like the original. The price is more moving parts, tighter tolerances, and more places for wear and play, mainly in 3D-printed parts.</p>
+      <h2>Final design</h2>
+      <p>A hinge right below the universal joint adds the missing direction, and the platform moves like the original. It's only a SolidWorks design. The platform that my team built kept its ball joints.</p>
       <figure>
         <div class="drawing" data-marks='[["text",375,839,"Before","center"],["text",1125,839,"After, with a hinge","center"],["turn",1128,382,111,39],["axis",1124,809,1131,29]]' data-small='[["text",375,839,"Before","center"],["text",1125,839,"With the hinge","center"],["turn",1128,382,111,39],["axis",1124,809,1131,29]]'><img src="hinge.webp" alt="The universal joint before and after adding a hinge below it, which lets the fork turn in its holder" width="1500" height="893" loading="lazy"><canvas aria-hidden="true"></canvas></div>
-        <figcaption>The added hinge lets the orange fork turn in its holder.</figcaption>
       </figure>
       <figure>
         <div class="drawing" data-marks='[["text",300,686,"Final design","center"],["text",940,686,"Original","center"]]'><video data-src="final-vs-original.mp4" poster="final-vs-original.webp" muted loop playsinline controls preload="none" aria-label="Motion study of the final design next to the original platform" width="1280" height="704"></video><canvas aria-hidden="true"></canvas></div>
-        <figcaption>The final design moves like the original.</figcaption>
-      </figure>
-    </section>
-
-    <section class="part">
-      <h2>The rest of the project</h2>
-      <p>Teammates built the vision and the control. Their controller projects the ball's position onto the axis of each motor and runs three separate PID loops. They also replaced a calibration by hand with one that uses AprilTags, which cut the largest calibration error from 6.89&nbsp;mm to 1.60&nbsp;mm.</p>
-      <figure class="narrow">
-        <img src="calibration-view.jpg" alt="Overhead camera view of the platform with tags detected and motor axes drawn" width="804" height="546" loading="lazy">
-        <figcaption>The camera's view of the real platform during calibration.</figcaption>
-      </figure>
-      <p>The first half of the course was a smaller version, a beam that balances a ball along one axis. The team designed the base, the beam, and the coupler in SolidWorks and printed them.</p>
-      <figure>
-        <div class="film"><video data-src="beam-balancer.mp4" poster="beam-balancer.webp" muted loop playsinline controls preload="none" aria-label="SolidWorks animation of the beam balancer tilting" width="1280" height="720"></video></div>
-        <figcaption>The beam balancer. A servo motor tilts the beam through a coupler.</figcaption>
       </figure>
     </section>
     <div class="card">
@@ -173,19 +121,19 @@
       <li>
         <span class="pic"><img src="../stm32-rtos/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
         <div class="title"><h3><a href="../stm32-rtos/">Multithreaded RTOS on an STM32</a></h3></div>
-        <div class="about"><p>Threads, context switching, and preemptive scheduling, written from scratch in C and ARM assembly.</p></div>
+        <div class="about"><p>A small real-time kernel in C and ARM assembly.</p></div>
         <p class="where">MTE 241, 2024</p>
       </li>
       <li>
         <span class="pic"><img src="../digital-caliper/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
         <div class="title"><h3><a href="../digital-caliper/"><span class="nb">Potentiometer-based</span> digital caliper</a></h3></div>
-        <div class="about"><p>A rack and pinion turns a potentiometer, and an Arduino converts its voltage to a distance.</p></div>
+        <div class="about"><p>A caliper made from a gear and a potentiometer.</p></div>
         <p class="where">MTE 201, 2023</p>
       </li>
       <li>
         <span class="pic"><img src="../typing-gantry/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
         <div class="title"><h3><a href="../typing-gantry/">Keyboard-typing gantry</a></h3></div>
-        <div class="about"><p>A LEGO gantry over a real keyboard that types what its sensors tell it to.</p></div>
+        <div class="about"><p>A LEGO robot that types on a real keyboard.</p></div>
         <p class="where">MTE 100, 2022</p>
       </li>
     </ul>

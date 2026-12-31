@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Potentiometer-based digital caliper · Michael McPhee</title>
-  <meta name="description" content="A distance sensor built from scratch: a 3D-printed rack and pinion turns a potentiometer, and an Arduino converts its voltage to a distance.">
+  <meta name="description" content="A caliper made without a ready-made distance sensor. A sliding rack turns a potentiometer, and an Arduino converts its voltage to a distance.">
   <meta name="theme-color" content="#0F2E4A">
   <meta property="og:title" content="Potentiometer-based digital caliper">
-  <meta property="og:description" content="A distance sensor built from scratch: a 3D-printed rack and pinion turns a potentiometer, and an Arduino converts its voltage to a distance.">
+  <meta property="og:description" content="A caliper made without a ready-made distance sensor. A sliding rack turns a potentiometer, and an Arduino converts its voltage to a distance.">
   <meta property="og:image" content="https://michaelmcphee.github.io/projects/digital-caliper/thumb.jpg">
   <meta property="og:url" content="https://michaelmcphee.github.io/projects/digital-caliper/">
   <meta name="twitter:card" content="summary_large_image">
@@ -38,7 +38,7 @@
     </header>
     <div class="head">
       <h1><span class="nb">Potentiometer-based</span> digital caliper</h1>
-      <p class="lead">A distance sensor built from scratch. A 3D-printed rack and pinion turns a potentiometer, and an Arduino converts its voltage to a distance.</p>
+      <p class="lead">A caliper made without a ready-made distance sensor. A sliding rack turns a potentiometer, and an Arduino converts its voltage to a distance.</p>
     </div>
     <div class="body">
       <div class="main">
@@ -47,7 +47,7 @@
       <div class="side">
         <img src="caliper.jpg" alt="The black 3D-printed caliper: a housing with a potentiometer and pinion gear riding on a toothed rack" width="909" height="497" loading="lazy">
       <div class="under">
-        <p>The finished caliper, and the printed parts drawn from the CAD files. The jaws are marked in red at the bottom left of the photo. Sizes in millimetres.</p>
+        <p>The finished caliper and its printed parts. Sizes in millimetres.</p>
       </div>
       <div class="card">
         <table class="parts">
@@ -77,28 +77,20 @@
 
   <section class="sheet text">
     <section class="part">
-      <h2>Design</h2>
-      <p>The task was to measure distance without a ready-made distance sensor. The object sits between the jaws, and as the rack slides, it turns a pinion on a potentiometer. I did the CAD, the 3D printing, and the Arduino code, and teammates did the calibration, the uncertainty analysis, and the report.</p>
-      <p>The potentiometer turns about 200°, and the device had to measure up to 10&nbsp;cm, so the pinion has a pitch diameter of 6&nbsp;cm. The rack, the pinion, the housing, and a sleeve that guides the rack were all printed. Several prints failed or warped before the fits came out right.</p>
+      <h2>Accuracy</h2>
+      <p>It was off by 3.3&nbsp;mm at most, probably because the potentiometer slips inside its gear. A keyed shaft should fix that.</p>
+      <figure>
+        <div class="graph" data-plot="plots.json#calibration"><canvas role="img" aria-label="True distance against the reading of the converter for 27 measurements. They lie close to a straight line that falls from 4 inches to zero."></canvas><noscript><img src="calibration.webp" alt="True distance against the reading of the converter for 27 measurements. They lie close to a straight line that falls from 4 inches to zero." width="1400" height="712" loading="lazy"></noscript></div>
+        <figcaption>Gauge blocks against the reading of the Arduino.</figcaption>
+      </figure>
     </section>
 
     <section class="part">
       <h2>Electronics</h2>
-      <p>The Arduino Uno reads the potentiometer with its 10-bit converter and shows the distance on an LCD.</p>
+      <p>An Arduino reads the potentiometer and shows the distance on a small screen.</p>
       <figure class="narrow">
         <img src="electronics.jpg" alt="Arduino Uno on a 3D-printed mount, wired to a breadboard and an LCD" width="784" height="762" loading="lazy">
       </figure>
-    </section>
-
-    <section class="part">
-      <h2>Calibration and uncertainty</h2>
-      <p>The team measured 8 precision gauge blocks three times each and fit a line from the reading to the true distance, with an R² of 0.9978.</p>
-      <p class="eq">distance in inches = 4.186 − 0.0045 × reading</p>
-      <figure>
-        <div class="graph" data-plot="plots.json#calibration"><canvas role="img" aria-label="True distance against the reading of the converter for 27 measurements. They lie close to a straight line that falls from 4 inches to zero."></canvas><noscript><img src="calibration.webp" alt="True distance against the reading of the converter for 27 measurements. They lie close to a straight line that falls from 4 inches to zero." width="1400" height="712" loading="lazy"></noscript></div>
-        <figcaption>True distance against the reading of the converter, for all gauge blocks.</figcaption>
-      </figure>
-      <p>The largest error was 0.13&nbsp;in. The errors also followed a pattern, most likely because the potentiometer slipped inside the pinion. It was not made to be driven by a gear and had to be shimmed with paper. A potentiometer with a keyed shaft would be the first thing to change.</p>
     </section>
     <div class="card">
       <div class="cells">
@@ -117,19 +109,19 @@
       <li>
         <span class="pic"><img src="../typing-gantry/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
         <div class="title"><h3><a href="../typing-gantry/">Keyboard-typing gantry</a></h3></div>
-        <div class="about"><p>A LEGO gantry over a real keyboard that types what its sensors tell it to.</p></div>
+        <div class="about"><p>A LEGO robot that types on a real keyboard.</p></div>
         <p class="where">MTE 100, 2022</p>
       </li>
       <li>
         <span class="pic"><img src="../ball-and-beam/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
         <div class="title"><h3><a href="../ball-and-beam/">Ball and beam balancer</a></h3></div>
-        <div class="about"><p>Rolls a steel ball to a target on a beam and stops it there, on a real rig.</p></div>
+        <div class="about"><p>Rolls a steel ball to a target and stops it there.</p></div>
         <p class="where">MTE 484, 2026</p>
       </li>
       <li>
         <span class="pic"><img src="../drone/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
         <div class="title"><h3><a href="../drone/">Palm-sized drone</a></h3></div>
-        <div class="about"><p>Should follow a target and find it again after it hides. Flying in simulation so far.</p></div>
+        <div class="about"><p>A drone from scratch that should find a target when it hides.</p></div>
         <p class="where">Personal, 2026</p>
       </li>
     </ul>

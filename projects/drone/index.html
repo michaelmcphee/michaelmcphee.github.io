@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Palm-sized drone · Michael McPhee</title>
-  <meta name="description" content="A quadcopter with its own frame, circuit board, and flight code. The goal is to follow a moving target and find it again after it is hidden. It flies in simulation so far.">
+  <meta name="description" content="A small drone built from scratch: the frame, the circuit board, and the code that flies it. The goal is to follow a moving target and find it again when it hides.">
   <meta name="theme-color" content="#0F2E4A">
   <meta property="og:title" content="Palm-sized drone">
-  <meta property="og:description" content="A quadcopter with its own frame, circuit board, and flight code. The goal is to follow a moving target and find it again after it is hidden. It flies in simulation so far.">
+  <meta property="og:description" content="A small drone built from scratch: the frame, the circuit board, and the code that flies it. The goal is to follow a moving target and find it again when it hides.">
   <meta property="og:image" content="https://michaelmcphee.github.io/projects/drone/thumb.jpg">
   <meta property="og:url" content="https://michaelmcphee.github.io/projects/drone/">
   <meta name="twitter:card" content="summary_large_image">
@@ -38,7 +38,7 @@
     </header>
     <div class="head">
       <h1>Palm-sized drone</h1>
-      <p class="lead">A quadcopter with its own frame, circuit board, and flight code. The goal is to follow a moving target and find it again after it is hidden. It flies in simulation so far. The frame is ready to print, and the circuit board comes next.</p>
+      <p class="lead">I'm building a small drone from scratch: the frame, the circuit board, and the code that flies it. The goal is to follow a moving target and find it again when it hides. So far it flies in simulation.</p>
     </div>
     <div class="body viewer" data-viewer="model.json">
       <div class="field">
@@ -52,18 +52,18 @@
         <span class="views"><button class="button" type="button" data-plan="" aria-pressed="true">Angled</button><button class="button" type="button" data-plan="top" aria-pressed="false">Top</button><button class="button" type="button" data-plan="side" aria-pressed="false">Side</button></span>
       </div>
       <div class="under">
-        <p>The frame is the file that goes to the 3D printer. The other parts are simplified and drawn at their planned places. Drag to turn it.</p>
+        <p>Drag to turn it. The frame is the real print file, and the other parts are simplified.</p>
       </div>
       <div class="card">
         <table class="parts">
           <tbody>
-            <tr data-parts="flow"><td>9</td><td>Flow sensor</td><td>faces down</td><td>1</td></tr>
-            <tr data-parts="battery"><td>8</td><td>Battery</td><td>one cell, 530 mAh</td><td>1</td></tr>
-            <tr data-parts="antenna"><td>7</td><td>Wi-Fi antenna</td><td>on the front wall</td><td>1</td></tr>
-            <tr data-parts="frame"><td>6</td><td>Frame</td><td>PLA, printed</td><td>1</td></tr>
+            <tr data-parts="flow"><td>9</td><td>Flow sensor</td><td>looks down</td><td>1</td></tr>
+            <tr data-parts="battery"><td>8</td><td>Battery</td><td>530 mAh</td><td>1</td></tr>
+            <tr data-parts="antenna"><td>7</td><td>Wi-Fi antenna</td><td>on the front</td><td>1</td></tr>
+            <tr data-parts="frame"><td>6</td><td>Frame</td><td>3D-printed</td><td>1</td></tr>
             <tr data-parts="board chips"><td>5</td><td>Circuit board</td><td>50 × 50</td><td>1</td></tr>
-            <tr data-parts="motors"><td>4</td><td>Motor</td><td>8.5 × 20, brushed</td><td>4</td></tr>
-            <tr data-parts="screws"><td>3</td><td>Screw</td><td>M3 × 10, steel</td><td>4</td></tr>
+            <tr data-parts="motors"><td>4</td><td>Motor</td><td>brushed, 8.5 × 20</td><td>4</td></tr>
+            <tr data-parts="screws"><td>3</td><td>Screw</td><td>M3 × 10</td><td>4</td></tr>
             <tr data-parts="esp"><td>2</td><td>Processor</td><td>ESP32-S3 module</td><td>1</td></tr>
             <tr data-parts="propF propB"><td>1</td><td>Propeller</td><td>75&nbsp;mm across</td><td>4</td></tr>
           </tbody>
@@ -84,8 +84,8 @@
 
   <section class="sheet text">
     <section class="part">
-      <h2>Path tracking in wind</h2>
-      <p>Below, the drone's own flight controller runs in the browser on a model of the drone. The wind gusts, the sensor readings are noisy and 4&nbsp;ms late, and two of the motors are 5% off. Click near the drone to push it away.</p>
+      <h2>Flight controller</h2>
+      <p>This is my controller holding a figure eight in gusty wind. Click near the drone to push it.</p>
       <div class="eight wide" data-eight="model.json">
         <div class="field" role="img" aria-label="Simulation of the drone flying a figure eight in gusty wind, with its distance from the target plotted below">
           <canvas></canvas>
@@ -98,70 +98,13 @@
     </section>
 
     <section class="part">
-      <h2>PID and LQR</h2>
-      <p>Two controllers fly the same path: a cascaded PID and an LQR. Most of the drone's numbers are estimates until it can be measured, so both also fly drones that are heavier, lighter, weaker, or slower than planned. The controllers are not told what changed.</p>
-      <div class="scroller">
-        <table>
-          <thead><tr><th scope="col">RMS distance from the target</th><th scope="col" class="num">PID</th><th scope="col" class="num">LQR</th></tr></thead>
-          <tbody>
-            <tr><td>As designed</td><td class="num">1.6&nbsp;cm</td><td class="num">1.8&nbsp;cm</td></tr>
-            <tr><td>20% heavier</td><td class="num">1.4&nbsp;cm</td><td class="num">1.6&nbsp;cm</td></tr>
-            <tr><td>20% lighter</td><td class="num">2.0&nbsp;cm</td><td class="num">2.2&nbsp;cm</td></tr>
-            <tr><td>Motor lag 50% longer</td><td class="num">1.6&nbsp;cm</td><td class="num">1.8&nbsp;cm</td></tr>
-            <tr><td>20% less thrust</td><td class="num">1.6&nbsp;cm</td><td class="num">1.8&nbsp;cm</td></tr>
-            <tr><td>45% more inertia</td><td class="num">1.6&nbsp;cm</td><td class="num">1.8&nbsp;cm</td></tr>
-          </tbody>
-          <caption>Each number covers five runs with different noise and wind.</caption>
-        </table>
-      </div>
-      <p>The LQR did not beat a well-tuned PID. It is gentler on the motors, though. Its commands change about half as much from one step to the next.</p>
-      <p>In an early test the LQR won with a heavier drone. The cause was a bug in the PID, whose tilt formula included the height integral, so a heavy drone tilted too little.</p>
+      <h2>PID or LQR</h2>
+      <p>I wrote both and flew them through the same simulated wind. The PID stayed closer to its path, 1.6&nbsp;cm against 1.8&nbsp;cm, and kept that lead with the drone 20% heavier or lighter. The LQR is gentler on the motors.</p>
     </section>
 
     <section class="part">
-      <h2>Controllers</h2>
-      <h3>PID</h3>
-      <p>There are three nested loops. Position and velocity run at 50&nbsp;Hz and set the tilt and the thrust, attitude runs at 250&nbsp;Hz, and body rate runs at 500&nbsp;Hz. A mixer turns the result into four motor commands. When a motor reaches its limit, the mixer gives up yaw first, then thrust, and keeps roll and pitch for last.</p>
-      <p>The slow motors are the bottleneck. With proportional gains alone, the attitude loop has to be slow. Derivative action on the body rate adds the damping that allows a faster one. The integral ignores changes of the target and only learns real disturbances, which cut the settling time of a 1&nbsp;m step from 6.4&nbsp;s to 3.5&nbsp;s.</p>
-      <p>A good flight can hide a weak design. An early version flew well, but a check of its poles found a mode with a damping ratio of 0.31. It is now 0.71.</p>
-      <h3>LQR</h3>
-      <p>There is one LQR per axis, with integral action, and all of them run at 500&nbsp;Hz. The thrust of the motors is not measured, so the controller predicts it from its own commands. That takes away the 60° phase margin that a textbook LQR guarantees. The first weights left only 35°, and penalizing the body rate harder brought it to 52°.</p>
-    </section>
-
-    <section class="part">
-      <h2>Parts</h2>
-      <p>The circuit and its parts are chosen, but the board is not drawn yet. The circuit builds on the open <a href="https://github.com/AmeyaUpalanchi/xiao-s3-drone">xiao-s3-drone</a> design, and a factory will solder the parts on.</p>
-      <div class="scroller wide">
-        <table class="weights">
-          <thead><tr><th scope="col" class="num">No.</th><th scope="col">Part</th><th scope="col">Details</th><th scope="col" class="num">Weight</th></tr></thead>
-          <tbody>
-            <tr><td class="num">1</td><th scope="row">Propellers, 4</th><td>75&nbsp;mm across</td><td class="num">2.4 g</td></tr>
-            <tr><td class="num">2</td><th scope="row">Processor</th><td>ESP32-S3 module on sockets, so it can be swapped for the camera version</td><td class="num">3.0 g</td></tr>
-            <tr><td class="num">3</td><th scope="row">Screws, 4</th><td>Steel, M3 × 10. They cut their own thread in the frame.</td><td class="num">3.8 g</td></tr>
-            <tr><td class="num">4</td><th scope="row">Motors, 4</th><td>Brushed, 8.5 × 20&nbsp;mm</td><td class="num">20.0 g</td></tr>
-            <tr><td class="num">5</td><th scope="row">Circuit board</th><td>50 × 50&nbsp;mm, with the motion sensor, four motor switches, and a 5&nbsp;V supply. The weight includes its parts and wires.</td><td class="num">11.1 g</td></tr>
-            <tr><td class="num">6</td><th scope="row">Frame</th><td>One printed piece. The arms are hollow, the motor grips are also the legs, and a closed tube holds the battery and keeps the frame from twisting.</td><td class="num">16.3 g</td></tr>
-            <tr><td class="num">7</td><th scope="row">Wi-Fi antenna</th><td>On the front wall, away from the copper of the board</td><td class="num">1.0 g</td></tr>
-            <tr><td class="num">8</td><th scope="row">Battery</th><td>One lithium polymer cell, 530 mAh. It slides in from the side.</td><td class="num">12.2 g</td></tr>
-            <tr><td class="num">9</td><th scope="row">Flow and range sensor</th><td>Looks down and measures height and speed over the floor</td><td class="num">1.5 g</td></tr>
-          </tbody>
-          <tfoot><tr><td></td><th scope="row">Total</th><td></td><td class="num">71 g</td></tr></tfoot>
-          <caption>Weights are from listings, the slicer, and estimates. Nothing has been weighed yet.</caption>
-        </table>
-      </div>
-    </section>
-
-    <section class="part">
-      <h2>Next steps</h2>
-      <ol class="steps wide">
-        <li><b>Hover in simulation</b>Done</li>
-        <li><b>LQR against PID</b>Done</li>
-        <li><b>Kalman filter</b>Flies on simulated sensors, but drifts up to 40&nbsp;cm sideways in 16&nbsp;s</li>
-        <li><b>Build the drone</b>Frame ready to print and parts chosen. The circuit board is next.</li>
-        <li><b>Fly it on this code</b>And compare with the simulation</li>
-        <li><b>Find a hidden target</b>With a camera</li>
-      </ol>
-      <p>The results above give the controllers the true position with noise added. On the drone's own simulated sensors, an extended Kalman filter keeps it stable and holds its height, but nothing on board measures sideways position, so it drifts.</p>
+      <h2>Next</h2>
+      <p>The frame is ready to print and the parts are chosen, so next I build it and fly it for real. After that comes the part I want to study in graduate school: finding a target that the drone can't see anymore.</p>
     </section>
     <div class="card">
       <div class="cells">
@@ -180,19 +123,19 @@
       <li>
         <span class="pic"><img src="../capstone/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
         <div class="title"><h3><a href="../capstone/">Wrist monitor for Parkinson's</a></h3></div>
-        <div class="about"><p>Case and mechanical design of a wearable, in a team of four.</p></div>
+        <div class="about"><p>A wearable for people who suddenly freeze while walking.</p></div>
         <p class="where">MTE 481, 2026</p>
       </li>
       <li>
         <span class="pic"><img src="../turtlebot-navigation/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
         <div class="title"><h3><a href="../turtlebot-navigation/">Autonomous navigation on a TurtleBot 4</a></h3></div>
-        <div class="about"><p>Plans a path around obstacles and follows it, on the real robot.</p></div>
+        <div class="about"><p>Finds its own way to a goal.</p></div>
         <p class="where">MTE 544, 2026</p>
       </li>
       <li>
         <span class="pic"><img src="../kalman-filter-robot/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
         <div class="title"><h3><a href="../kalman-filter-robot/">Differential-drive robot for Kalman filtering</a></h3></div>
-        <div class="about"><p>Designed, built, wired, and programmed, then modelled in MATLAB.</p></div>
+        <div class="about"><p>Designed, built, and programmed in one <span class="nb">co-op</span> term.</p></div>
         <p class="where">Low Power Futures, 2025</p>
       </li>
     </ul>

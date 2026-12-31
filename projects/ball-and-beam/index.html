@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ball and beam balancer · Michael McPhee</title>
-  <meta name="description" content="A controller that rolls a steel ball to a target on a beam and stops it there, designed from measurements and tested on the real rig.">
+  <meta name="description" content="A motor tilts a beam to roll a steel ball to a target and stop it there. The course allowed 45% overshoot, and the worst of eight moves had 3.9%.">
   <meta name="theme-color" content="#0F2E4A">
   <meta property="og:title" content="Ball and beam balancer">
-  <meta property="og:description" content="A controller that rolls a steel ball to a target on a beam and stops it there, designed from measurements and tested on the real rig.">
+  <meta property="og:description" content="A motor tilts a beam to roll a steel ball to a target and stop it there. The course allowed 45% overshoot, and the worst of eight moves had 3.9%.">
   <meta property="og:image" content="https://michaelmcphee.github.io/projects/ball-and-beam/thumb.jpg">
   <meta property="og:url" content="https://michaelmcphee.github.io/projects/ball-and-beam/">
   <meta name="twitter:card" content="summary_large_image">
@@ -38,7 +38,7 @@
     </header>
     <div class="head">
       <h1>Ball and beam balancer</h1>
-      <p class="lead">A controller that rolls a steel ball to a target on a beam and stops it there. It was designed from measurements of the real rig and runs on an Arduino.</p>
+      <p class="lead">A motor tilts a beam to roll a steel ball to a target and stop it there. The course allowed 45% overshoot, and the worst of eight moves had 3.9%.</p>
     </div>
     <div class="rig" data-beam="run.json">
       <div class="rig-view">
@@ -76,38 +76,16 @@
 
   <section class="sheet text">
     <section class="part">
-      <h2>Results</h2>
-      <p>The video shows the real rig at its real speed, and the plot is from its own sensor.</p>
-      <p>The numbers are the worst of eight moves between two targets 150&nbsp;mm apart: the four on the video, and four in a row from a longer run in the lab. The first two moves of the longer run are left out, because they start from a ball that is out of place.</p>
-      <p>Rolling out to 0.25&nbsp;m, the ball passes its target by at most 1.4&nbsp;mm, which is less than 1% of the move. Rolling back to 0.10&nbsp;m, it passes by up to 5.8&nbsp;mm and returns to it within a second.</p>
-      <p>This was a lab project for two. I did all of the modelling, control design, and code, and my partner wrote the reports.</p>
+      <h2>Control</h2>
+      <p>The ball never settles on its own. At any tilt it keeps speeding up, so the controller has to get it rolling and then catch it. A fast loop sets the angle of the beam, and a slower one decides what that angle should be. I designed both from measurements of the real rig.</p>
     </section>
 
     <section class="part">
-      <h2>The setup</h2>
-      <p>The rig is a Quanser SRV02 servo with a ball and beam module. A motor turns a gear, the gear tilts the beam, and the ball rolls. One sensor measures the angle of the gear, and another measures where the ball is.</p>
-      <p>Nothing holds the ball in place. At any steady tilt it keeps speeding up, so the beam has to tip one way to start the ball and the other way to slow it down. The only thing to control is the voltage on the motor, and it is limited to 6&nbsp;V.</p>
-    </section>
-
-    <section class="part">
-      <h2>System identification</h2>
-      <p>Both halves of the rig were measured before any controller was designed. The motor was driven with different voltages in both directions, and a model was fit to how the gear moved. Then the beam was held at six angles, and the ball was let go three times at each one. That gave the acceleration for a given tilt.</p>
-      <p>The angle sensor was noisy. Strong filtering smoothed the signal but delayed it so much that the loop began to oscillate, so the final filter is a compromise between noise and delay.</p>
-    </section>
-
-    <section class="part">
-      <h2>Inner and outer loop</h2>
-      <p>The inner loop turns the gear to the angle it is given, quickly. The outer loop looks at the ball and decides what that angle should be. The inner loop is much faster than the ball, so the outer loop can be designed as if the beam tilted instantly. Both run 1,000 times per second.</p>
-      <p>Both controllers were designed by pole placement and tried in Simulink first. A faster inner loop needed more than the 6&nbsp;V that the motor is allowed, and that set its speed. The two controllers were then turned into difference equations for the Arduino.</p>
-    </section>
-
-    <section class="part">
-      <h2>Stiction compensation</h2>
-      <p>On the real rig, the two loops alone were not enough. The ball crept over the last few centimetres, went 5 to 7&nbsp;mm past its target, and stuck there. Close to the target the controller only asks for a very small tilt, and friction holds the ball where it is.</p>
-      <p>The fix is a small extra tilt toward the target that switches off once the ball is within a few millimetres of it. Nothing else in the controller changed between the two sets of moves below.</p>
+      <h2>Friction</h2>
+      <p>Friction was the hard part. Close to the target the controller only asks for a tiny tilt, and the ball got stuck 5 to 7&nbsp;mm past it. A small extra push toward the target fixed that.</p>
       <figure class="wide">
         <div class="chart" data-friction="friction.json"><canvas role="img" aria-label="Ball position around the target for four moves without the fix and four with it. Without it the ball takes about 5 seconds and rests 5 to 7 millimetres past the target. With it the ball arrives in about 2 seconds and rests within 1.1 millimetres."></canvas><noscript><img src="friction.webp" alt="Ball position around the target for four moves without the fix, which rest 5 to 7 millimetres past it, and four with it, which rest within 1.1 millimetres." width="1400" height="622" width="1400" height="622" loading="lazy"></noscript></div>
-        <figcaption>Four moves without the fix and four with it, from the rig's log. Both sets include a voltage offset for the friction in the motor.</figcaption>
+        <figcaption>Four moves without the extra push and four with it, measured on the rig.</figcaption>
       </figure>
     </section>
     <div class="card">
@@ -124,19 +102,19 @@
       <li>
         <span class="pic"><img src="../drone/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
         <div class="title"><h3><a href="../drone/">Palm-sized drone</a></h3></div>
-        <div class="about"><p>Should follow a target and find it again after it hides. Flying in simulation so far.</p></div>
+        <div class="about"><p>A drone from scratch that should find a target when it hides.</p></div>
         <p class="where">Personal, 2026</p>
       </li>
       <li>
         <span class="pic"><img src="../capstone/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
         <div class="title"><h3><a href="../capstone/">Wrist monitor for Parkinson's</a></h3></div>
-        <div class="about"><p>Case and mechanical design of a wearable, in a team of four.</p></div>
+        <div class="about"><p>A wearable for people who suddenly freeze while walking.</p></div>
         <p class="where">MTE 481, 2026</p>
       </li>
       <li>
         <span class="pic"><img src="../turtlebot-navigation/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
         <div class="title"><h3><a href="../turtlebot-navigation/">Autonomous navigation on a TurtleBot 4</a></h3></div>
-        <div class="about"><p>Plans a path around obstacles and follows it, on the real robot.</p></div>
+        <div class="about"><p>Finds its own way to a goal.</p></div>
         <p class="where">MTE 544, 2026</p>
       </li>
     </ul>

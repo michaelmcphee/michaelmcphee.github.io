@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Differential-drive robot for Kalman filtering · Michael McPhee</title>
-  <meta name="description" content="A small robot for testing Kalman filters, designed, built, wired, programmed, and modelled in MATLAB in one co-op term.">
+  <meta name="description" content="A small robot for testing Kalman filters, designed, built, wired, and programmed in one co-op term.">
   <meta name="theme-color" content="#0F2E4A">
   <meta property="og:title" content="Differential-drive robot for Kalman filtering">
-  <meta property="og:description" content="A small robot for testing Kalman filters, designed, built, wired, programmed, and modelled in MATLAB in one co-op term.">
+  <meta property="og:description" content="A small robot for testing Kalman filters, designed, built, wired, and programmed in one co-op term.">
   <meta property="og:image" content="https://michaelmcphee.github.io/projects/kalman-filter-robot/thumb.jpg">
   <meta property="og:url" content="https://michaelmcphee.github.io/projects/kalman-filter-robot/">
   <meta name="twitter:card" content="summary_large_image">
@@ -38,7 +38,7 @@
     </header>
     <div class="head">
       <h1>Differential-drive robot for Kalman filtering</h1>
-      <p class="lead">A small robot for testing Kalman filters. It was designed, built, wired, programmed, and modelled in MATLAB in one <span class="nb">co-op</span> term.</p>
+      <p class="lead">A small robot for testing Kalman filters. I designed, built, wired, and programmed it in one <span class="nb">co-op</span> term.</p>
     </div>
     <div class="body">
       <div class="main">
@@ -46,17 +46,17 @@
       </div>
       <div class="side">
       <div class="under">
-        <p>The robot from above. The electronics sit on a DIN rail, so a board can be moved or swapped without changing the frame.</p>
+        <p>The electronics sit on a rail, so any board can be swapped without touching the frame.</p>
       </div>
       <div class="card">
         <table class="parts">
           <tbody>
             <tr><td>8</td><td>Frame</td><td>aluminium extrusion</td><td>1</td></tr>
             <tr><td>7</td><td>Wheel bracket</td><td>3D-printed</td><td>2</td></tr>
-            <tr><td>6</td><td>Battery pack</td><td>3 × 18650, about 12&nbsp;V</td><td>1</td></tr>
+            <tr><td>6</td><td>Battery pack</td><td>12&nbsp;V</td><td>1</td></tr>
             <tr><td>5</td><td>DIN rail</td><td>holds the electronics</td><td>1</td></tr>
-            <tr><td>4</td><td>Arduino</td><td>sensors and motor loops</td><td>1</td></tr>
-            <tr><td>3</td><td>Breakout board</td><td>I²C, custom</td><td>1</td></tr>
+            <tr><td>4</td><td>Arduino</td><td>runs the robot</td><td>1</td></tr>
+            <tr><td>3</td><td>Breakout board</td><td>custom</td><td>1</td></tr>
             <tr><td>2</td><td>Motor driver</td><td>L298N</td><td>1</td></tr>
             <tr><td>1</td><td>Drive motor</td><td>one for each wheel</td><td>2</td></tr>
           </tbody>
@@ -81,18 +81,8 @@
 
   <section class="sheet text">
     <section class="part">
-      <h2>Overview</h2>
-      <p>Low Power Futures wanted a small mobile robot as a test platform for Kalman filtering, with the long-term goal of running the filter in real time on an FPGA. I took it from CAD to a wired, working prototype and built the MATLAB models that the filter needs.</p>
-      <p>The hardware, the firmware, and the MATLAB filter were built and tested during the term. The FPGA version was planned as a later phase.</p>
-    </section>
-
-    <section class="part">
-      <h2>Mechanical design</h2>
-      <p>The frame is aluminium extrusion, with 3D-printed brackets for the motors, wheels, and encoders. The electronics sit on a DIN rail, so a board can be moved, swapped, or added without changing the frame. Each wheel has its own motor and timing belt.</p>
-      <figure>
-        <img src="cad.webp" alt="SolidWorks model of the robot frame with motors, wheels, and electronics" width="848" height="623" loading="lazy">
-        <figcaption>The SolidWorks model.</figcaption>
-      </figure>
+      <h2>Build</h2>
+      <p>I designed it in SolidWorks, printed the brackets and the battery pack, and soldered a custom board that connects the sensors.</p>
       <figure class="wide">
         <div class="row photos">
           <img src="build-drive.jpg" alt="Drive module: motor, 3D-printed bracket, and wheel" width="700" height="700" loading="lazy">
@@ -100,31 +90,14 @@
           <img src="build-battery.jpg" alt="3D-printed battery pack with a power switch and connectors" width="700" height="700" loading="lazy">
           <img src="build-frame.jpg" alt="Aluminium frame with both drive modules and a DIN rail" width="700" height="700" loading="lazy">
         </div>
-        <figcaption>A drive module, the belt drive, the battery pack, and the frame with both drive modules.</figcaption>
       </figure>
     </section>
 
     <section class="part">
-      <h2>Electronics</h2>
-      <ul>
-        <li>Three 18650 lithium-ion cells in series give about 12&nbsp;V.</li>
-        <li>An L298N dual H-bridge drives both motors with PWM.</li>
-        <li>AS5048B magnetic encoders measure the wheels, next to an IMU.</li>
-        <li>A custom I²C breakout board shares power and data between all of the sensors.</li>
-      </ul>
-      <figure class="narrow">
-        <img src="robot.jpg" alt="The assembled robot on a carpeted floor" width="1100" height="1467" loading="lazy">
-        <figcaption>The assembled robot.</figcaption>
-      </figure>
-    </section>
-
-    <section class="part">
-      <h2>Firmware and estimation</h2>
-      <p>The Arduino firmware reads the encoders and the IMU and drives the motors. PID loops that drive a set distance or turn a set angle were written too, but not fully tuned by the end of the term.</p>
-      <p>In MATLAB, the robot is modelled with five states: position, heading, speed, and turn rate. A system model moves them forward in time, and an observation model maps them to the speeds of the two wheels. The Kalman filter combines both. It was tested on a run that the robot recorded, without the IMU so far.</p>
+      <h2>Kalman filter</h2>
+      <p>The filter combines a model of the robot with its wheel speeds to work out where it is and where it's heading. This is a run that the robot recorded. It curved left because the right wheel turned faster.</p>
       <figure>
         <div class="graph plan" data-plot="plots.json#path" style="--shape: 1.97 / 1.28"><canvas role="img" aria-label="The estimated path from above, an arc about one metre long that turns left, between the tracks of the two wheels."></canvas><noscript><img src="path.webp" alt="The estimated path from above, an arc about one metre long that turns left, between the tracks of the two wheels." width="1400" height="909" loading="lazy"></noscript></div>
-        <figcaption>The filter's estimate of a recorded run, 3.4&nbsp;s long. The right wheel turned about a third faster than the left, so the robot curved.</figcaption>
       </figure>
     </section>
     <div class="card">
@@ -141,19 +114,19 @@
       <li>
         <span class="pic"><img src="../golf-putt-tracking/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
         <div class="title"><h3><a href="../golf-putt-tracking/">Golf putt tracking and modelling</a></h3></div>
-        <div class="about"><p>Measures speed and spin from video, and predicts how far a putt rolls.</p></div>
+        <div class="about"><p>Measures a putt from video and predicts how far it rolls.</p></div>
         <p class="where">Research Grade Sports, 2024</p>
       </li>
       <li>
         <span class="pic"><img src="../vibration-rig/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
         <div class="title"><h3><a href="../vibration-rig/">Mass-spring-damper teaching rig</a></h3></div>
-        <div class="about"><p>Shows students forced vibration on a live plot.</p></div>
+        <div class="about"><p>Teaches students about vibration.</p></div>
         <p class="where">Ideas Clinic, 2024</p>
       </li>
       <li>
         <span class="pic"><img src="../stewart-platform/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
         <div class="title"><h3><a href="../stewart-platform/">Stewart platform joint redesign</a></h3></div>
-        <div class="about"><p>Three joint designs for a platform that balances a ball, tested with motion studies.</p></div>
+        <div class="about"><p>Can a ball-balancing platform work without ball joints?</p></div>
         <p class="where">MTE 380, 2025</p>
       </li>
     </ul>

@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Keyboard-typing gantry · Michael McPhee</title>
-  <meta name="description" content="A LEGO gantry that types on a real keyboard. Its sensors trigger phrases, which it types and sends as text messages.">
+  <meta name="description" content="A LEGO robot that types on a real keyboard. Make a noise, wave at it, or show it a colour, and it types a message and sends it.">
   <meta name="theme-color" content="#0F2E4A">
   <meta property="og:title" content="Keyboard-typing gantry">
-  <meta property="og:description" content="A LEGO gantry that types on a real keyboard. Its sensors trigger phrases, which it types and sends as text messages.">
+  <meta property="og:description" content="A LEGO robot that types on a real keyboard. Make a noise, wave at it, or show it a colour, and it types a message and sends it.">
   <meta property="og:image" content="https://michaelmcphee.github.io/projects/typing-gantry/thumb.jpg">
   <meta property="og:url" content="https://michaelmcphee.github.io/projects/typing-gantry/">
   <meta name="twitter:card" content="summary_large_image">
@@ -38,7 +38,7 @@
     </header>
     <div class="head">
       <h1>Keyboard-typing gantry</h1>
-      <p class="lead">A LEGO gantry that types on a real keyboard. Its sensors trigger phrases, which it types and sends as text messages.</p>
+      <p class="lead">A LEGO robot that types on a real keyboard. Make a noise, wave at it, or show it a colour, and it types a message and sends it.</p>
     </div>
     <div class="body">
       <div class="main">
@@ -46,7 +46,7 @@
       </div>
       <div class="side">
       <div class="under">
-        <p>The gantry typing a phrase into a messaging app on the laptop, at three times the real speed.</p>
+        <p>Typing into a messaging app, at three times the real speed.</p>
       </div>
       <div class="card">
         <table class="parts">
@@ -54,10 +54,10 @@
             <tr><td>7</td><td>Colour sensor</td><td>reads a colour</td><td>1</td></tr>
             <tr><td>6</td><td>Ultrasonic sensor</td><td>sees things move</td><td>1</td></tr>
             <tr><td>5</td><td>Sound sensor</td><td>hears loud noises</td><td>1</td></tr>
-            <tr><td>4</td><td>Touch sensor</td><td>arms and disarms it</td><td>1</td></tr>
+            <tr><td>4</td><td>Touch sensor</td><td>turns it on and off</td><td>1</td></tr>
             <tr><td>3</td><td>EV3 brick</td><td>runs the code</td><td>1</td></tr>
-            <tr><td>2</td><td>Keyboard</td><td>on a tilted platform</td><td>1</td></tr>
-            <tr><td>1</td><td>Key presser</td><td>slider-crank</td><td>1</td></tr>
+            <tr><td>2</td><td>Keyboard</td><td>a real one</td><td>1</td></tr>
+            <tr><td>1</td><td>Key presser</td><td>moved by a small motor</td><td>1</td></tr>
           </tbody>
           <tfoot><tr><th scope="col">Item</th><th scope="col">Part</th><th scope="col">Description</th><th scope="col">Qty</th></tr></tfoot>
         </table>
@@ -80,25 +80,16 @@
 
   <section class="sheet text">
     <section class="part">
-      <h2>What it does</h2>
-      <p>Each sensor triggers a phrase: a loud noise, something moving over the ultrasonic sensor, or a colour held up to the colour sensor. The gantry types the phrase on the keyboard and presses Enter, and the laptop sends it as a text message. A touch sensor arms and disarms it, and the buttons on the EV3 move it by hand.</p>
-      <p>This was a first-year design project in a team of four. I built the entire gantry and wrote part of the sensor code.</p>
+      <h2>Messages</h2>
+      <p>Each sensor has its own phrase. These are the texts it sent during the demo.</p>
       <figure>
         <img src="messages.jpg" alt="A messaging app showing five texts: hello world, there is an obstacle, you are being too loud please shush, a complaint about touching the colour sensor, and goodbye world" width="900" height="232">
-        <figcaption>The texts it sent during the demo.</figcaption>
       </figure>
     </section>
 
     <section class="part">
-      <h2>Mechanical design</h2>
-      <p>The base is made of Tetrix aluminium beams, which bend far less than LEGO plastic. The keyboard sits on a tilted platform that cancels its slant, so every key is at the same height. Two motors drive one axis together through a pair of racks, one motor drives the other axis, and a small motor turns a slider-crank that presses the keys.</p>
-      <p>Early versions kept derailing. Tighter rack guides and wider gears fixed it. The size of the gears was a compromise, because bigger ones move the gantry faster but make its position coarser.</p>
-    </section>
-
-    <section class="part">
-      <h2>Calibration and accuracy</h2>
-      <p>The centre of each key is stored as a pair of encoder positions, and the gantry has to land within 0.75&nbsp;cm of it. On startup, it drives to its bottom left corner, measures how far that corner has drifted, and shifts every key by the same amount. Without that, some keys were hit off-centre or missed.</p>
-      <p>In a test of 300 characters, it made 1 mistake at half speed and 6 at 80% speed.</p>
+      <h2>Accuracy</h2>
+      <p>The gantry drifts as it types, so every time it starts, it finds its corner again and shifts all of the keys to match. It made one mistake in 300 characters at half speed, and six at 80%.</p>
     </section>
     <div class="card">
       <div class="cells">
@@ -118,19 +109,19 @@
       <li>
         <span class="pic"><img src="../ball-and-beam/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
         <div class="title"><h3><a href="../ball-and-beam/">Ball and beam balancer</a></h3></div>
-        <div class="about"><p>Rolls a steel ball to a target on a beam and stops it there, on a real rig.</p></div>
+        <div class="about"><p>Rolls a steel ball to a target and stops it there.</p></div>
         <p class="where">MTE 484, 2026</p>
       </li>
       <li>
         <span class="pic"><img src="../drone/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
         <div class="title"><h3><a href="../drone/">Palm-sized drone</a></h3></div>
-        <div class="about"><p>Should follow a target and find it again after it hides. Flying in simulation so far.</p></div>
+        <div class="about"><p>A drone from scratch that should find a target when it hides.</p></div>
         <p class="where">Personal, 2026</p>
       </li>
       <li>
         <span class="pic"><img src="../capstone/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
         <div class="title"><h3><a href="../capstone/">Wrist monitor for Parkinson's</a></h3></div>
-        <div class="about"><p>Case and mechanical design of a wearable, in a team of four.</p></div>
+        <div class="about"><p>A wearable for people who suddenly freeze while walking.</p></div>
         <p class="where">MTE 481, 2026</p>
       </li>
     </ul>
