@@ -21,7 +21,6 @@
   <noscript><link rel="stylesheet" href="assets/css/still.css"></noscript>
   <script type="module" src="assets/js/sheet.js"></script>
   <script type="module" src="assets/js/home.js"></script>
-  <script type="module" src="assets/js/search.js"></script>
   <script type="module" src="assets/js/beam.js"></script>
   <script type="module" src="assets/js/wrist.js"></script>
   <script type="module" src="assets/js/drive.js"></script>
@@ -31,7 +30,7 @@
 <main class="sheets">
 
   <!-- 1. The drone -->
-  <section class="sheet plate opening" data-opening>
+  <section class="sheet opening" data-opening="projects/drone/model.json">
     <div class="words">
       <h1>Michael McPhee</h1>
       <p>I design controllers and get them working on real hardware. I'm in fourth year Mechatronics Engineering at the University of Waterloo, in the Artificial Intelligence option.</p>
@@ -42,45 +41,36 @@
         <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>
       </nav>
     </div>
-    <div class="field" data-model="projects/drone/model.json" data-views="projects/drone/views.webp" tabindex="0" role="application" aria-label="Drawing of a palm-sized drone, 155 mm wide. A simulation of the drone takes off from it and follows the pointer. The arrow keys move the target.">
-      <canvas></canvas>
-      <canvas class="solid"></canvas>
-      <canvas class="over"></canvas>
-      <noscript><img src="assets/images/opening.webp" alt="Drawing of the drone from above, from the side, and from the front, with sizes in millimetres" width="1000" height="620"></noscript>
-    </div>
-    <div class="notes">
-      <h2>Notes</h2>
-      <ol>
-        <li>My flight controller is flying this, in simulation.</li>
-        <li>The frame is ready to print. The circuit board is next.</li>
-        <li>Sizes in mm.</li>
-      </ol>
+    <div class="city">
+      <div class="field" tabindex="0" role="application" aria-label="Five buildings from above, and a simulated drone that follows you and looks for you when you hide. The arrow keys move you.">
+        <canvas></canvas>
+        <canvas></canvas>
+        <noscript><img src="assets/images/city.webp" alt="Five buildings from above. Hatching covers what the drone can't see, and orange dots show where the target could be." width="1200" height="768"></noscript>
+      </div>
       <button class="button" type="button" data-pause>Pause</button>
     </div>
+    <div class="about">
+      <p>Hide behind a building. The orange dots are where the drone thinks you could be, and it flies to where it can check the most of them.</p>
+      <p>I want to study this in graduate school: a neural network that predicts where a hidden target may be, and a planner trained with reinforcement learning that picks where to look next.</p>
+    </div>
+    <div class="detail" data-views="projects/drone/views.webp" role="img" aria-label="The same drone enlarged, from above and from its side. It is 155 mm wide and 33 mm high.">
+      <canvas></canvas>
+      <canvas></canvas>
+      <canvas></canvas>
+      <noscript><img src="assets/images/drone.webp" alt="The drone enlarged, from above and from its side, with sizes in millimetres" width="900" height="1001"></noscript>
+    </div>
     <div class="card">
-      <table class="parts">
-        <tbody>
-          <tr><td>9</td><td>Flow sensor</td><td>faces down</td><td>1</td></tr>
-          <tr><td>8</td><td>Battery</td><td>one cell, 530 mAh</td><td>1</td></tr>
-          <tr><td>7</td><td>Wi-Fi antenna</td><td>on the front wall</td><td>1</td></tr>
-          <tr><td>6</td><td>Frame</td><td>PLA, printed</td><td>1</td></tr>
-          <tr><td>5</td><td>Circuit board</td><td>50 × 50</td><td>1</td></tr>
-          <tr><td>4</td><td>Motor</td><td>8.5 × 20, brushed</td><td>4</td></tr>
-          <tr><td>3</td><td>Screw</td><td>M3 × 10, steel</td><td>4</td></tr>
-          <tr><td>2</td><td>Processor</td><td>ESP32-S3 module</td><td>1</td></tr>
-          <tr><td>1</td><td>Propeller</td><td>75&nbsp;mm across</td><td>4</td></tr>
-        </tbody>
-        <tfoot><tr><th scope="col">Item</th><th scope="col">Part</th><th scope="col">Description</th><th scope="col">Qty</th></tr></tfoot>
-      </table>
       <dl class="cells">
         <div class="title" style="--share: 1.6"><dt>Title</dt><dd><a href="projects/drone/">Palm-sized drone</a></dd></div>
-        <div><dt>Drawn by</dt><dd>Michael McPhee</dd></div>
+        <div><dt>Planned mass</dt><dd>71&nbsp;g</dd></div>
       </dl>
       <dl class="cells">
-        <div><dt>Date</dt><dd>2026-12-30</dd></div>
-        <div><dt>Planned mass</dt><dd>71&nbsp;g</dd></div>
-        <div><dt>Projection</dt><dd><svg class="projection" viewBox="0 0 58 23" role="img" aria-label="Third angle"><circle cx="12" cy="11.5" r="9"/><circle cx="12" cy="11.5" r="4.5"/><path d="M32 7L54 2.5v18L32 16z"/></svg></dd></div>
-        <div><dt>Sheet</dt><dd>1 of 8</dd></div>
+        <div><dt>Flown by</dt><dd>My flight controller, in simulation</dd></div>
+      </dl>
+      <dl class="cells">
+        <div><dt>Hidden for</dt><dd data-hidden>0.0&nbsp;s</dd></div>
+        <div><dt>Your best</dt><dd data-best>–</dd></div>
+        <div><dt>Sheet</dt><dd>1 of 7</dd></div>
       </dl>
       <nav class="cells" aria-label="Contact">
         <a class="solid" href="assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
@@ -91,44 +81,19 @@
     </div>
   </section>
 
-  <!-- 2. Research -->
-  <section class="sheet search" data-search>
-    <div class="words">
-      <h2>Keeping track of something you can't see</h2>
-      <p>When a target goes behind a building, a drone has to work out where it could be by now and choose where to look next.</p>
-      <p>I want to study this in graduate school: a neural network that predicts where the hidden target may be, and a planner trained with reinforcement learning that picks the next viewpoint.</p>
-      <p>This one uses simple rules. The orange dots are its guesses, and it flies to wherever it can check the most of them at once.</p>
-      <div class="controls"><button class="button" type="button" data-pause>Pause</button></div>
-    </div>
-    <div class="field" data-model="projects/drone/model.json" tabindex="0" role="application" aria-label="Simulation of a drone looking for you between five buildings. The arrow keys move you.">
-      <canvas></canvas>
-      <canvas></canvas>
-      <noscript><img src="assets/images/search.webp" alt="Five buildings from above. Hatching covers what the drone can't see, and orange dots show where the target could be." width="920" height="572"></noscript>
-    </div>
-    <div class="card">
-      <dl class="cells">
-        <div class="title" style="--share: 1.7"><dt>Title</dt><dd>Hide and search</dd></div>
-        <div><dt>Hidden for</dt><dd data-hidden>0.0&nbsp;s</dd></div>
-        <div><dt>Your best</dt><dd data-best>0.0&nbsp;s</dd></div>
-        <div><dt>Sheet</dt><dd>2 of 8</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <!-- 3. Ball and beam -->
+  <!-- 2. Ball and beam -->
   <section class="sheet rig" data-beam="projects/ball-and-beam/run.json">
     <div class="rig-view">
-      <video data-src="projects/ball-and-beam/rig.mp4" poster="projects/ball-and-beam/rig.webp" width="1248" height="692" muted loop playsinline preload="none" aria-label="The real rig: a motor tilts a beam, and a steel ball rolls between marks at 100 and 250 millimetres"></video>
-      <canvas aria-hidden="true"></canvas>
+      <video data-src="projects/ball-and-beam/rig.mp4" poster="projects/ball-and-beam/rig.webp" width="1248" height="692" muted loop playsinline preload="none" aria-label="The real rig: a motor tilts a beam, and a steel ball rolls to a target and stops there"></video>
     </div>
     <div class="plot">
-      <canvas tabindex="0" role="slider" aria-label="Time in the video, in seconds" aria-valuemin="0" aria-valuemax="20" aria-valuenow="12"></canvas>
+      <canvas role="img" aria-label="Position of the ball over 20 seconds. It rolls between 100 and 250 millimetres four times and stops at each target in about 2 seconds."></canvas>
       <button class="button" type="button" data-pause>Pause</button>
-      <noscript><img src="projects/ball-and-beam/plot.webp" alt="Position of the ball over 20 seconds: four moves between 100 and 250 millimetres" width="854" height="488"></noscript>
+      <noscript><img src="projects/ball-and-beam/plot.webp" alt="Position of the ball over 20 seconds: four moves between 100 and 250 millimetres" width="1200" height="683"></noscript>
     </div>
     <div class="card">
       <div class="about">
-        <h2>Ball and beam</h2>
+        <h2>Ball and beam balancer</h2>
         <p>Team of two. I did the modelling, control, and code.</p>
       </div>
       <table class="results">
@@ -146,13 +111,13 @@
       <div class="cells">
         <dl><dt>Course</dt><dd>MTE 484</dd></dl>
         <dl><dt>Term</dt><dd>Fall 2026</dd></dl>
-        <dl><dt>Sheet</dt><dd>3 of 8</dd></dl>
+        <dl><dt>Sheet</dt><dd>2 of 7</dd></dl>
         <a class="solid" href="projects/ball-and-beam/">How it works</a>
       </div>
     </div>
   </section>
 
-  <!-- 4. Experience -->
+  <!-- 3. Experience -->
   <section class="sheet band">
     <h2>Experience</h2>
     <ol class="register jobs">
@@ -211,15 +176,15 @@
       <div class="cells">
         <dl class="title" style="--share: 1.6"><dt>Title</dt><dd>Experience</dd></dl>
         <dl><dt>Total</dt><dd>20 months</dd></dl>
-        <dl><dt>Sheet</dt><dd>4 of 8</dd></dl>
+        <dl><dt>Sheet</dt><dd>3 of 7</dd></dl>
       </div>
     </div>
   </section>
 
-  <!-- 5. Wrist monitor -->
+  <!-- 4. Wrist monitor -->
   <section class="sheet plate wrist" data-wrist="projects/capstone/model.json">
     <div class="words">
-      <h2>A wrist monitor for Parkinson's</h2>
+      <h2>Wrist monitor for Parkinson's</h2>
       <p>Our capstone project is a monitor worn on the wrist by people with Parkinson's disease. It has a display, a heart rate sensor, skin conductance electrodes, and a microphone. A second sensor on the ankle sends it motion data over Bluetooth.</p>
       <p>I'm doing the mechanical design in a team of four. Nothing has been printed yet.</p>
     </div>
@@ -250,16 +215,16 @@
       <div class="cells">
         <dl><dt>Course</dt><dd>MTE 481</dd></dl>
         <dl><dt>Planned mass</dt><dd>24&nbsp;g</dd></dl>
-        <dl><dt>Sheet</dt><dd>5 of 8</dd></dl>
-        <a class="solid" href="projects/capstone/">Take it apart</a>
+        <dl><dt>Sheet</dt><dd>4 of 7</dd></dl>
+        <a class="solid" href="projects/capstone/">3D model</a>
       </div>
     </div>
   </section>
 
-  <!-- 6. TurtleBot -->
+  <!-- 5. TurtleBot -->
   <section class="sheet robot">
     <div class="words">
-      <h2>Navigation on a TurtleBot 4</h2>
+      <h2>Autonomous navigation on a TurtleBot 4</h2>
       <p>Give the robot a goal on a map, and it plans a path around the obstacles with A*, then follows it while an extended Kalman filter estimates where it is.</p>
       <p>A team of three built it over four labs, first in simulation and then on the real robot.</p>
       <div class="film"><video data-src="projects/turtlebot-navigation/path-following.mp4" poster="projects/turtlebot-navigation/path-following.jpg" width="720" height="720" muted loop playsinline controls preload="none" aria-label="The TurtleBot following a planned path through the lab course, past walls and traffic cones, at twice the real speed"></video></div>
@@ -271,28 +236,28 @@
     </div>
     <div class="card">
       <div class="cells">
-        <dl class="title" style="--share: 1.7"><dt>Title</dt><dd>Two runs through the lab course</dd></dl>
+        <dl class="title" style="--share: 1.7"><dt>Title</dt><dd>TurtleBot 4 navigation</dd></dl>
         <dl><dt>Course</dt><dd>MTE 544</dd></dl>
         <dl><dt>Term</dt><dd>Fall 2026</dd></dl>
-        <dl><dt>Sheet</dt><dd>6 of 8</dd></dl>
-        <a class="solid" href="projects/turtlebot-navigation/">How it navigates</a>
+        <dl><dt>Sheet</dt><dd>5 of 7</dd></dl>
+        <a class="solid" href="projects/turtlebot-navigation/">How it works</a>
       </div>
     </div>
   </section>
 
-  <!-- 7. More projects -->
+  <!-- 6. More projects -->
   <section class="sheet band">
     <h2>More projects</h2>
     <ul class="register list">
       <li>
         <span class="pic"><img src="projects/stewart-platform/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
-        <div class="title"><h3><a href="projects/stewart-platform/">Stewart platform without ball joints</a></h3></div>
+        <div class="title"><h3><a href="projects/stewart-platform/">Stewart platform joint redesign</a></h3></div>
         <div class="about"><p>Three joint designs for a platform that balances a ball, tested with motion studies.</p></div>
         <p class="where">MTE 380, 2025</p>
       </li>
       <li>
-        <span class="pic"><svg viewBox="0 0 160 100" aria-hidden="true"><path d="M10 40h18V20h26v20h52V20h26v20h18M10 80h44V60h52v20h26V60h18"/><path class="mark" d="M54 12v76M106 12v76"/></svg></span>
-        <div class="title"><h3><a href="projects/stm32-rtos/">Real-time kernel on an STM32</a></h3></div>
+        <span class="pic"><img src="projects/stm32-rtos/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
+        <div class="title"><h3><a href="projects/stm32-rtos/">Multithreaded RTOS on an STM32</a></h3></div>
         <div class="about"><p>Threads, context switching, and preemptive scheduling, written from scratch in C and ARM assembly.</p></div>
         <p class="where">MTE 241, 2024</p>
       </li>
@@ -304,14 +269,14 @@
       </li>
       <li>
         <span class="pic"><img src="projects/digital-caliper/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
-        <div class="title"><h3><a href="projects/digital-caliper/">3D-printed digital caliper</a></h3></div>
+        <div class="title"><h3><a href="projects/digital-caliper/"><span class="nb">Potentiometer-based</span> digital caliper</a></h3></div>
         <div class="about"><p>A rack and pinion turns a potentiometer, and an Arduino converts its voltage to a distance.</p></div>
         <p class="where">MTE 201, 2023</p>
       </li>
       <li>
         <span class="pic"><img src="projects/typing-gantry/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
-        <div class="title"><h3><a href="projects/typing-gantry/">LEGO robot that types</a></h3></div>
-        <div class="about"><p>A gantry over a real keyboard that types what its sensors tell it to and sends it as a text message.</p></div>
+        <div class="title"><h3><a href="projects/typing-gantry/">Keyboard-typing gantry</a></h3></div>
+        <div class="about"><p>A LEGO gantry over a real keyboard that types what its sensors tell it to and sends it as a text message.</p></div>
         <p class="where">MTE 100, 2022</p>
       </li>
     </ul>
@@ -319,12 +284,12 @@
       <div class="cells">
         <dl class="title" style="--share: 1.6"><dt>Title</dt><dd>More projects</dd></dl>
         <dl><dt>Years</dt><dd>2022 – 2026</dd></dl>
-        <dl><dt>Sheet</dt><dd>7 of 8</dd></dl>
+        <dl><dt>Sheet</dt><dd>6 of 7</dd></dl>
       </div>
     </div>
   </section>
 
-  <!-- 8. Education, skills, and the rest -->
+  <!-- 7. Education, skills, and the rest -->
   <section class="sheet person">
     <div class="study">
       <h2>Education</h2>
@@ -360,7 +325,7 @@
       <dl class="cells">
         <div class="title" style="--share: 1.6"><dt>Name</dt><dd>Michael McPhee</dd></div>
         <div><dt>Email</dt><dd>mimcphee@uwaterloo.ca</dd></div>
-        <div><dt>Sheet</dt><dd>8 of 8</dd></div>
+        <div><dt>Sheet</dt><dd>7 of 7</dd></div>
       </dl>
       <nav class="cells" aria-label="Contact">
         <a class="solid" href="assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>

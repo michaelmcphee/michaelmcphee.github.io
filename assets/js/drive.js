@@ -1,4 +1,4 @@
-/* Sheet 6: two real runs of the TurtleBot through the lab course, replayed from its log on a floor plan.
+/* Sheet 5: real runs of the TurtleBot, the harder one first, replayed from its log on a floor plan.
    The walls are traced from the map the robot made of the room. */
 
 import { Camera, SHEET, INK, SOFT, FAINT, MARK, CENTRE, line, write, circle, target, level, upright, hatchFill } from "./drawing.js";
@@ -91,7 +91,8 @@ async function mountDrive(root) {
     g.restore();
     g.globalAlpha = 1;
   }
-  stage(root, { layout, step, draw });
+  const away = () => { if (!calm) now = t = 0; };                    // it starts over with the harder run
+  stage(root, { share: 0.5, layout, step, draw, away });
   root.scene = { step, draw };
 }
 

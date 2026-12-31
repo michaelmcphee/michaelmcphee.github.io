@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Navigation on a TurtleBot 4 · Michael McPhee</title>
+  <title>Autonomous navigation on a TurtleBot 4 · Michael McPhee</title>
   <meta name="description" content="A robot that plans a path around obstacles on a map it made itself, and follows it. Built up over four labs and run on a real TurtleBot 4.">
   <meta name="theme-color" content="#0F2E4A">
-  <meta property="og:title" content="Navigation on a TurtleBot 4">
+  <meta property="og:title" content="Autonomous navigation on a TurtleBot 4">
   <meta property="og:description" content="A robot that plans a path around obstacles on a map it made itself, and follows it. Built up over four labs and run on a real TurtleBot 4.">
   <meta property="og:image" content="https://michaelmcphee.github.io/projects/turtlebot-navigation/thumb.jpg">
   <meta property="og:url" content="https://michaelmcphee.github.io/projects/turtlebot-navigation/">
@@ -38,7 +38,7 @@
       </nav>
     </header>
     <div class="head">
-      <h1>Navigation on a TurtleBot 4</h1>
+      <h1>Autonomous navigation on a TurtleBot 4</h1>
       <p class="lead">Give the robot a goal on a map, and it plans a path around the obstacles and follows it. The software was built up over four labs, first in simulation and then on the real robot.</p>
     </div>
     <div class="body plan">
@@ -52,7 +52,7 @@
       <div class="side">
         <div class="film"><video data-src="path-following.mp4" poster="path-following.jpg" muted loop playsinline controls preload="none" aria-label="The TurtleBot driving through the lab course past walls and traffic cones, at twice the real speed" width="720" height="720"></video></div>
       <div class="under">
-        <p>Two real runs, replayed from the robot's log. The orange line is where the robot measured that it went. The video is at twice the real speed.</p>
+        <p>Replayed from the robot's log: first the harder path, then the easier one. The orange line is where the robot measured that it went. The video shows the harder path at twice the real speed.</p>
       </div>
       <div class="card">
         <div class="cells">
@@ -77,7 +77,7 @@
     </section>
 
     <section class="part">
-      <h2>From goal to wheels</h2>
+      <h2>System overview</h2>
       <p>Each lab added a module on top of the last. By the end, every step from a goal on the map to the motion of the wheels ran as Python nodes in ROS 2.</p>
       <ol class="steps wide">
         <li><b>Map and goal</b>Occupancy grid of the room</li>
@@ -98,7 +98,7 @@
     </section>
 
     <section class="part">
-      <h2>Following a path</h2>
+      <h2>Closed-loop control</h2>
       <p>P, PD, and PID controllers were tuned on the distance and heading error to a goal, within the robot's limits of 0.31&nbsp;m/s and 1.9&nbsp;rad/s. Derivative action damped the heading overshoot, and a small integral term removed the last bit of steady-state error.</p>
       <p>The controller was then extended to follow a whole path. In each cycle it finds the closest waypoint and steers toward one a little further along, so the robot flows along a curve and does not stop at every point.</p>
       <figure>
@@ -108,7 +108,7 @@
     </section>
 
     <section class="part">
-      <h2>Knowing where it is</h2>
+      <h2>Localization with an extended Kalman filter</h2>
       <p>Wheel odometry drifts, so an extended Kalman filter combines it with the IMU. It tracks position, heading, speed, turn rate, and acceleration, and predicts forward with a unicycle model. From that it works out what the sensors should read, and corrects itself with what they do read. Both models are nonlinear, so the filter linearizes them again at every step.</p>
       <p>The noise covariances were tuned on the robot. Trusting the motion model more smooths the estimate but makes it slow to react. Trusting the sensors more passes their noise on to the velocity estimates.</p>
       <figure class="wide">
@@ -121,13 +121,13 @@
     </section>
 
     <section class="part">
-      <h2>Planning with A*</h2>
+      <h2>Path planning with A*</h2>
       <p>For planning, the map becomes a cost map. The closer a cell is to a wall, the more it costs, and cells above a threshold count as obstacles. A* then searches for the cheapest path. Each step costs its length plus a share of the wall cost, so one weight decides how much longer a path may be to stay clear of obstacles.</p>
       <p>A* also needs an estimate of the distance that is left, and two were compared: straight-line distance and Manhattan distance. With the wall cost in place, both gave the same path, because the wall cost outweighs the estimate. Without it, the two paths differed.</p>
     </section>
     <div class="card">
       <div class="cells">
-        <dl style="--share: 2"><dt>Title</dt><dd>Navigation on a TurtleBot 4</dd></dl>
+        <dl style="--share: 2"><dt>Title</dt><dd>Autonomous navigation on a TurtleBot 4</dd></dl>
         <dl><dt>Sheet</dt><dd>2 of 3</dd></dl>
       </div>
     </div>
@@ -138,19 +138,19 @@
     <ul class="register list">
       <li>
         <span class="pic"><img src="../kalman-filter-robot/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
-        <div class="title"><h3><a href="../kalman-filter-robot/">Two-wheeled robot for Kalman filtering</a></h3></div>
+        <div class="title"><h3><a href="../kalman-filter-robot/">Differential-drive robot for Kalman filtering</a></h3></div>
         <div class="about"><p>Designed, built, wired, and programmed, then modelled in MATLAB.</p></div>
         <p class="where">Low Power Futures, 2025</p>
       </li>
       <li>
         <span class="pic"><img src="../golf-putt-tracking/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
-        <div class="title"><h3><a href="../golf-putt-tracking/">Golf ball tracking and putt model</a></h3></div>
+        <div class="title"><h3><a href="../golf-putt-tracking/">Golf putt tracking and modelling</a></h3></div>
         <div class="about"><p>Measures speed and spin from video, and predicts how far a putt rolls.</p></div>
         <p class="where">Research Grade Sports, 2024</p>
       </li>
       <li>
         <span class="pic"><img src="../vibration-rig/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
-        <div class="title"><h3><a href="../vibration-rig/">Mass-spring-damper rig</a></h3></div>
+        <div class="title"><h3><a href="../vibration-rig/">Mass-spring-damper teaching rig</a></h3></div>
         <div class="about"><p>Shows students forced vibration on a live plot.</p></div>
         <p class="where">Ideas Clinic, 2024</p>
       </li>

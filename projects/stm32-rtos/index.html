@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Real-time kernel on an STM32 · Michael McPhee</title>
+  <title>Multithreaded RTOS on an STM32 · Michael McPhee</title>
   <meta name="description" content="A small real-time kernel written from scratch in C and ARM assembly for a Cortex-M4: threads, context switching, and preemptive scheduling.">
   <meta name="theme-color" content="#0F2E4A">
-  <meta property="og:title" content="Real-time kernel on an STM32">
+  <meta property="og:title" content="Multithreaded RTOS on an STM32">
   <meta property="og:description" content="A small real-time kernel written from scratch in C and ARM assembly for a Cortex-M4: threads, context switching, and preemptive scheduling.">
-  <meta property="og:image" content="https://michaelmcphee.github.io/assets/images/preview.png">
+  <meta property="og:image" content="https://michaelmcphee.github.io/projects/stm32-rtos/thumb.jpg">
   <meta property="og:url" content="https://michaelmcphee.github.io/projects/stm32-rtos/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../../assets/images/favicon/favicon.ico" sizes="any">
@@ -35,36 +35,32 @@
       </nav>
     </header>
     <div class="head">
-      <h1>Real-time kernel on an STM32</h1>
-      <p class="lead">A small real-time kernel, written from scratch in C and ARM assembly. It creates threads, switches between them, and takes the processor back from a thread that never lets go.</p>
+      <h1>Multithreaded RTOS on an STM32</h1>
+      <p class="lead">A small real-time kernel, written from scratch in C and ARM assembly. It creates threads, switches between them, and interrupts a thread that never gives up the processor.</p>
     </div>
-    <div class="strip timeline"><svg class="timing" viewBox="0 0 1130 310" role="img" aria-label="Timeline of two threads. Thread 1 runs for 20 milliseconds at a time and prints 0, then 15, then 30, then 45. At each switch, thread 2 runs very briefly and adds 3 to the counter.">
-        <text x="0" y="80">Time left</text><text x="0" y="160">Thread 1</text><text x="0" y="228">Thread 2</text>
-        <path class="thin" d="M150 104H1110M150 268H1110"/>
-        <path class="thin" d="M150 44V104"/><path d="M150 44L390 104"/><rect class="fill" x="150" y="134" width="237" height="40"/><text x="270.0" y="160" text-anchor="middle">prints 0</text><text class="grey" x="150" y="298" text-anchor="middle">0</text><path class="mark" d="M390 26V268"/><rect class="solid" x="387" y="202" width="6" height="40"/><path d="M390 44L630 104"/><rect class="fill" x="393" y="134" width="234" height="40"/><text x="510.0" y="160" text-anchor="middle">prints 15</text><text x="404" y="228">adds 3</text><text class="grey" x="390" y="298" text-anchor="middle">20</text><path class="mark" d="M630 26V268"/><rect class="solid" x="627" y="202" width="6" height="40"/><path d="M630 44L870 104"/><rect class="fill" x="633" y="134" width="234" height="40"/><text x="750.0" y="160" text-anchor="middle">prints 30</text><text x="644" y="228">adds 3</text><text class="grey" x="630" y="298" text-anchor="middle">40</text><path class="mark" d="M870 26V268"/><rect class="solid" x="867" y="202" width="6" height="40"/><path d="M870 44L1110 104"/><rect class="fill" x="873" y="134" width="234" height="40"/><text x="990.0" y="160" text-anchor="middle">prints 45</text><text x="884" y="228">adds 3</text><text class="grey" x="870" y="298" text-anchor="middle">60</text><text class="grey" x="1110" y="298" text-anchor="end">80&nbsp;ms</text>
-        <text class="note" x="398" y="38">context switch</text>
-      </svg><svg class="timing small" viewBox="0 0 330.0 310" role="img" aria-label="Timeline of two threads. Thread 1 runs for 20 milliseconds at a time and prints 0, then 15. At the switch, thread 2 runs very briefly and adds 3 to the counter.">
-        <text class='grey' x="0" y="28">Time left</text><text class='grey' x="0" y="126">Thread 1</text><text class='grey' x="0" y="196">Thread 2</text>
-        <path class="thin" d="M0 104H330.0M0 268H330.0"/>
-        <path class="thin" d="M0.0 44V104"/><path d="M0.0 44L152.0 104"/><rect class="fill" x="0.0" y="134" width="149.0" height="40"/><text x="76.0" y="160" text-anchor="middle">prints 0</text><text class="grey" x="0.0" y="298" text-anchor="start">0</text><path class="mark" d="M152.0 26V268"/><rect class="solid" x="149.0" y="202" width="6" height="40"/><path d="M152.0 44L304.0 104"/><rect class="fill" x="155.0" y="134" width="146.0" height="40"/><text x="228.0" y="160" text-anchor="middle">prints 15</text><text x="166.0" y="228">adds 3</text><text class="grey" x="152.0" y="298" text-anchor="middle">20</text><path class="mark" d="M304.0 26V268"/><rect class="solid" x="301.0" y="202" width="6" height="40"/><path d="M304.0 44L330.0 54M330.0 134H307.0V174H330.0"/><text class="grey" x="324.0" y="298" text-anchor="end">40&nbsp;ms</text>
-        <text class="note" x="160.0" y="22">context switch</text>
-      </svg></div>
     <div class="body code">
       <div class="main">
-        <pre class="printout"><span>// The final test program</span>
+        <pre class="printout"><span>// main.c: the final test program</span>
 osKernelInit();
-<span>// Thread 1 gets slices of 20&nbsp;ms</span>
+<span>// 20&nbsp;ms time slice</span>
 osCreateThreadWithDeadline(
-  preemptive_threadfcn, &amp;thread1, 20);
-<span>// Thread 2 keeps the default, 200&nbsp;ms</span>
-osCreateThread(
-  yield_threadfcn, &amp;thread2);
-osKernelStart();</pre>
-        <div class="under">
-          <p>The final test. Thread 1 prints five times the counter and never yields, so the kernel interrupts it every 20&nbsp;ms. Thread 2 adds 3 to the counter and yields right away. The output only climbs in steps of 15 if both kinds of switch work. Thread 2 is drawn wider than its real run time.</p>
-        </div>
+    preemptive_threadfcn, &amp;thread1, 20);
+<span>// default time slice, 200&nbsp;ms</span>
+osCreateThread(yield_threadfcn, &amp;thread2);
+osKernelStart();
+
+<span>// UART console</span>
+Thread 1: 0
+Thread 1: 0
+Thread 1: 0
+Thread 1: 15
+Thread 1: 15
+<span>...</span></pre>
       </div>
       <div class="side">
+      <div class="under">
+        <p>Thread 1 prints five times the counter and never yields, so the kernel interrupts it every 20&nbsp;ms. Thread 2 adds 3 to the counter and yields right away. The output only climbs in steps of 15 if both kinds of switch work.</p>
+      </div>
       <div class="card">
         <div class="cells">
           <dl><dt>Course</dt><dd>MTE 241</dd></dl>
@@ -85,7 +81,7 @@ osKernelStart();</pre>
 
   <section class="sheet text">
     <section class="part">
-      <h2>What it does</h2>
+      <h2>Overview</h2>
       <p>The kernel was built up over five labs. It can create up to 15 threads, each with its own stack and argument. A thread can hand over the processor by calling <code>osYield</code>, and a timer interrupt takes it away when the thread's time slice runs out.</p>
     </section>
 
@@ -108,13 +104,13 @@ osKernelStart();</pre>
     </section>
 
     <section class="part">
-      <h2>Calling the kernel</h2>
+      <h2>Supervisor calls</h2>
       <p>Threads ask the kernel for things with the <code>SVC</code> instruction. An assembly handler checks the link register to see which stack the caller was using, then passes the saved registers to a C handler. That one reads the number of the call out of the instruction itself, two bytes before the saved program counter.</p>
       <p>One call starts the kernel. It points the process stack pointer at the first thread and returns into it. Another one is <code>osYield</code>, which resets the thread's time and asks for a context switch.</p>
     </section>
 
     <section class="part">
-      <h2>Switching threads</h2>
+      <h2>Context switching</h2>
       <p>The switch runs in the PendSV exception, at the lowest priority, so it never holds up another interrupt. The hardware saves half of the registers by itself. The handler saves the other half, lets the scheduler pick the next thread, and restores that thread's registers.</p>
 <pre class="printout">PendSV_Handler:
   <span>@ save the registers hardware didn't</span>
@@ -134,12 +130,26 @@ osKernelStart();</pre>
     </section>
 
     <section class="part">
-      <h2>Taking the processor back</h2>
+      <h2>Preemptive scheduling</h2>
       <p>The SysTick timer fires every millisecond and counts down the time that the running thread has left. At zero, its handler resets the count and triggers PendSV, so a thread that never yields is still switched out. The scheduler is round-robin and moves on to the next thread in the table.</p>
+      <figure class="wide timeline">
+        <svg class="timing" viewBox="0 0 1130 310" role="img" aria-label="Timeline of two threads. Thread 1 runs for 20 milliseconds at a time and prints 0, then 15, then 30, then 45. At each switch, thread 2 runs very briefly and adds 3 to the counter.">
+              <text x="0" y="80">Time left</text><text x="0" y="160">Thread 1</text><text x="0" y="228">Thread 2</text>
+              <path class="thin" d="M150 104H1110M150 268H1110"/>
+              <path class="thin" d="M150 44V104"/><path d="M150 44L390 104"/><rect class="fill" x="150" y="134" width="237" height="40"/><text x="270.0" y="160" text-anchor="middle">prints 0</text><text class="grey" x="150" y="298" text-anchor="middle">0</text><path class="mark" d="M390 26V268"/><rect class="solid" x="387" y="202" width="6" height="40"/><path d="M390 44L630 104"/><rect class="fill" x="393" y="134" width="234" height="40"/><text x="510.0" y="160" text-anchor="middle">prints 15</text><text x="404" y="228">adds 3</text><text class="grey" x="390" y="298" text-anchor="middle">20</text><path class="mark" d="M630 26V268"/><rect class="solid" x="627" y="202" width="6" height="40"/><path d="M630 44L870 104"/><rect class="fill" x="633" y="134" width="234" height="40"/><text x="750.0" y="160" text-anchor="middle">prints 30</text><text x="644" y="228">adds 3</text><text class="grey" x="630" y="298" text-anchor="middle">40</text><path class="mark" d="M870 26V268"/><rect class="solid" x="867" y="202" width="6" height="40"/><path d="M870 44L1110 104"/><rect class="fill" x="873" y="134" width="234" height="40"/><text x="990.0" y="160" text-anchor="middle">prints 45</text><text x="884" y="228">adds 3</text><text class="grey" x="870" y="298" text-anchor="middle">60</text><text class="grey" x="1110" y="298" text-anchor="end">80&nbsp;ms</text>
+              <text class="note" x="398" y="38">context switch</text>
+            </svg><svg class="timing small" viewBox="0 0 330.0 310" role="img" aria-label="Timeline of two threads. Thread 1 runs for 20 milliseconds at a time and prints 0, then 15. At the switch, thread 2 runs very briefly and adds 3 to the counter.">
+              <text class='grey' x="0" y="28">Time left</text><text class='grey' x="0" y="126">Thread 1</text><text class='grey' x="0" y="196">Thread 2</text>
+              <path class="thin" d="M0 104H330.0M0 268H330.0"/>
+              <path class="thin" d="M0.0 44V104"/><path d="M0.0 44L152.0 104"/><rect class="fill" x="0.0" y="134" width="149.0" height="40"/><text x="76.0" y="160" text-anchor="middle">prints 0</text><text class="grey" x="0.0" y="298" text-anchor="start">0</text><path class="mark" d="M152.0 26V268"/><rect class="solid" x="149.0" y="202" width="6" height="40"/><path d="M152.0 44L304.0 104"/><rect class="fill" x="155.0" y="134" width="146.0" height="40"/><text x="228.0" y="160" text-anchor="middle">prints 15</text><text x="166.0" y="228">adds 3</text><text class="grey" x="152.0" y="298" text-anchor="middle">20</text><path class="mark" d="M304.0 26V268"/><rect class="solid" x="301.0" y="202" width="6" height="40"/><path d="M304.0 44L330.0 54M330.0 134H307.0V174H330.0"/><text class="grey" x="324.0" y="298" text-anchor="end">40&nbsp;ms</text>
+              <text class="note" x="160.0" y="22">context switch</text>
+            </svg>
+        <figcaption>The final test. Thread 2 is drawn wider than its real run time.</figcaption>
+      </figure>
     </section>
     <div class="card">
       <div class="cells">
-        <dl style="--share: 2"><dt>Title</dt><dd>Real-time kernel on an STM32</dd></dl>
+        <dl style="--share: 2"><dt>Title</dt><dd>Multithreaded RTOS on an STM32</dd></dl>
         <dl><dt>Sheet</dt><dd>2 of 3</dd></dl>
       </div>
     </div>
@@ -150,20 +160,20 @@ osKernelStart();</pre>
     <ul class="register list">
       <li>
         <span class="pic"><img src="../digital-caliper/thumb.jpg" alt="" width="960" height="600"></span>
-        <div class="title"><h3><a href="../digital-caliper/">3D-printed digital caliper</a></h3></div>
+        <div class="title"><h3><a href="../digital-caliper/"><span class="nb">Potentiometer-based</span> digital caliper</a></h3></div>
         <div class="about"><p>A rack and pinion turns a potentiometer, and an Arduino converts its voltage to a distance.</p></div>
         <p class="where">MTE 201, 2023</p>
       </li>
       <li>
         <span class="pic"><img src="../typing-gantry/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
-        <div class="title"><h3><a href="../typing-gantry/">LEGO robot that types</a></h3></div>
-        <div class="about"><p>A gantry over a real keyboard that types what its sensors tell it to.</p></div>
+        <div class="title"><h3><a href="../typing-gantry/">Keyboard-typing gantry</a></h3></div>
+        <div class="about"><p>A LEGO gantry over a real keyboard that types what its sensors tell it to.</p></div>
         <p class="where">MTE 100, 2022</p>
       </li>
       <li>
         <span class="pic"><img src="../ball-and-beam/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
-        <div class="title"><h3><a href="../ball-and-beam/">Ball and beam</a></h3></div>
-        <div class="about"><p>Rolls a steel ball to a mark on a beam and stops it there, on a real rig.</p></div>
+        <div class="title"><h3><a href="../ball-and-beam/">Ball and beam balancer</a></h3></div>
+        <div class="about"><p>Rolls a steel ball to a target on a beam and stops it there, on a real rig.</p></div>
         <p class="where">MTE 484, 2026</p>
       </li>
     </ul>

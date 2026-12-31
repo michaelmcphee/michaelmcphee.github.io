@@ -6,10 +6,10 @@ import { Drone, DRONE, DT } from "./flight.js";
 /* Each building is [x, y, width, depth, height]. */
 export const COURSES = {
   wide: {
-    size: [2.4, 1.4],
-    boxes: [[0.35, 0.50, 0.30, 0.25, 0.30], [0.98, 0.32, 0.22, 0.33, 0.24], [1.60, 0.25, 0.32, 0.22, 0.20],
-            [1.48, 0.90, 0.28, 0.20, 0.34], [0.72, 1.04, 0.22, 0.16, 0.26]],
-    drone: [0.80, 0.20], target: [1.30, 0.72],
+    size: [2.1, 1.4],
+    boxes: [[0.265, 0.50, 0.30, 0.25, 0.30], [0.895, 0.32, 0.22, 0.33, 0.24], [1.515, 0.25, 0.32, 0.22, 0.20],
+            [1.395, 0.90, 0.28, 0.20, 0.34], [0.635, 1.04, 0.22, 0.16, 0.26]],
+    drone: [0.715, 0.20], target: [1.215, 0.72],
   },
   tall: {
     size: [1.25, 1.80],
@@ -18,6 +18,12 @@ export const COURSES = {
     drone: [0.66, 0.16], target: [0.66, 0.74],
   },
 };
+/* A course with this shape (width / height). The room that is left over goes around the outside. */
+export function courseFor(shape) {
+  const name = shape < 1 ? "tall" : "wide", { size: [w, h], boxes, drone, target } = COURSES[name], size = [Math.max(w, h * shape), Math.max(h, w / shape)];
+  const move = ([x, y, ...rest]) => [x + (size[0] - w) / 2, y + (size[1] - h) / 2, ...rest];
+  return { name, size, boxes: boxes.map(move), drone: move(drone), target: move(target) };
+}
 
 const ROTOR = 0.0375;                       // propeller radius
 const REACH = DRONE.arm + ROTOR;            // centre to the outermost propeller tip
@@ -156,7 +162,7 @@ export class Course {
 
 /* lead: the drone needs about 0.1 s to tilt, so it hears about an acceleration this much earlier than
    about the position and speed that go with it. brake: speed allowed toward a building, per metre of room. */
-export const SPEEDS = { target: 0.7, drone: 0.85, accel: 3, smooth: 12, gain: 2.6, lead: 0.1, brake: 4 };
+export const SPEEDS = { target: 0.7, drone: 0.85, accel: 3, smooth: 12, gain: 2.6, lead: 0.1, brake: 2.6 };
 
 export class Chase {
   constructor(course, random = Math.random, speeds = SPEEDS) {

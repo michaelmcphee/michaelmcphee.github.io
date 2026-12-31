@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Stewart platform without ball joints · Michael McPhee</title>
+  <title>Stewart platform joint redesign · Michael McPhee</title>
   <meta name="description" content="Can a platform that balances a ball work without ball joints? A mobility analysis and three SolidWorks designs, checked with motion studies.">
   <meta name="theme-color" content="#0F2E4A">
-  <meta property="og:title" content="Stewart platform without ball joints">
+  <meta property="og:title" content="Stewart platform joint redesign">
   <meta property="og:description" content="Can a platform that balances a ball work without ball joints? A mobility analysis and three SolidWorks designs, checked with motion studies.">
   <meta property="og:image" content="https://michaelmcphee.github.io/projects/stewart-platform/thumb.jpg">
   <meta property="og:url" content="https://michaelmcphee.github.io/projects/stewart-platform/">
@@ -37,7 +37,7 @@
       </nav>
     </header>
     <div class="head">
-      <h1>Stewart platform without ball joints</h1>
+      <h1>Stewart platform joint redesign</h1>
       <p class="lead">Can a platform that balances a ball work without ball joints? Three designs were drawn in SolidWorks and checked with motion studies.</p>
     </div>
     <div class="body">
@@ -79,7 +79,7 @@
 
   <section class="sheet text">
     <section class="part">
-      <h2>The question</h2>
+      <h2>Overview</h2>
       <p>The team built a Stewart platform that balances a ping pong ball. A webcam follows the ball, and three legs with servo motors tilt a plate to keep it in the centre. Each leg has two hinges and a ball joint where it meets the plate.</p>
       <p>The course also asked each team to look into engineering questions about its platform. My part was whether the ball joints could be replaced. I designed the alternatives and made the motion studies that tested them. It was a study for the report, and the new legs were not built.</p>
     </section>
@@ -92,7 +92,7 @@
     </section>
 
     <section class="part">
-      <h2>First design: universal joints</h2>
+      <h2>Design 1: universal joints</h2>
       <p>A universal joint allows only two rotations. Using one in place of each ball joint takes away three more degrees of freedom and leaves none, so the mechanism locks. SolidWorks confirmed it.</p>
       <p class="eq">7 × 6 − 6 × 5 − 3 × 4 = 0</p>
       <figure>
@@ -102,7 +102,7 @@
     </section>
 
     <section class="part">
-      <h2>Second design: two per leg</h2>
+      <h2>Design 2: two universal joints per leg</h2>
       <p>A second universal joint in place of a hinge in each leg brings the count back to 3. The motion study showed that the motion was wrong, though. The plate always stayed level, so it could never roll a ball back to the centre.</p>
       <p class="eq">7 × 6 − 3 × 5 − 6 × 4 = 3</p>
       <figure class="wide">
@@ -129,7 +129,7 @@
     </section>
 
     <section class="part">
-      <h2>Final design: add a hinge</h2>
+      <h2>Final design: universal joint plus a revolute</h2>
       <p>A universal joint is only missing one rotation, so the final design adds it back with a hinge directly below. All three axes meet in one point, which is what makes the pair behave like a ball joint. If they did not, turning the joint would also shift the plate. Each leg gets one more link.</p>
       <p class="eq">10 × 6 − 9 × 5 − 3 × 4 = 3</p>
       <p>In the motion study, the plate and the legs move like the original. The price is more moving parts, tighter tolerances, and more places for wear and play, mainly in 3D-printed parts.</p>
@@ -158,7 +158,7 @@
     </section>
     <div class="card">
       <div class="cells">
-        <dl style="--share: 2"><dt>Title</dt><dd>Stewart platform without ball joints</dd></dl>
+        <dl style="--share: 2"><dt>Title</dt><dd>Stewart platform joint redesign</dd></dl>
         <dl><dt>Sheet</dt><dd>2 of 3</dd></dl>
       </div>
       <div class="cells">
@@ -171,21 +171,21 @@
     <h2>More projects</h2>
     <ul class="register list">
       <li>
-        <span class="pic"><svg viewBox="0 0 160 100" aria-hidden="true"><path d="M10 40h18V20h26v20h52V20h26v20h18M10 80h44V60h52v20h26V60h18"/><path class="mark" d="M54 12v76M106 12v76"/></svg></span>
-        <div class="title"><h3><a href="../stm32-rtos/">Real-time kernel on an STM32</a></h3></div>
+        <span class="pic"><img src="../stm32-rtos/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
+        <div class="title"><h3><a href="../stm32-rtos/">Multithreaded RTOS on an STM32</a></h3></div>
         <div class="about"><p>Threads, context switching, and preemptive scheduling, written from scratch in C and ARM assembly.</p></div>
         <p class="where">MTE 241, 2024</p>
       </li>
       <li>
         <span class="pic"><img src="../digital-caliper/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
-        <div class="title"><h3><a href="../digital-caliper/">3D-printed digital caliper</a></h3></div>
+        <div class="title"><h3><a href="../digital-caliper/"><span class="nb">Potentiometer-based</span> digital caliper</a></h3></div>
         <div class="about"><p>A rack and pinion turns a potentiometer, and an Arduino converts its voltage to a distance.</p></div>
         <p class="where">MTE 201, 2023</p>
       </li>
       <li>
         <span class="pic"><img src="../typing-gantry/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
-        <div class="title"><h3><a href="../typing-gantry/">LEGO robot that types</a></h3></div>
-        <div class="about"><p>A gantry over a real keyboard that types what its sensors tell it to.</p></div>
+        <div class="title"><h3><a href="../typing-gantry/">Keyboard-typing gantry</a></h3></div>
+        <div class="about"><p>A LEGO gantry over a real keyboard that types what its sensors tell it to.</p></div>
         <p class="where">MTE 100, 2022</p>
       </li>
     </ul>

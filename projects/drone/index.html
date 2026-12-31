@@ -84,7 +84,7 @@
 
   <section class="sheet text">
     <section class="part">
-      <h2>Following a path in wind</h2>
+      <h2>Path tracking in wind</h2>
       <p>Below, the drone's own flight controller runs in the browser on a model of the drone. The wind gusts, the sensor readings are noisy and 4&nbsp;ms late, and two of the motors are 5% off. Click near the drone to push it away.</p>
       <div class="eight wide" data-eight="model.json">
         <div class="field" role="img" aria-label="Simulation of the drone flying a figure eight in gusty wind, with its distance from the target plotted below">
@@ -98,7 +98,7 @@
     </section>
 
     <section class="part">
-      <h2>PID against LQR</h2>
+      <h2>PID and LQR</h2>
       <p>Two controllers fly the same path: a cascaded PID and an LQR. Most of the drone's numbers are estimates until it can be measured, so both also fly drones that are heavier, lighter, weaker, or slower than planned. The controllers are not told what changed.</p>
       <div class="scroller">
         <table>
@@ -119,7 +119,7 @@
     </section>
 
     <section class="part">
-      <h2>The controllers</h2>
+      <h2>Controllers</h2>
       <h3>PID</h3>
       <p>There are three nested loops. Position and velocity run at 50&nbsp;Hz and set the tilt and the thrust, attitude runs at 250&nbsp;Hz, and body rate runs at 500&nbsp;Hz. A mixer turns the result into four motor commands. When a motor reaches its limit, the mixer gives up yaw first, then thrust, and keeps roll and pitch for last.</p>
       <p>The slow motors are the bottleneck. With proportional gains alone, the attitude loop has to be slow. Derivative action on the body rate adds the damping that allows a faster one. The integral ignores changes of the target and only learns real disturbances, which cut the settling time of a 1&nbsp;m step from 6.4&nbsp;s to 3.5&nbsp;s.</p>
@@ -152,7 +152,7 @@
     </section>
 
     <section class="part">
-      <h2>What comes next</h2>
+      <h2>Next steps</h2>
       <ol class="steps wide">
         <li><b>Hover in simulation</b>Done</li>
         <li><b>LQR against PID</b>Done</li>
@@ -185,13 +185,13 @@
       </li>
       <li>
         <span class="pic"><img src="../turtlebot-navigation/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
-        <div class="title"><h3><a href="../turtlebot-navigation/">Navigation on a TurtleBot 4</a></h3></div>
+        <div class="title"><h3><a href="../turtlebot-navigation/">Autonomous navigation on a TurtleBot 4</a></h3></div>
         <div class="about"><p>Plans a path around obstacles and follows it, on the real robot.</p></div>
         <p class="where">MTE 544, 2026</p>
       </li>
       <li>
         <span class="pic"><img src="../kalman-filter-robot/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
-        <div class="title"><h3><a href="../kalman-filter-robot/">Two-wheeled robot for Kalman filtering</a></h3></div>
+        <div class="title"><h3><a href="../kalman-filter-robot/">Differential-drive robot for Kalman filtering</a></h3></div>
         <div class="about"><p>Designed, built, wired, and programmed, then modelled in MATLAB.</p></div>
         <p class="where">Low Power Futures, 2025</p>
       </li>

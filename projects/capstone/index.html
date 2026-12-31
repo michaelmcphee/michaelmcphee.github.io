@@ -86,26 +86,26 @@
 
   <section class="sheet text">
     <section class="part">
-      <h2>What it holds</h2>
+      <h2>Components</h2>
       <p>The module has a display, a heart rate sensor that faces the skin, electrodes for skin conductance, a microphone, two buttons, and a USB-C port. A second sensor on the ankle sends it motion data over Bluetooth.</p>
       <p>It clips into a flexible cradle that is sewn to a glove or threaded on a 20&nbsp;mm strap.</p>
       <p>With everything inside, it is 48.8&nbsp;mm long, 42.8&nbsp;mm wide, and 12.6&nbsp;mm thick. The estimated weight is 24 g.</p>
     </section>
 
     <section class="part">
-      <h2>Fitting it into 12.6&nbsp;mm</h2>
+      <h2>Thickness</h2>
       <p>From the skin up, the layers are the back plate, the circuit board, the battery, the display, and the lens. The battery used to rest on a taped shelf. It now sits in a tray that is part of the case, so a solid floor separates it from the circuit board.</p>
       <p>There is 0.49&nbsp;mm of empty space above the battery, because these cells can swell as they age. The height of the display sets that space, and with it the thickness of the whole case.</p>
     </section>
 
     <section class="part">
-      <h2>The display ribbon</h2>
+      <h2>Display ribbon</h2>
       <p>The display is connected by a thin ribbon that folds twice inside the case. The display's limit is a bend radius of 0.50&nbsp;mm. A calculation of the ribbon's shape gave 0.29&nbsp;mm, which is too tight.</p>
       <p>The teammate who designs the circuit board then moved the connector by 1.2&nbsp;mm. The calculated radius is now 0.55&nbsp;mm. The model above still has the connector in its old place, and the fold has not been tried with a real display.</p>
     </section>
 
     <section class="part">
-      <h2>How it goes together</h2>
+      <h2>Assembly</h2>
       <p>The parts go in from two sides, and the order matters. The battery comes first, because the buttons are loose until the circuit board holds them in place.</p>
       <ol class="steps wide">
         <li><b>Battery</b>Dropped into its tray from the display side</li>
@@ -118,13 +118,13 @@
     </section>
 
     <section class="part">
-      <h2>Checked in code</h2>
+      <h2>Fit checks</h2>
       <p>The whole case is a Python program with every size in one file. When the circuit board changes, the case is rebuilt around the new one.</p>
       <p>After each change, a script looks for overlaps between all of the parts. It also moves the battery, the buttons, the circuit board, and the display along their way into the case, to make sure that nothing gets in the way.</p>
     </section>
 
     <section class="part">
-      <h2>What comes next</h2>
+      <h2>Next steps</h2>
       <p>The case has to be updated for the newest circuit board. Then the first parts will be printed to test the fit, the feel of the buttons, and the ribbon with a real display.</p>
     </section>
     <div class="card">
@@ -140,19 +140,19 @@
     <ul class="register list">
       <li>
         <span class="pic"><img src="../turtlebot-navigation/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
-        <div class="title"><h3><a href="../turtlebot-navigation/">Navigation on a TurtleBot 4</a></h3></div>
+        <div class="title"><h3><a href="../turtlebot-navigation/">Autonomous navigation on a TurtleBot 4</a></h3></div>
         <div class="about"><p>Plans a path around obstacles and follows it, on the real robot.</p></div>
         <p class="where">MTE 544, 2026</p>
       </li>
       <li>
         <span class="pic"><img src="../kalman-filter-robot/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
-        <div class="title"><h3><a href="../kalman-filter-robot/">Two-wheeled robot for Kalman filtering</a></h3></div>
+        <div class="title"><h3><a href="../kalman-filter-robot/">Differential-drive robot for Kalman filtering</a></h3></div>
         <div class="about"><p>Designed, built, wired, and programmed, then modelled in MATLAB.</p></div>
         <p class="where">Low Power Futures, 2025</p>
       </li>
       <li>
         <span class="pic"><img src="../golf-putt-tracking/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
-        <div class="title"><h3><a href="../golf-putt-tracking/">Golf ball tracking and putt model</a></h3></div>
+        <div class="title"><h3><a href="../golf-putt-tracking/">Golf putt tracking and modelling</a></h3></div>
         <div class="about"><p>Measures speed and spin from video, and predicts how far a putt rolls.</p></div>
         <p class="where">Research Grade Sports, 2024</p>
       </li>

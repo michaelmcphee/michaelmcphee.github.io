@@ -1,8 +1,8 @@
-/* Sheet 5: the wrist monitor. It opens up when it comes into view, with numbers that match the parts list, and two flat views with sizes. */
+/* Sheet 4: the wrist monitor. It opens up when it comes into view, with numbers that match the parts list, and two flat views with sizes. */
 
 import { level, upright, balloon } from "./drawing.js";
 import { Board, dress, spotlight, light, loadModel, angles, projector } from "./model.js";
-import { sharpen, calm, near } from "./stage.js";
+import { sharpen, calm, near, inView } from "./stage.js";
 
 const ITEMS = ["lens mask", "display ribbon stiff foam", "battery", "body tray", "buttonR buttonL", "board chip switch j6 metal ppg", "back window", "screw insert", "cradle"].map(s => s.split(" "));
 const mix = (a, b, k) => a + (b - a) * k, smooth = t => t * t * (3 - 2 * t);
@@ -84,7 +84,7 @@ function drawWrist(root, model) {
   layout();
   new ResizeObserver(layout).observe(field);
   document.fonts?.load("18px Gidole").then(draw);
-  new IntersectionObserver(([e], me) => { if (e.isIntersecting) { me.disconnect(); unfold(); } }, { threshold: 0.35 }).observe(field);
+  inView(field, (e, observer) => { if (e.isIntersecting) { observer.disconnect(); unfold(); } }, { threshold: 0.35 });
   root.scene = { get at() { return at; }, set apart(v) { apart = v; draw(); } };
 }
 

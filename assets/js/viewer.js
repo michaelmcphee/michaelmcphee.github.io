@@ -3,7 +3,7 @@
 
 import { SOFT, CENTRE, PHANTOM, line, level, upright, balloon } from "./drawing.js";
 import { Board, dress, spotlight, light, loadModel, angles, projector } from "./model.js";
-import { sharpen, calm, near } from "./stage.js";
+import { sharpen, calm, near, inView } from "./stage.js";
 
 const clip = (v, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v)), smooth = t => t * t * (3 - 2 * t), mix = (a, b, k) => a + (b - a) * k;
 
@@ -135,7 +135,7 @@ function mount(root, model) {
   root.classList.add("ready");
   new ResizeObserver(layout).observe(field);
   document.fonts?.load("18px Gidole").then(draw);
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; wake(); }).observe(field);
+  inView(field, e => { visible = e.isIntersecting; wake(); });
   root.scene = { now, goal, draw, layout, light(names) { lit = names; draw(); } };
 }
 

@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Two-wheeled robot for Kalman filtering · Michael McPhee</title>
+  <title>Differential-drive robot for Kalman filtering · Michael McPhee</title>
   <meta name="description" content="A small robot for testing Kalman filters, designed, built, wired, programmed, and modelled in MATLAB in one co-op term.">
   <meta name="theme-color" content="#0F2E4A">
-  <meta property="og:title" content="Two-wheeled robot for Kalman filtering">
+  <meta property="og:title" content="Differential-drive robot for Kalman filtering">
   <meta property="og:description" content="A small robot for testing Kalman filters, designed, built, wired, programmed, and modelled in MATLAB in one co-op term.">
   <meta property="og:image" content="https://michaelmcphee.github.io/projects/kalman-filter-robot/thumb.jpg">
   <meta property="og:url" content="https://michaelmcphee.github.io/projects/kalman-filter-robot/">
@@ -37,7 +37,7 @@
       </nav>
     </header>
     <div class="head">
-      <h1>Two-wheeled robot for Kalman filtering</h1>
+      <h1>Differential-drive robot for Kalman filtering</h1>
       <p class="lead">A small robot for testing Kalman filters. It was designed, built, wired, programmed, and modelled in MATLAB in one <span class="nb">co-op</span> term.</p>
     </div>
     <div class="body">
@@ -71,7 +71,7 @@
           <dl><dt>Tools</dt><dd>SolidWorks, Arduino, MATLAB</dd></dl>
         </div>
         <div class="cells">
-          <dl style="--share: 2"><dt>Title</dt><dd>Robot from above</dd></dl>
+          <dl style="--share: 2"><dt>Title</dt><dd>Differential-drive robot</dd></dl>
           <dl><dt>Sheet</dt><dd>1 of 3</dd></dl>
         </div>
       </div>
@@ -81,7 +81,7 @@
 
   <section class="sheet text">
     <section class="part">
-      <h2>The job</h2>
+      <h2>Overview</h2>
       <p>Low Power Futures wanted a small mobile robot as a test platform for Kalman filtering, with the long-term goal of running the filter in real time on an FPGA. I took it from CAD to a wired, working prototype and built the MATLAB models that the filter needs.</p>
       <p>The hardware, the firmware, and the MATLAB filter were built and tested during the term. The FPGA version was planned as a later phase.</p>
     </section>
@@ -119,7 +119,7 @@
     </section>
 
     <section class="part">
-      <h2>Firmware and filter</h2>
+      <h2>Firmware and estimation</h2>
       <p>The Arduino firmware reads the encoders and the IMU and drives the motors. PID loops that drive a set distance or turn a set angle were written too, but not fully tuned by the end of the term.</p>
       <p>In MATLAB, the robot is modelled with five states: position, heading, speed, and turn rate. A system model moves them forward in time, and an observation model maps them to the speeds of the two wheels. The Kalman filter combines both. It was tested on a run that the robot recorded, without the IMU so far.</p>
       <figure>
@@ -129,7 +129,7 @@
     </section>
     <div class="card">
       <div class="cells">
-        <dl style="--share: 2"><dt>Title</dt><dd>Two-wheeled robot for Kalman filtering</dd></dl>
+        <dl style="--share: 2"><dt>Title</dt><dd>Differential-drive robot for Kalman filtering</dd></dl>
         <dl><dt>Sheet</dt><dd>2 of 3</dd></dl>
       </div>
     </div>
@@ -140,19 +140,19 @@
     <ul class="register list">
       <li>
         <span class="pic"><img src="../golf-putt-tracking/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
-        <div class="title"><h3><a href="../golf-putt-tracking/">Golf ball tracking and putt model</a></h3></div>
+        <div class="title"><h3><a href="../golf-putt-tracking/">Golf putt tracking and modelling</a></h3></div>
         <div class="about"><p>Measures speed and spin from video, and predicts how far a putt rolls.</p></div>
         <p class="where">Research Grade Sports, 2024</p>
       </li>
       <li>
         <span class="pic"><img src="../vibration-rig/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
-        <div class="title"><h3><a href="../vibration-rig/">Mass-spring-damper rig</a></h3></div>
+        <div class="title"><h3><a href="../vibration-rig/">Mass-spring-damper teaching rig</a></h3></div>
         <div class="about"><p>Shows students forced vibration on a live plot.</p></div>
         <p class="where">Ideas Clinic, 2024</p>
       </li>
       <li>
         <span class="pic"><img src="../stewart-platform/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
-        <div class="title"><h3><a href="../stewart-platform/">Stewart platform without ball joints</a></h3></div>
+        <div class="title"><h3><a href="../stewart-platform/">Stewart platform joint redesign</a></h3></div>
         <div class="about"><p>Three joint designs for a platform that balances a ball, tested with motion studies.</p></div>
         <p class="where">MTE 380, 2025</p>
       </li>

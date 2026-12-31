@@ -12,8 +12,9 @@ export function sharpen(canvas, g, W = canvas.getBoundingClientRect().width, H =
   return [W, H];
 }
 
-/* layout(W, H) when the box changes size, step() every 1/60 s, draw(k) every frame, k being how far it is into the next step. */
-export function stage(root, { box = root.querySelector("canvas"), layout, step, draw }) {
+/* layout(W, H) when the box changes size, step() every 1/60 s, draw(k) every frame, k being how far it is into the next step.
+   It runs while at least this share of `watch` is on the screen, or fills that much of it. away() when it has left the screen. */
+export function stage(root, { box = root.querySelector("canvas"), watch = box, share = 0, layout, step, draw, away }) {
   const button = root.querySelector("[data-pause]");
   let running = false, wanted = !calm, visible = false, ready = false, last = 0, owed = 0;
 
@@ -30,6 +31,7 @@ export function stage(root, { box = root.querySelector("canvas"), layout, step, 
     if (go && !running) { running = true; last = performance.now(); requestAnimationFrame(frame); }
     if (!go) running = false;
     if (button) button.textContent = wanted ? "Pause" : "Play";
+    root.classList.toggle("paused", !wanted);
   }
   const redraw = () => { if (ready && !running) draw(1); };
   function resize() {
@@ -46,12 +48,20 @@ export function stage(root, { box = root.querySelector("canvas"), layout, step, 
   document.fonts?.load("18px Gidole").then(() => { if (ready) resize(); });
   resize();
   new ResizeObserver(resize).observe(box);
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; update(); }).observe(box);
+  inView(watch, e => {
+    visible = e.isIntersecting && (e.intersectionRatio >= share || e.intersectionRect.height >= innerHeight * share);
+    if (!e.isIntersecting && ready) { away?.(); draw(1); }
+    update();
+  }, { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5].filter(v => v <= share) });
   return { play() { wanted = true; update(); }, redraw, resize, get paused() { return !wanted; } };
+}
+
+/* Calls back each time an element comes into view or leaves it. After a busy moment several entries arrive at once, and only the newest is still true. */
+export function inView(element, callback, options) {
+  new IntersectionObserver((entries, observer) => callback(entries.at(-1), observer), options).observe(element);
 }
 
 /* Calls back once, when the element is about to come into view. */
 export function near(element, callback, rootMargin = "900px") {
-  const watch = new IntersectionObserver(([e]) => { if (e.isIntersecting) { watch.disconnect(); callback(); } }, { rootMargin });
-  watch.observe(element);
+  inView(element, (e, observer) => { if (e.isIntersecting) { observer.disconnect(); callback(); } }, { rootMargin });
 }
