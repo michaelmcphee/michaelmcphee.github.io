@@ -39,7 +39,7 @@ async function mountPutts(root) {
   }
   function draw() {
     g.clearRect(0, 0, W, H);
-    write(g, small ? "Launch speed, m/s" : "Launch speed in m/s", small ? 14 : 28, small ? 30 : 38, { size: small ? 17 : 19 });
+    write(g, "Launch speed (m/s)", small ? 14 : 28, small ? 30 : 38, { size: small ? 17 : 19 });
     for (let v = 2; v <= 3.01; v += 0.2) {
       line(g, [[X(0), Y(v)], [X(FAR), Y(v)]], { color: FAINT });
       write(g, v.toFixed(1), X(0) - 9, Y(v) + 5, { size: 15, align: "right", color: SOFT });

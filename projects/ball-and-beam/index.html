@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ball and beam balancer · Michael McPhee</title>
-  <meta name="description" content="A motor tilts a beam to roll a steel ball to a target and stop it there. The course allowed 45% overshoot, and the worst of eight moves had 3.9%.">
+  <meta name="description" content="Cascaded digital controller that moves a steel ball between setpoints on a tilting beam, with 3.9% overshoot and 2.1&nbsp;s settling time.">
   <meta name="theme-color" content="#0F2E4A">
   <meta property="og:title" content="Ball and beam balancer">
-  <meta property="og:description" content="A motor tilts a beam to roll a steel ball to a target and stop it there. The course allowed 45% overshoot, and the worst of eight moves had 3.9%.">
+  <meta property="og:description" content="Cascaded digital controller that moves a steel ball between setpoints on a tilting beam, with 3.9% overshoot and 2.1&nbsp;s settling time.">
   <meta property="og:image" content="https://michaelmcphee.github.io/projects/ball-and-beam/thumb.jpg">
   <meta property="og:url" content="https://michaelmcphee.github.io/projects/ball-and-beam/">
   <meta name="twitter:card" content="summary_large_image">
@@ -28,7 +28,7 @@
 
   <section class="sheet page">
     <header class="site-header">
-      <a class="brand" href="../../">Michael McPhee</a>
+      <div class="home"><a class="button" href="../../" data-home>← Home</a><a class="brand" href="../../">Michael McPhee</a></div>
       <nav class="links" aria-label="Links">
         <a href="https://github.com/michaelmcphee">GitHub</a>
         <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>
@@ -38,24 +38,24 @@
     </header>
     <div class="head">
       <h1>Ball and beam balancer</h1>
-      <p class="lead">A motor tilts a beam to roll a steel ball to a target and stop it there. The course allowed 45% overshoot, and the worst of eight moves had 3.9%.</p>
+      <p class="lead">Cascaded digital controller that moves a steel ball between setpoints on a tilting beam. I did the modelling, control, and code on a team of two.</p>
     </div>
     <div class="rig" data-beam="run.json">
       <div class="rig-view">
-        <video data-src="rig.mp4" poster="rig.webp" muted loop playsinline preload="none" aria-label="The real rig: a motor tilts a beam, and a steel ball rolls to a target and stops there" width="1248" height="692"></video>
+        <video data-src="rig.mp4" poster="rig.webp" muted loop playsinline preload="none" aria-label="The apparatus: a motor tilts the beam, and the steel ball rolls to each setpoint" width="1248" height="692"></video>
+        <button class="button" type="button" data-pause>Pause</button>
       </div>
       <div class="plot">
-        <canvas role="img" aria-label="Position of the ball over 20 seconds. It rolls between 100 and 250 millimetres four times and stops at each target in about 2 seconds."></canvas>
-        <button class="button" type="button" data-pause>Pause</button>
-        <noscript><img src="plot.webp" alt="Position of the ball over 20 seconds: four moves between 100 and 250 millimetres" width="1200" height="683"></noscript>
+        <canvas role="img" aria-label="Ball position over 20 seconds, for four steps between 100 and 250 millimetres. Each step settles in about 2 seconds with overshoot well below the 45% limit."></canvas>
+        <noscript><img src="plot.webp" alt="Ball position over 20 seconds, for four steps between 100 and 250 millimetres" width="1200" height="686"></noscript>
       </div>
       <div class="card">
         <table class="results">
-          <thead><tr><th scope="col">Worst of eight moves</th><th scope="col">Limit</th><th scope="col">Measured</th></tr></thead>
+          <thead><tr><th scope="col">Worst of eight steps</th><th scope="col">Limit</th><th scope="col">Measured</th></tr></thead>
           <tbody>
             <tr><th scope="row">Overshoot</th><td>45%</td><td>3.9%</td></tr>
             <tr><th scope="row">Settling time</th><td>8.5&nbsp;s</td><td>2.1&nbsp;s</td></tr>
-            <tr><th scope="row">Error at rest</th><td>6&nbsp;mm</td><td>1.1&nbsp;mm</td></tr>
+            <tr><th scope="row">Steady-state error</th><td>±6/±10&nbsp;mm</td><td>1.1&nbsp;mm</td></tr>
           </tbody>
         </table>
         <div class="cells">
@@ -64,7 +64,7 @@
           <dl><dt>Team</dt><dd>Two people</dd></dl>
         </div>
         <div class="cells">
-          <dl><dt>My part</dt><dd>Modelling, control design, and all code</dd></dl>
+          <dl><dt>Controller</dt><dd>Cascaded, discrete-time, 1 kHz</dd></dl>
         </div>
         <div class="cells">
           <dl style="--share: 3"><dt>Tools</dt><dd>MATLAB, Simulink, Arduino C++</dd></dl>
@@ -77,15 +77,16 @@
   <section class="sheet text">
     <section class="part">
       <h2>Control</h2>
-      <p>The ball never settles on its own. At any tilt it keeps speeding up, so the controller has to get it rolling and then catch it. A fast loop sets the angle of the beam, and a slower one decides what that angle should be. I designed both from measurements of the real rig.</p>
+      <p>The inner loop controls the gear angle of the motor, and the outer loop sets that angle from the ball position error. I identified a DC motor model from step-response data and designed the inner loop with pole placement. The outer loop includes an integrator. Both run as discrete-time controllers on an Arduino at 1 kHz.</p>
+      <p>Ball position is measured with a resistive strip on one of the beam's two rods. The ball and the other rod act as the wiper of a potentiometer.</p>
     </section>
 
     <section class="part">
-      <h2>Friction</h2>
-      <p>Friction was the hard part. Close to the target the controller only asks for a tiny tilt, and the ball got stuck 5 to 7&nbsp;mm past it. A small extra push toward the target fixed that.</p>
+      <h2>Stiction compensation</h2>
+      <p>Near the setpoint, the commanded angle was too small to overcome static friction, and the ball stopped 5 to 7&nbsp;mm past it. I added a constant angle offset toward the setpoint that turns off once the ball is within a few millimetres. This reduced the steady-state error to 1.1&nbsp;mm or less.</p>
       <figure class="wide">
-        <div class="chart" data-friction="friction.json"><canvas role="img" aria-label="Ball position around the target for four moves without the fix and four with it. Without it the ball takes about 5 seconds and rests 5 to 7 millimetres past the target. With it the ball arrives in about 2 seconds and rests within 1.1 millimetres."></canvas><noscript><img src="friction.webp" alt="Ball position around the target for four moves without the fix, which rest 5 to 7 millimetres past it, and four with it, which rest within 1.1 millimetres." width="1400" height="622" width="1400" height="622" loading="lazy"></noscript></div>
-        <figcaption>Four moves without the extra push and four with it, measured on the rig.</figcaption>
+        <div class="chart" data-friction="friction.json"><canvas role="img" aria-label="Position error for four steps without stiction compensation and four with it. Without it the ball takes about 5 seconds and stops 5 to 7 millimetres past the setpoint. With it the ball arrives in about 2 seconds and stops within 1.1 millimetres."></canvas><noscript><img src="friction.webp" alt="Position error for four steps without stiction compensation, which stop 5 to 7 millimetres past the setpoint, and four with it, which stop within 1.1 millimetres." width="1400" height="622" width="1400" height="622" loading="lazy"></noscript></div>
+        <figcaption>Four steps without stiction compensation and four with it, measured on the rig.</figcaption>
       </figure>
     </section>
     <div class="card">
@@ -102,19 +103,19 @@
       <li>
         <span class="pic"><img src="../drone/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
         <div class="title"><h3><a href="../drone/">Palm-sized drone</a></h3></div>
-        <div class="about"><p>A drone from scratch that should find a target when it hides.</p></div>
+        <div class="about"><p>Quadrotor design with my own PID and LQR controllers, in simulation.</p></div>
         <p class="where">Personal, 2026</p>
       </li>
       <li>
         <span class="pic"><img src="../capstone/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
         <div class="title"><h3><a href="../capstone/">Wrist monitor for Parkinson's</a></h3></div>
-        <div class="about"><p>A wearable for people who suddenly freeze while walking.</p></div>
+        <div class="about"><p>Enclosure of a wearable that monitors freezing of gait.</p></div>
         <p class="where">MTE 481, 2026</p>
       </li>
       <li>
         <span class="pic"><img src="../turtlebot-navigation/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
         <div class="title"><h3><a href="../turtlebot-navigation/">Autonomous navigation on a TurtleBot 4</a></h3></div>
-        <div class="about"><p>Finds its own way to a goal.</p></div>
+        <div class="about"><p>ROS 2 stack with SLAM, A* path planning, and an extended Kalman filter.</p></div>
         <p class="where">MTE 544, 2026</p>
       </li>
     </ul>
@@ -122,9 +123,10 @@
       <div class="cells">
         <dl style="--share: 2"><dt>Name</dt><dd>Michael McPhee</dd></dl>
         <dl><dt>Sheet</dt><dd>3 of 3</dd></dl>
+        <a class="solid" href="../../" data-home>← Home</a>
       </div>
       <nav class="cells" aria-label="Contact">
-        <a class="solid" href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
         <a href="mailto:mimcphee@uwaterloo.ca">Email</a>
         <a href="https://github.com/michaelmcphee">GitHub</a>
         <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>

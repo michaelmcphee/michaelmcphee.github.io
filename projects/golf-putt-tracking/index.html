@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Golf putt tracking and modelling · Michael McPhee</title>
-  <meta name="description" content="Measuring the speed and spin of a putt from video, and predicting how far it will roll.">
+  <meta name="description" content="Computer vision program that measures the speed and spin of a putt, and a rolling model that predicts its distance.">
   <meta name="theme-color" content="#0F2E4A">
   <meta property="og:title" content="Golf putt tracking and modelling">
-  <meta property="og:description" content="Measuring the speed and spin of a putt from video, and predicting how far it will roll.">
+  <meta property="og:description" content="Computer vision program that measures the speed and spin of a putt, and a rolling model that predicts its distance.">
   <meta property="og:image" content="https://michaelmcphee.github.io/projects/golf-putt-tracking/thumb.jpg">
   <meta property="og:url" content="https://michaelmcphee.github.io/projects/golf-putt-tracking/">
   <meta name="twitter:card" content="summary_large_image">
@@ -28,7 +28,7 @@
 
   <section class="sheet page">
     <header class="site-header">
-      <a class="brand" href="../../">Michael McPhee</a>
+      <div class="home"><a class="button" href="../../" data-home>← Home</a><a class="brand" href="../../">Michael McPhee</a></div>
       <nav class="links" aria-label="Links">
         <a href="https://github.com/michaelmcphee">GitHub</a>
         <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>
@@ -38,7 +38,7 @@
     </header>
     <div class="head">
       <h1>Golf putt tracking and modelling</h1>
-      <p class="lead">Measuring the speed and spin of a putt from video, and predicting how far it will roll.</p>
+      <p class="lead">Computer vision program that measures the speed and spin of a putt, and a rolling model that predicts its distance. I worked on both during a <span class="nb">co-op</span> term at Research Grade Sports.</p>
     </div>
     <div class="strip"><div class="film"><video data-src="tracker.mp4" poster="tracker.jpg" muted loop playsinline controls preload="none" aria-label="Slow-motion side view of a putter striking a golf ball, with a circle tracking the ball" width="1280" height="256"></video></div></div>
     <div class="body">
@@ -50,7 +50,7 @@
       </div>
       <div class="side">
       <div class="under">
-        <p>The dots are 90 real putts, and the curve is the model. Click at any height to hit your own.</p>
+        <p>90 measured putts (dots) and the model (curve). Click the plot to simulate a putt at that launch speed.</p>
       </div>
       <div class="card">
         <div class="cells">
@@ -73,13 +73,13 @@
   <section class="sheet text">
     <section class="part">
       <h2>Speed and spin</h2>
-      <p>The program finds the ball in every frame of a high-speed video. How far it moves gives the speed, and the lines marked on it give the spin. I adapted it from a MATLAB tracker and rewrote it in Python to run on an NVIDIA Jetson.</p>
+      <p>A Hough circle transform finds the ball in each frame of a high-speed video. The speed comes from the change in position, and the spin comes from the angle of the lines marked on the ball. I adapted an existing MATLAB tracker and rewrote it in Python with OpenCV for an NVIDIA Jetson.</p>
     </section>
 
     <section class="part">
-      <h2>Distance</h2>
-      <p>My first model only had friction that grows with speed, so slow putts rolled too far and fast ones stopped short. Adding constant friction later cut the error from 0.32&nbsp;m to 0.11&nbsp;m.</p>
-      <svg class="sketch" viewBox="0 0 420 190" role="img" aria-label="Sketch of the model: a ball 42.7&nbsp;mm across rolls to the right at speed v and spin omega, while the green slows it down with acceleration a">
+      <h2>Rolling model</h2>
+      <p>The ball is modelled as a solid sphere that rolls without slipping. My first version only had friction proportional to speed, with an RMS error of 0.32&nbsp;m over 90 putts. Adding a constant friction term later reduced it to 0.11&nbsp;m.</p>
+      <svg class="sketch" viewBox="0 0 420 190" role="img" aria-label="Sketch of the model: a ball 42.7&nbsp;mm across rolls to the right at speed v and spin omega, and decelerates at a">
         <path d="M10 150H410"/><path class="thin" d="M24 150l-9 11M48 150l-9 11M72 150l-9 11M96 150l-9 11M120 150l-9 11M144 150l-9 11M168 150l-9 11M192 150l-9 11M216 150l-9 11M240 150l-9 11M264 150l-9 11M288 150l-9 11M312 150l-9 11M336 150l-9 11M360 150l-9 11M384 150l-9 11M408 150l-9 11"/>
         <circle cx="190" cy="98" r="52"/><path class="thin" stroke-dasharray="14 4 4 4" d="M128 98H252M190 36V160"/>
         <path class="mark" d="M190 98H318"/><path class="tip" d="M330 98l-17-5v10z"/><text x="338" y="104">v</text>
@@ -103,19 +103,19 @@
       <li>
         <span class="pic"><img src="../vibration-rig/thumb.jpg" alt="" width="960" height="600"></span>
         <div class="title"><h3><a href="../vibration-rig/">Mass-spring-damper teaching rig</a></h3></div>
-        <div class="about"><p>Teaches students about vibration.</p></div>
+        <div class="about"><p>Forced vibration demo with live plotting in Python.</p></div>
         <p class="where">Ideas Clinic, 2024</p>
       </li>
       <li>
         <span class="pic"><img src="../stewart-platform/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
         <div class="title"><h3><a href="../stewart-platform/">Stewart platform joint redesign</a></h3></div>
-        <div class="about"><p>Can a ball-balancing platform work without ball joints?</p></div>
+        <div class="about"><p>Universal and revolute joints in place of ball joints.</p></div>
         <p class="where">MTE 380, 2025</p>
       </li>
       <li>
         <span class="pic"><img src="../stm32-rtos/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
         <div class="title"><h3><a href="../stm32-rtos/">Multithreaded RTOS on an STM32</a></h3></div>
-        <div class="about"><p>A small real-time kernel in C and ARM assembly.</p></div>
+        <div class="about"><p>Preemptive round-robin kernel in C and ARM assembly.</p></div>
         <p class="where">MTE 241, 2024</p>
       </li>
     </ul>
@@ -123,9 +123,10 @@
       <div class="cells">
         <dl style="--share: 2"><dt>Name</dt><dd>Michael McPhee</dd></dl>
         <dl><dt>Sheet</dt><dd>3 of 3</dd></dl>
+        <a class="solid" href="../../" data-home>← Home</a>
       </div>
       <nav class="cells" aria-label="Contact">
-        <a class="solid" href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
         <a href="mailto:mimcphee@uwaterloo.ca">Email</a>
         <a href="https://github.com/michaelmcphee">GitHub</a>
         <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>

@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Keyboard-typing gantry · Michael McPhee</title>
-  <meta name="description" content="A LEGO robot that types on a real keyboard. Make a noise, wave at it, or show it a colour, and it types a message and sends it.">
+  <meta name="description" content="Two-axis gantry built from LEGO EV3 and Tetrix parts that types messages on a keyboard in response to sensor inputs.">
   <meta name="theme-color" content="#0F2E4A">
   <meta property="og:title" content="Keyboard-typing gantry">
-  <meta property="og:description" content="A LEGO robot that types on a real keyboard. Make a noise, wave at it, or show it a colour, and it types a message and sends it.">
+  <meta property="og:description" content="Two-axis gantry built from LEGO EV3 and Tetrix parts that types messages on a keyboard in response to sensor inputs.">
   <meta property="og:image" content="https://michaelmcphee.github.io/projects/typing-gantry/thumb.jpg">
   <meta property="og:url" content="https://michaelmcphee.github.io/projects/typing-gantry/">
   <meta name="twitter:card" content="summary_large_image">
@@ -28,7 +28,7 @@
 
   <section class="sheet page">
     <header class="site-header">
-      <a class="brand" href="../../">Michael McPhee</a>
+      <div class="home"><a class="button" href="../../" data-home>← Home</a><a class="brand" href="../../">Michael McPhee</a></div>
       <nav class="links" aria-label="Links">
         <a href="https://github.com/michaelmcphee">GitHub</a>
         <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>
@@ -38,7 +38,7 @@
     </header>
     <div class="head">
       <h1>Keyboard-typing gantry</h1>
-      <p class="lead">A LEGO robot that types on a real keyboard. Make a noise, wave at it, or show it a colour, and it types a message and sends it.</p>
+      <p class="lead">Two-axis gantry that types messages on a keyboard in response to sensor inputs. I built the gantry and wrote part of the sensor code on a team of four.</p>
     </div>
     <div class="body">
       <div class="main">
@@ -46,18 +46,18 @@
       </div>
       <div class="side">
       <div class="under">
-        <p>Typing into a messaging app, at three times the real speed.</p>
+        <p>Typing into a messaging app, shown at 3× speed.</p>
       </div>
       <div class="card">
         <table class="parts">
           <tbody>
-            <tr><td>7</td><td>Colour sensor</td><td>reads a colour</td><td>1</td></tr>
-            <tr><td>6</td><td>Ultrasonic sensor</td><td>sees things move</td><td>1</td></tr>
-            <tr><td>5</td><td>Sound sensor</td><td>hears loud noises</td><td>1</td></tr>
-            <tr><td>4</td><td>Touch sensor</td><td>turns it on and off</td><td>1</td></tr>
-            <tr><td>3</td><td>EV3 brick</td><td>runs the code</td><td>1</td></tr>
-            <tr><td>2</td><td>Keyboard</td><td>a real one</td><td>1</td></tr>
-            <tr><td>1</td><td>Key presser</td><td>moved by a small motor</td><td>1</td></tr>
+            <tr><td>7</td><td>Colour sensor</td><td>detects colour</td><td>1</td></tr>
+            <tr><td>6</td><td>Ultrasonic sensor</td><td>detects movement</td><td>1</td></tr>
+            <tr><td>5</td><td>Sound sensor</td><td>detects loud sounds</td><td>1</td></tr>
+            <tr><td>4</td><td>Touch sensor</td><td>arms and disarms</td><td>1</td></tr>
+            <tr><td>3</td><td>EV3 brick</td><td>controller</td><td>1</td></tr>
+            <tr><td>2</td><td>Keyboard</td><td>fixed to the base</td><td>1</td></tr>
+            <tr><td>1</td><td>Key presser</td><td>slider-crank</td><td>1</td></tr>
           </tbody>
           <tfoot><tr><th scope="col">Item</th><th scope="col">Part</th><th scope="col">Description</th><th scope="col">Qty</th></tr></tfoot>
         </table>
@@ -67,7 +67,7 @@
           <dl><dt>Team</dt><dd>Four people</dd></dl>
         </div>
         <div class="cells">
-          <dl><dt>My part</dt><dd>The whole gantry, and part of the sensor code</dd></dl>
+          <dl><dt>My part</dt><dd>Gantry, part of the sensor code</dd></dl>
         </div>
         <div class="cells">
           <dl style="--share: 2"><dt>Tools</dt><dd>LEGO EV3, Tetrix, RobotC</dd></dl>
@@ -80,8 +80,8 @@
 
   <section class="sheet text">
     <section class="part">
-      <h2>Messages</h2>
-      <p>Each sensor has its own phrase. These are the texts it sent during the demo.</p>
+      <h2>Sensor inputs</h2>
+      <p>The touch sensor arms and disarms the system. The sound, ultrasonic, and colour sensors each trigger a different phrase. These messages were sent during the demo.</p>
       <figure>
         <img src="messages.jpg" alt="A messaging app showing five texts: hello world, there is an obstacle, you are being too loud please shush, a complaint about touching the colour sensor, and goodbye world" width="900" height="232">
       </figure>
@@ -89,7 +89,7 @@
 
     <section class="part">
       <h2>Accuracy</h2>
-      <p>The gantry drifts as it types, so every time it starts, it finds its corner again and shifts all of the keys to match. It made one mistake in 300 characters at half speed, and six at 80%.</p>
+      <p>The position comes from the motor encoders and drifts as the gantry types. A calibration routine finds the origin at every start and offsets all of the key positions. The gantry made one error in 300 characters at 50% motor speed, and six at 80%.</p>
     </section>
     <div class="card">
       <div class="cells">
@@ -109,19 +109,19 @@
       <li>
         <span class="pic"><img src="../ball-and-beam/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
         <div class="title"><h3><a href="../ball-and-beam/">Ball and beam balancer</a></h3></div>
-        <div class="about"><p>Rolls a steel ball to a target and stops it there.</p></div>
+        <div class="about"><p>Cascaded digital controller for the position of a steel ball.</p></div>
         <p class="where">MTE 484, 2026</p>
       </li>
       <li>
         <span class="pic"><img src="../drone/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
         <div class="title"><h3><a href="../drone/">Palm-sized drone</a></h3></div>
-        <div class="about"><p>A drone from scratch that should find a target when it hides.</p></div>
+        <div class="about"><p>Quadrotor design with my own PID and LQR controllers, in simulation.</p></div>
         <p class="where">Personal, 2026</p>
       </li>
       <li>
         <span class="pic"><img src="../capstone/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
         <div class="title"><h3><a href="../capstone/">Wrist monitor for Parkinson's</a></h3></div>
-        <div class="about"><p>A wearable for people who suddenly freeze while walking.</p></div>
+        <div class="about"><p>Enclosure of a wearable that monitors freezing of gait.</p></div>
         <p class="where">MTE 481, 2026</p>
       </li>
     </ul>
@@ -129,9 +129,10 @@
       <div class="cells">
         <dl style="--share: 2"><dt>Name</dt><dd>Michael McPhee</dd></dl>
         <dl><dt>Sheet</dt><dd>3 of 3</dd></dl>
+        <a class="solid" href="../../" data-home>← Home</a>
       </div>
       <nav class="cells" aria-label="Contact">
-        <a class="solid" href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
         <a href="mailto:mimcphee@uwaterloo.ca">Email</a>
         <a href="https://github.com/michaelmcphee">GitHub</a>
         <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>

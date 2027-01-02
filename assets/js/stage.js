@@ -1,4 +1,4 @@
-/* What every moving drawing on the site needs: a sharp canvas, a loop that only runs on screen, and a pause button. */
+/* What every moving drawing on the site needs: a sharp canvas, a loop that only runs on screen, and a way to pause it. */
 
 export const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 export const TICK = 1 / 60;
@@ -12,9 +12,18 @@ export function sharpen(canvas, g, W = canvas.getBoundingClientRect().width, H =
   return [W, H];
 }
 
+/* Videos and replays pause with a click. While they play, their button only shows for people who use the keyboard. When they stand still, it says "Play".
+   Returns a function that sets the button to playing or not. */
+export function clickable(surfaces, button, toggle) {
+  button.addEventListener("click", toggle);
+  for (const s of surfaces) { s.style.cursor = "pointer"; s.addEventListener("click", toggle); }
+  return playing => { button.textContent = playing ? "Pause" : "Play"; button.classList.toggle("quiet", playing); };
+}
+
 /* layout(W, H) when the box changes size, step() every 1/60 s, draw(k) every frame, k being how far it is into the next step.
-   It runs while at least this share of `watch` is on the screen, or fills that much of it. away() when it has left the screen. */
-export function stage(root, { box = root.querySelector("canvas"), watch = box, share = 0, layout, step, draw, away }) {
+   It runs while at least this share of `watch` is on the screen, or fills that much of it. away() when it has left the screen.
+   replay: a click on the drawing pauses it. */
+export function stage(root, { box = root.querySelector("canvas"), watch = box, share = 0, layout, step, draw, away, replay = false }) {
   const button = root.querySelector("[data-pause]");
   let running = false, wanted = !calm, visible = false, ready = false, last = 0, owed = 0;
 
@@ -26,11 +35,15 @@ export function stage(root, { box = root.querySelector("canvas"), watch = box, s
     draw(owed / TICK);
     requestAnimationFrame(frame);
   }
+  const toggle = () => { wanted = !wanted; update(); };
+  const name = !button ? null : replay ? clickable([box], button, toggle) : on => { button.textContent = on ? "Pause" : "Play"; };
+  if (button && !replay) button.addEventListener("click", toggle);
+
   function update() {
     const go = wanted && visible && ready && !document.hidden;
     if (go && !running) { running = true; last = performance.now(); requestAnimationFrame(frame); }
     if (!go) running = false;
-    if (button) button.textContent = wanted ? "Pause" : "Play";
+    name?.(wanted);
     root.classList.toggle("paused", !wanted);
   }
   const redraw = () => { if (ready && !running) draw(1); };
@@ -43,7 +56,6 @@ export function stage(root, { box = root.querySelector("canvas"), watch = box, s
     update();
   }
 
-  button?.addEventListener("click", () => { wanted = !wanted; update(); });
   document.addEventListener("visibilitychange", update);
   document.fonts?.load("18px Gidole").then(() => { if (ready) resize(); });
   resize();

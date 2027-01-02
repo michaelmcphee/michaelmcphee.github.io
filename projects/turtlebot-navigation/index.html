@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Autonomous navigation on a TurtleBot 4 · Michael McPhee</title>
-  <meta name="description" content="Give the robot a goal, and it finds its own way there. Built up over four labs, from reading the sensors to planning the path.">
+  <meta name="description" content="ROS 2 navigation stack for a TurtleBot 4 with SLAM mapping, A* path planning, an extended Kalman filter, and PID path following.">
   <meta name="theme-color" content="#0F2E4A">
   <meta property="og:title" content="Autonomous navigation on a TurtleBot 4">
-  <meta property="og:description" content="Give the robot a goal, and it finds its own way there. Built up over four labs, from reading the sensors to planning the path.">
+  <meta property="og:description" content="ROS 2 navigation stack for a TurtleBot 4 with SLAM mapping, A* path planning, an extended Kalman filter, and PID path following.">
   <meta property="og:image" content="https://michaelmcphee.github.io/projects/turtlebot-navigation/thumb.jpg">
   <meta property="og:url" content="https://michaelmcphee.github.io/projects/turtlebot-navigation/">
   <meta name="twitter:card" content="summary_large_image">
@@ -29,7 +29,7 @@
 
   <section class="sheet page">
     <header class="site-header">
-      <a class="brand" href="../../">Michael McPhee</a>
+      <div class="home"><a class="button" href="../../" data-home>← Home</a><a class="brand" href="../../">Michael McPhee</a></div>
       <nav class="links" aria-label="Links">
         <a href="https://github.com/michaelmcphee">GitHub</a>
         <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>
@@ -39,7 +39,7 @@
     </header>
     <div class="head">
       <h1>Autonomous navigation on a TurtleBot 4</h1>
-      <p class="lead">Give the robot a goal, and it finds its own way there. Our team built up the software over four labs, from reading the sensors to planning the path.</p>
+      <p class="lead">ROS 2 navigation stack with SLAM mapping, A* path planning, an extended Kalman filter, and PID path following. I derived the Kalman filter on a team of three.</p>
     </div>
     <div class="body plan">
       <div class="main">
@@ -52,7 +52,7 @@
       <div class="side">
         <div class="film"><video data-src="path-following.mp4" poster="path-following.jpg" muted loop playsinline controls preload="none" aria-label="The TurtleBot driving through the lab course past walls and traffic cones, at twice the real speed" width="720" height="720"></video></div>
       <div class="under">
-        <p>Two real runs, replayed from the robot's log. The video shows the harder one at twice the real speed.</p>
+        <p>Two runs on the real robot, replayed from logged data. The video shows the harder course at 2× speed.</p>
       </div>
       <div class="card">
         <div class="cells">
@@ -72,14 +72,14 @@
   <section class="sheet text">
     <section class="part">
       <h2>Path planning</h2>
-      <p>A* searches the map for the cheapest path. Getting close to a wall costs extra, so the robot keeps its distance without long detours. By its own estimate, the real robot never strayed more than 6.2&nbsp;cm from the plan.</p>
+      <p>A* searches a grid map where cells near walls have a higher cost, so the path keeps its distance from obstacles. A PID controller then steers toward a point about 15&nbsp;cm ahead on the path. In the runs above, the robot's own position estimate stayed within 6.2&nbsp;cm of the planned path.</p>
     </section>
 
     <section class="part">
       <h2>Localization</h2>
-      <p>Wheels slip, so a robot that only counts their turns slowly loses track of itself. An extended Kalman filter corrects for that with the IMU. By the end of this run, the two disagree by 15&nbsp;cm.</p>
+      <p>Wheel odometry drifts because the wheels slip. A six-state extended Kalman filter fuses the odometry with IMU data to correct this. At the end of this run, the two estimates differ by 15&nbsp;cm.</p>
       <figure>
-        <div class="graph plan" data-plot="plots.json#track" style="--shape: 1.8 / 1.56"><canvas role="img" aria-label="A path to a goal one metre back and one metre to the side. The path from the wheels alone ends 15 centimetres away from where the filter ends."></canvas><noscript><img src="track.webp" alt="A path to a goal one metre back and one metre to the side. The path from the wheels alone ends 15 centimetres away from where the filter ends." width="880" height="762" loading="lazy"></noscript></div>
+        <div class="graph plan" data-plot="plots.json#track" style="--shape: 1.8 / 1.56"><canvas role="img" aria-label="A path to a goal one metre back and one metre to the side. The odometry path ends 15 centimetres from the EKF path."></canvas><noscript><img src="track.webp" alt="A path to a goal one metre back and one metre to the side. The odometry path ends 15 centimetres from the EKF path." width="880" height="762" loading="lazy"></noscript></div>
       </figure>
     </section>
     <div class="card">
@@ -96,19 +96,19 @@
       <li>
         <span class="pic"><img src="../kalman-filter-robot/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
         <div class="title"><h3><a href="../kalman-filter-robot/">Differential-drive robot for Kalman filtering</a></h3></div>
-        <div class="about"><p>Designed, built, and programmed in one <span class="nb">co-op</span> term.</p></div>
+        <div class="about"><p>Two-wheeled test platform with encoder feedback.</p></div>
         <p class="where">Low Power Futures, 2025</p>
       </li>
       <li>
         <span class="pic"><img src="../golf-putt-tracking/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
         <div class="title"><h3><a href="../golf-putt-tracking/">Golf putt tracking and modelling</a></h3></div>
-        <div class="about"><p>Measures a putt from video and predicts how far it rolls.</p></div>
+        <div class="about"><p>Ball speed and spin from video, and a model of the roll distance.</p></div>
         <p class="where">Research Grade Sports, 2024</p>
       </li>
       <li>
         <span class="pic"><img src="../vibration-rig/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
         <div class="title"><h3><a href="../vibration-rig/">Mass-spring-damper teaching rig</a></h3></div>
-        <div class="about"><p>Teaches students about vibration.</p></div>
+        <div class="about"><p>Forced vibration demo with live plotting in Python.</p></div>
         <p class="where">Ideas Clinic, 2024</p>
       </li>
     </ul>
@@ -116,9 +116,10 @@
       <div class="cells">
         <dl style="--share: 2"><dt>Name</dt><dd>Michael McPhee</dd></dl>
         <dl><dt>Sheet</dt><dd>3 of 3</dd></dl>
+        <a class="solid" href="../../" data-home>← Home</a>
       </div>
       <nav class="cells" aria-label="Contact">
-        <a class="solid" href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
         <a href="mailto:mimcphee@uwaterloo.ca">Email</a>
         <a href="https://github.com/michaelmcphee">GitHub</a>
         <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>

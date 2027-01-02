@@ -92,7 +92,7 @@ async function mountDrive(root) {
     g.globalAlpha = 1;
   }
   const away = () => { if (!calm) now = t = 0; };                    // it starts over with the harder run
-  stage(root, { share: 0.5, layout, step, draw, away });
+  stage(root, { share: 0.5, layout, step, draw, away, replay: true });
   root.scene = { step, draw };
 }
 

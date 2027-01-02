@@ -47,9 +47,8 @@ function enlarged(box) {
       for (const { size: [w, t], from: [a, b], at } of [{ ...views.top, at: [x, y] }, { ...views.side, at: [x, v] }]) g.drawImage(picture, a * q, b * q, w * q, t * q, at[0] - w * S / 2, at[1] - t * S / 2, w * S, t * S);
     }
     level(g, [x - m, y - m - r - 2], [x + m, y - m - r - 2], y - half - 32, "80");
-    const q = Math.SQRT1_2 * r, p = [x + m + q, y - m - q], hole = [x - 21.1 * S - 2, y + 21.1 * S + 4], shelf = y + half + 24;
+    const q = Math.SQRT1_2 * r, p = [x + m + q, y - m - q];
     leader(g, p, [p[0] + 14, y - half - 10], "4 × Ø75");
-    leader(g, hole, [hole[0] - (shelf - hole[1]) * 0.45, shelf], "4 × M3");
     upright(g, [x - half, v - PROP_TOP * S], [x - half, low], x - half - 34, "33");
     level(g, [x - half, v - PROP_TOP * S + 14], [x + half, v - PROP_TOP * S + 14], low + 44, "155");
     write(g, "Detail A", x, low + 84, { size: 19, align: "center" });
@@ -168,7 +167,7 @@ function opening(root) {
       arrowhead(g, a, b, 9, MARK);
     }
     if (chase.pointer) label("You", spot[0], spot[1] < ring + 34 ? spot[1] + ring + 27 : spot[1] - ring - 13, { size: 20, color: MARK });
-    if (!seen && chase.hidden > 0.25) label(`Lost ${chase.pointer ? "you" : "it"} ${chase.hidden.toFixed(1)} s ago`, it[0], it[1] < r + 34 ? it[1] + r + 24 : it[1] - r - 12);
+    if (!seen && chase.hidden > 0.25) label(`Target hidden for ${chase.hidden.toFixed(1)} s`, it[0], it[1] < r + 34 ? it[1] + r + 24 : it[1] - r - 12);
     show.hidden.textContent = (seen ? 0 : chase.hidden).toFixed(1) + " s";
     show.best.textContent = best ? best.toFixed(1) + " s" : "–";
   }

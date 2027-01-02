@@ -5,6 +5,7 @@
 .field img, .plot img, .drive img, .chart img { width: 100%; }
 .opening .detail canvas { display: none !important; }
 .opening .city img, .opening .detail img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.opening .city img { object-position: left; }
 .opening .detail img { object-fit: contain; }
 @media (max-width: 1239px) { .viewer .field img { position: static; height: auto; } }
 

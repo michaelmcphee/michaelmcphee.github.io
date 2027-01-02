@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mass-spring-damper teaching rig · Michael McPhee</title>
-  <meta name="description" content="A rig that teaches students about vibration. They shake a mass on a spring at different speeds and watch how it responds.">
+  <meta name="description" content="Rig that demonstrates forced vibration to engineering students, with live plotting in Python. Built at the University of Waterloo Ideas Clinic.">
   <meta name="theme-color" content="#0F2E4A">
   <meta property="og:title" content="Mass-spring-damper teaching rig">
-  <meta property="og:description" content="A rig that teaches students about vibration. They shake a mass on a spring at different speeds and watch how it responds.">
+  <meta property="og:description" content="Rig that demonstrates forced vibration to engineering students, with live plotting in Python. Built at the University of Waterloo Ideas Clinic.">
   <meta property="og:image" content="https://michaelmcphee.github.io/projects/vibration-rig/thumb.jpg">
   <meta property="og:url" content="https://michaelmcphee.github.io/projects/vibration-rig/">
   <meta name="twitter:card" content="summary_large_image">
@@ -28,7 +28,7 @@
 
   <section class="sheet page">
     <header class="site-header">
-      <a class="brand" href="../../">Michael McPhee</a>
+      <div class="home"><a class="button" href="../../" data-home>← Home</a><a class="brand" href="../../">Michael McPhee</a></div>
       <nav class="links" aria-label="Links">
         <a href="https://github.com/michaelmcphee">GitHub</a>
         <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>
@@ -43,18 +43,18 @@
       <div class="side">
     <div class="head">
       <h1>Mass-spring-damper teaching rig</h1>
-      <p class="lead">A rig that teaches students about vibration. They shake a mass on a spring at different speeds and watch how it responds.</p>
+      <p class="lead">Rig that demonstrates forced vibration to engineering students. I designed and built the rig and wrote the plotting software.</p>
     </div>
       <div class="under">
-        <p>The laptop plots the shaking in blue and the mass in red.</p>
+        <p>Live plot: input displacement in blue, mass displacement in red.</p>
       </div>
       <div class="card">
         <table class="parts">
           <tbody>
             <tr><td>6</td><td>Live plot</td><td>Python app</td><td>1</td></tr>
             <tr><td>5</td><td>Arduino</td><td>reads the sensors</td><td>1</td></tr>
-            <tr><td>4</td><td>Speed knob</td><td>sets how fast</td><td>1</td></tr>
-            <tr><td>3</td><td>Motor and crank</td><td>shake the spring</td><td>1</td></tr>
+            <tr><td>4</td><td>Speed knob</td><td>sets motor speed</td><td>1</td></tr>
+            <tr><td>3</td><td>Motor and crank</td><td>drive the spring</td><td>1</td></tr>
             <tr><td>2</td><td>Mass</td><td>on a spring</td><td>1</td></tr>
             <tr><td>1</td><td>Pulley</td><td>3D-printed</td><td>1</td></tr>
           </tbody>
@@ -79,12 +79,12 @@
   <section class="sheet text">
     <section class="part">
       <h2>How it works</h2>
-      <p>A motor shakes the top of the spring. An Arduino measures the motor and the mass, and a Python app that I wrote plots both live.</p>
+      <p>A DC motor and crank move the top of the spring. A motor encoder measures the input displacement, and an ultrasonic sensor measures the displacement of the mass. An Arduino sends both over UART to a Python app that plots them in real time.</p>
     </section>
 
     <section class="part">
       <h2>Conveyor gearbox</h2>
-      <p>The gearbox in one of the Clinic's conveyor demos used to fail in under 10 minutes. I redesigned it, and now it runs continuously.</p>
+      <p>I redesigned the gearbox of a conveyor demo in SolidWorks, with a new enclosure, lid, and shafts. This extended its runtime from under 10 minutes to continuous operation.</p>
       <figure class="wide">
         <div class="labelled">
           <div class="drawing" data-marks='[[7,470,215,640,60],[6,548,335,760,130],[5,300,370,80,480],[4,545,520,960,270],[3,551,634,960,560],[1,800,470,1010,400],[2,426,820,190,960]]'><img src="gearbox.webp" alt="CAD of the gearbox: a large gear and a pinion held between bearings in the new enclosure and lid" width="1100" height="1092"><canvas aria-hidden="true"></canvas></div>
@@ -120,19 +120,19 @@
       <li>
         <span class="pic"><img src="../stewart-platform/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
         <div class="title"><h3><a href="../stewart-platform/">Stewart platform joint redesign</a></h3></div>
-        <div class="about"><p>Can a ball-balancing platform work without ball joints?</p></div>
+        <div class="about"><p>Universal and revolute joints in place of ball joints.</p></div>
         <p class="where">MTE 380, 2025</p>
       </li>
       <li>
         <span class="pic"><img src="../stm32-rtos/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
         <div class="title"><h3><a href="../stm32-rtos/">Multithreaded RTOS on an STM32</a></h3></div>
-        <div class="about"><p>A small real-time kernel in C and ARM assembly.</p></div>
+        <div class="about"><p>Preemptive round-robin kernel in C and ARM assembly.</p></div>
         <p class="where">MTE 241, 2024</p>
       </li>
       <li>
         <span class="pic"><img src="../digital-caliper/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
         <div class="title"><h3><a href="../digital-caliper/"><span class="nb">Potentiometer-based</span> digital caliper</a></h3></div>
-        <div class="about"><p>A caliper made from a gear and a potentiometer.</p></div>
+        <div class="about"><p>Distance measurement with a rack, pinion, and potentiometer.</p></div>
         <p class="where">MTE 201, 2023</p>
       </li>
     </ul>
@@ -140,9 +140,10 @@
       <div class="cells">
         <dl style="--share: 2"><dt>Name</dt><dd>Michael McPhee</dd></dl>
         <dl><dt>Sheet</dt><dd>3 of 3</dd></dl>
+        <a class="solid" href="../../" data-home>← Home</a>
       </div>
       <nav class="cells" aria-label="Contact">
-        <a class="solid" href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
         <a href="mailto:mimcphee@uwaterloo.ca">Email</a>
         <a href="https://github.com/michaelmcphee">GitHub</a>
         <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>

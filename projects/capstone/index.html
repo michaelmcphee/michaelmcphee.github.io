@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Wrist monitor for Parkinson's · Michael McPhee</title>
-  <meta name="description" content="A wearable that monitors freezing of gait, when people with Parkinson's suddenly can't move their feet. A capstone project by a team of four.">
+  <meta name="description" content="Mechanical design of a wrist module that monitors freezing of gait in people with Parkinson's. Capstone project on a team of four.">
   <meta name="theme-color" content="#0F2E4A">
   <meta property="og:title" content="Wrist monitor for Parkinson's">
-  <meta property="og:description" content="A wearable that monitors freezing of gait, when people with Parkinson's suddenly can't move their feet. A capstone project by a team of four.">
+  <meta property="og:description" content="Mechanical design of a wrist module that monitors freezing of gait in people with Parkinson's. Capstone project on a team of four.">
   <meta property="og:image" content="https://michaelmcphee.github.io/projects/capstone/thumb.jpg">
   <meta property="og:url" content="https://michaelmcphee.github.io/projects/capstone/">
   <meta name="twitter:card" content="summary_large_image">
@@ -28,7 +28,7 @@
 
   <section class="sheet page">
     <header class="site-header">
-      <a class="brand" href="../../">Michael McPhee</a>
+      <div class="home"><a class="button" href="../../" data-home>← Home</a><a class="brand" href="../../">Michael McPhee</a></div>
       <nav class="links" aria-label="Links">
         <a href="https://github.com/michaelmcphee">GitHub</a>
         <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>
@@ -38,7 +38,7 @@
     </header>
     <div class="head">
       <h1>Wrist monitor for Parkinson's</h1>
-      <p class="lead">Some people with Parkinson's suddenly freeze while walking and can't move their feet. My capstone team is building a wearable that monitors this, and I'm doing the mechanical design.</p>
+      <p class="lead">Freezing of gait is a symptom of Parkinson's where a person suddenly cannot move their feet while walking. I'm doing the mechanical design of a wearable that monitors it, on a capstone team of four.</p>
     </div>
     <div class="body viewer" data-viewer="model.json">
       <div class="field">
@@ -47,20 +47,20 @@
         <canvas aria-hidden="true"></canvas>
       </div>
       <div class="controls">
-        <label>Take apart <input type="range" min="0" max="100" value="0" data-apart></label>
-        <label>Cut through <input type="range" min="0" max="100" value="0" data-cut></label>
+        <label>Explode <input type="range" min="0" max="100" value="0" data-apart></label>
+        <label>Section <input type="range" min="0" max="100" value="0" data-cut></label>
         <span class="views"><button class="button" type="button" data-plan="" aria-pressed="true">Angled</button><button class="button" type="button" data-plan="top" aria-pressed="false">Top</button><button class="button" type="button" data-plan="side" aria-pressed="false">Side</button></span>
       </div>
       <div class="under">
-        <p>Drag to turn it, take it apart, or cut it open.</p>
+        <p>Drag to rotate. The sliders show the exploded view and a section view.</p>
       </div>
       <div class="card">
         <table class="parts">
           <tbody>
-            <tr data-parts="cradle"><td>9</td><td>Cradle</td><td>flexible, goes on a strap</td><td>1</td></tr>
+            <tr data-parts="cradle"><td>9</td><td>Cradle</td><td>flexible, strap mount</td><td>1</td></tr>
             <tr data-parts="screw insert"><td>8</td><td>Screw</td><td>M1.6</td><td>4</td></tr>
-            <tr data-parts="back window"><td>7</td><td>Back plate</td><td>faces the skin</td><td>1</td></tr>
-            <tr data-parts="board chip switch j6 metal ppg"><td>6</td><td>Circuit board</td><td>a teammate's design</td><td>1</td></tr>
+            <tr data-parts="back window"><td>7</td><td>Back plate</td><td>skin side</td><td>1</td></tr>
+            <tr data-parts="board chip switch j6 metal ppg"><td>6</td><td>Circuit board</td><td>designed by a teammate</td><td>1</td></tr>
             <tr data-parts="buttonR buttonL"><td>5</td><td>Button</td><td>one on each side</td><td>2</td></tr>
             <tr data-parts="body tray"><td>4</td><td>Case</td><td>3D-printed</td><td>1</td></tr>
             <tr data-parts="battery"><td>3</td><td>Battery</td><td>150 mAh</td><td>1</td></tr>
@@ -88,15 +88,15 @@
   <section class="sheet text">
     <section class="part">
       <h2>Size</h2>
-      <p>It has to be small enough to wear all day. The display, the battery, the circuit board, and the sensors all fit in a case 12.6&nbsp;mm thick, and it should weigh about 24 g.</p>
+      <p>The module is meant to be worn all day. The display, battery, circuit board, and heart rate sensor fit in a case 12.6&nbsp;mm thick, with an estimated mass of 24 g.</p>
       <figure class="wide">
-        <div class="drawing" data-marks='[["note",905,290,975,95,"Display"],["note",1130,480,1290,95,"Battery"],["note",790,592,640,760,"Circuit board"],["note",1010,650,1090,770,"Heart rate sensor"]]' data-small='[["note",440,215,470,72,"Display"],["note",610,330,690,72,"Battery"],["note",392,402,340,568,"Circuit board"],["note",505,438,540,568,"Heart rate sensor"]]'><picture><source media="(max-width: 699px)" srcset="section_small.webp" width="1000" height="607"><img src="section.webp" alt="The wrist monitor cut open: the display on top, the battery under it, the circuit board below, and the heart rate sensor at the bottom" width="1800" height="817" loading="lazy"></picture><canvas aria-hidden="true"></canvas></div>
+        <div class="drawing" data-marks='[["note",905,290,975,95,"Display"],["note",1130,480,1290,95,"Battery"],["note",790,592,640,760,"Circuit board"],["note",1010,650,1090,770,"Heart rate sensor"]]' data-small='[["note",440,215,470,72,"Display"],["note",610,330,690,72,"Battery"],["note",392,402,340,568,"Circuit board"],["note",505,438,540,568,"Heart rate sensor"]]'><picture><source media="(max-width: 699px)" srcset="section_small.webp" width="1000" height="607"><img src="section.webp" alt="Section view of the wrist monitor: the display on top, the battery under it, the circuit board below, and the heart rate sensor at the bottom" width="1800" height="817" loading="lazy"></picture><canvas aria-hidden="true"></canvas></div>
       </figure>
     </section>
 
     <section class="part">
       <h2>CAD in Python</h2>
-      <p>I write the case as code. When the circuit board changes, the case is rebuilt around it, and a script checks that every part still fits and can still be put in. The first print is next.</p>
+      <p>The enclosure is modelled in Python with build123d. When the circuit board changes, the script rebuilds the case around it and checks all parts for interference, including along their assembly paths. The first prototype has not been printed yet.</p>
     </section>
     <div class="card">
       <div class="cells">
@@ -112,19 +112,19 @@
       <li>
         <span class="pic"><img src="../turtlebot-navigation/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
         <div class="title"><h3><a href="../turtlebot-navigation/">Autonomous navigation on a TurtleBot 4</a></h3></div>
-        <div class="about"><p>Finds its own way to a goal.</p></div>
+        <div class="about"><p>ROS 2 stack with SLAM, A* path planning, and an extended Kalman filter.</p></div>
         <p class="where">MTE 544, 2026</p>
       </li>
       <li>
         <span class="pic"><img src="../kalman-filter-robot/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
         <div class="title"><h3><a href="../kalman-filter-robot/">Differential-drive robot for Kalman filtering</a></h3></div>
-        <div class="about"><p>Designed, built, and programmed in one <span class="nb">co-op</span> term.</p></div>
+        <div class="about"><p>Two-wheeled test platform with encoder feedback.</p></div>
         <p class="where">Low Power Futures, 2025</p>
       </li>
       <li>
         <span class="pic"><img src="../golf-putt-tracking/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
         <div class="title"><h3><a href="../golf-putt-tracking/">Golf putt tracking and modelling</a></h3></div>
-        <div class="about"><p>Measures a putt from video and predicts how far it rolls.</p></div>
+        <div class="about"><p>Ball speed and spin from video, and a model of the roll distance.</p></div>
         <p class="where">Research Grade Sports, 2024</p>
       </li>
     </ul>
@@ -132,9 +132,10 @@
       <div class="cells">
         <dl style="--share: 2"><dt>Name</dt><dd>Michael McPhee</dd></dl>
         <dl><dt>Sheet</dt><dd>3 of 3</dd></dl>
+        <a class="solid" href="../../" data-home>← Home</a>
       </div>
       <nav class="cells" aria-label="Contact">
-        <a class="solid" href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
         <a href="mailto:mimcphee@uwaterloo.ca">Email</a>
         <a href="https://github.com/michaelmcphee">GitHub</a>
         <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>

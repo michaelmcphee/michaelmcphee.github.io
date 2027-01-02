@@ -21,3 +21,24 @@ function border(sheet) {
 }
 
 document.querySelectorAll(".sheet").forEach(border);
+
+/* The Home links on the project pages go back to the same place on the home page, not to its top. */
+const KEY = "home", sheets = [...document.querySelectorAll(".sheet")];
+if (document.querySelector(".opening")) {
+  let place = null;
+  try { place = JSON.parse(sessionStorage.getItem(KEY)); } catch {}
+  if (place?.back) {
+    history.scrollRestoration = "manual";
+    const go = () => scrollTo({ top: scrollY + sheets[place.sheet].getBoundingClientRect().top + place.off, behavior: "instant" });
+    sessionStorage.removeItem(KEY);
+    go();
+    document.fonts?.ready.then(() => { go(); history.scrollRestoration = "auto"; });
+  }
+  addEventListener("pagehide", () => {
+    const i = Math.max(0, sheets.findLastIndex(s => s.getBoundingClientRect().top <= 60));
+    try { sessionStorage.setItem(KEY, JSON.stringify({ sheet: i, off: -sheets[i].getBoundingClientRect().top })); } catch {}
+  });
+}
+for (const a of document.querySelectorAll("[data-home]")) a.addEventListener("click", () => {
+  try { const place = JSON.parse(sessionStorage.getItem(KEY)); if (place) sessionStorage.setItem(KEY, JSON.stringify({ ...place, back: true })); } catch {}
+});

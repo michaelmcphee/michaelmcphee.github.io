@@ -32,7 +32,7 @@ Then open <http://localhost:8000>. Opening `index.html` directly doesn't work, b
 | `home.js`, `city.js`, `craft.js` | Sheet 1: the city, the drone, and the drone enlarged |
 | `chase.js` | Decides where the drone flies: following, guessing, and searching |
 | `flight.js` | Physics and flight controller of the drone, ported from the Python in my [drone repo](https://github.com/michaelmcphee/custom-quadcopter-flight-controller) |
-| `beam.js`, `friction.js` | Ball and beam: the video with its sensor log, and the runs with and without the friction fix |
+| `beam.js`, `friction.js` | Ball and beam: the video with the logged ball position and the lab's limits, and the steps with and without stiction compensation |
 | `drive.js` | Replays the TurtleBot's logged runs on a floor plan |
 | `putt.js` | Replays 90 measured putts against the model |
 | `eight.js` | The drone flying a figure eight in wind |
@@ -40,7 +40,7 @@ Then open <http://localhost:8000>. Opening `index.html` directly doesn't work, b
 | `labels.js`, `plots.js` | Sizes and part numbers over pictures, and plots drawn from data |
 | `drawing.js`, `model.js`, `sheet.js`, `stage.js`, `media.js` | Shared: lines and text, 3D models, sheet borders, timing, and videos |
 
-Everything that keeps moving stops when it is off the screen, can be paused, and stays still for visitors who ask their device for less motion. [Three.js](https://threejs.org) draws the 3D parts and is loaded from cdnjs at a fixed version.
+Everything that keeps moving stops when it is off the screen and stays still for visitors who ask their device for less motion. A click pauses a video or a replay. The simulations, where a click does something else, have a Pause button. [Three.js](https://threejs.org) draws the 3D parts and is loaded from cdnjs at a fixed version.
 
 ## Change something
 

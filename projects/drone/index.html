@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Palm-sized drone · Michael McPhee</title>
-  <meta name="description" content="A small drone built from scratch: the frame, the circuit board, and the code that flies it. The goal is to follow a moving target and find it again when it hides.">
+  <meta name="description" content="Palm-sized quadrotor with my own controllers and estimators, tested in simulation. The goal is to follow a moving target and find it again after it is hidden.">
   <meta name="theme-color" content="#0F2E4A">
   <meta property="og:title" content="Palm-sized drone">
-  <meta property="og:description" content="A small drone built from scratch: the frame, the circuit board, and the code that flies it. The goal is to follow a moving target and find it again when it hides.">
+  <meta property="og:description" content="Palm-sized quadrotor with my own controllers and estimators, tested in simulation. The goal is to follow a moving target and find it again after it is hidden.">
   <meta property="og:image" content="https://michaelmcphee.github.io/projects/drone/thumb.jpg">
   <meta property="og:url" content="https://michaelmcphee.github.io/projects/drone/">
   <meta name="twitter:card" content="summary_large_image">
@@ -28,7 +28,7 @@
 
   <section class="sheet page">
     <header class="site-header">
-      <a class="brand" href="../../">Michael McPhee</a>
+      <div class="home"><a class="button" href="../../" data-home>← Home</a><a class="brand" href="../../">Michael McPhee</a></div>
       <nav class="links" aria-label="Links">
         <a href="https://github.com/michaelmcphee">GitHub</a>
         <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>
@@ -38,7 +38,7 @@
     </header>
     <div class="head">
       <h1>Palm-sized drone</h1>
-      <p class="lead">I'm building a small drone from scratch: the frame, the circuit board, and the code that flies it. The goal is to follow a moving target and find it again when it hides. So far it flies in simulation.</p>
+      <p class="lead">I'm building a palm-sized quadrotor and writing the controllers and estimators that fly it. The goal is to follow a moving target and find it again after it is hidden. So far it has only flown in simulation.</p>
     </div>
     <div class="body viewer" data-viewer="model.json">
       <div class="field">
@@ -47,23 +47,23 @@
         <canvas aria-hidden="true"></canvas>
       </div>
       <div class="controls">
-        <label>Take apart <input type="range" min="0" max="100" value="0" data-apart></label>
-        <label>Cut through <input type="range" min="0" max="100" value="0" data-cut></label>
+        <label>Explode <input type="range" min="0" max="100" value="0" data-apart></label>
+        <label>Section <input type="range" min="0" max="100" value="0" data-cut></label>
         <span class="views"><button class="button" type="button" data-plan="" aria-pressed="true">Angled</button><button class="button" type="button" data-plan="top" aria-pressed="false">Top</button><button class="button" type="button" data-plan="side" aria-pressed="false">Side</button></span>
       </div>
       <div class="under">
-        <p>Drag to turn it. The frame is the real print file, and the other parts are simplified.</p>
+        <p>Drag to rotate. The frame is the actual print file, and the other parts are simplified.</p>
       </div>
       <div class="card">
         <table class="parts">
           <tbody>
-            <tr data-parts="flow"><td>9</td><td>Flow sensor</td><td>looks down</td><td>1</td></tr>
+            <tr data-parts="flow"><td>9</td><td>Flow sensor</td><td>optical flow and range</td><td>1</td></tr>
             <tr data-parts="battery"><td>8</td><td>Battery</td><td>530 mAh</td><td>1</td></tr>
-            <tr data-parts="antenna"><td>7</td><td>Wi-Fi antenna</td><td>on the front</td><td>1</td></tr>
+            <tr data-parts="antenna"><td>7</td><td>Wi-Fi antenna</td><td>front mounted</td><td>1</td></tr>
             <tr data-parts="frame"><td>6</td><td>Frame</td><td>3D-printed</td><td>1</td></tr>
             <tr data-parts="board chips"><td>5</td><td>Circuit board</td><td>50 × 50</td><td>1</td></tr>
             <tr data-parts="motors"><td>4</td><td>Motor</td><td>brushed, 8.5 × 20</td><td>4</td></tr>
-            <tr data-parts="screws"><td>3</td><td>Screw</td><td>M3 × 10</td><td>4</td></tr>
+            <tr data-parts="screws"><td>3</td><td>Screw</td><td>M3 × 12</td><td>4</td></tr>
             <tr data-parts="esp"><td>2</td><td>Processor</td><td>ESP32-S3 module</td><td>1</td></tr>
             <tr data-parts="propF propB"><td>1</td><td>Propeller</td><td>75&nbsp;mm across</td><td>4</td></tr>
           </tbody>
@@ -71,10 +71,10 @@
         </table>
         <div class="cells">
           <dl><dt>Kind</dt><dd>Solo project, 2026</dd></dl>
-          <dl><dt>Status</dt><dd>Flying in simulation</dd></dl>
+          <dl><dt>Status</dt><dd>Simulation only</dd></dl>
         </div>
         <div class="cells">
-          <dl><dt>Planned mass</dt><dd>71 g</dd></dl>
+          <dl><dt>Design mass</dt><dd>72 g</dd></dl>
           <dl style="--share: 1.6"><dt>Tools</dt><dd>Python and MuJoCo</dd></dl>
           <dl><dt>Sheet</dt><dd>1 of 3</dd></dl>
         </div>
@@ -85,26 +85,26 @@
   <section class="sheet text">
     <section class="part">
       <h2>Flight controller</h2>
-      <p>This is my controller holding a figure eight in gusty wind. Click near the drone to push it.</p>
+      <p>Three nested PID loops control position, attitude, and body rate. The body rate loop runs at 500&nbsp;Hz, and a mixer converts thrust and torques into four motor commands. The simulation below flies a figure eight in gusty wind with this controller. Click near the drone to push it.</p>
       <div class="eight wide" data-eight="model.json">
-        <div class="field" role="img" aria-label="Simulation of the drone flying a figure eight in gusty wind, with its distance from the target plotted below">
+        <div class="field" role="img" aria-label="Simulation of the drone flying a figure eight in gusty wind, with the tracking error plotted below">
           <canvas></canvas>
           <canvas></canvas>
           <canvas></canvas>
-          <noscript><img src="eight.webp" alt="The drone on its figure eight, leaning into the wind. The plot below shows that it stays within 3 centimetres of its target." width="1400" height="896" width="1400" height="896" loading="lazy"></noscript>
+          <noscript><img src="eight.webp" alt="The drone on its figure eight, leaning into the wind. The plot below shows a tracking error under 3 centimetres." width="1400" height="896" width="1400" height="896" loading="lazy"></noscript>
         </div>
         <div class="controls"><button class="button solid" type="button" data-push>Push it</button><button class="button" type="button" data-pause>Pause</button><output data-result></output></div>
       </div>
     </section>
 
     <section class="part">
-      <h2>PID or LQR</h2>
-      <p>I wrote both and flew them through the same simulated wind. The PID stayed closer to its path, 1.6&nbsp;cm against 1.8&nbsp;cm, and kept that lead with the drone 20% heavier or lighter. The LQR is gentler on the motors.</p>
+      <h2>PID and LQR comparison</h2>
+      <p>I also wrote an LQR with integral action and flew both controllers with the same simulated wind and sensor noise. The RMS tracking error was 1.6&nbsp;cm for the PID and 1.8&nbsp;cm for the LQR. The PID also had the lower error with the mass changed by ±20%. The LQR commands changed about half as much from step to step, which is easier on the motors.</p>
     </section>
 
     <section class="part">
-      <h2>Next</h2>
-      <p>The frame is ready to print and the parts are chosen, so next I build it and fly it for real. After that comes the part I want to study in graduate school: finding a target that the drone can't see anymore.</p>
+      <h2>Status</h2>
+      <p>The frame and circuit board are designed, and the first parts are ordered. The next step is to build the drone and compare real flights with the simulation. After that I will work on target tracking, including predicting where a hidden target went.</p>
     </section>
     <div class="card">
       <div class="cells">
@@ -123,19 +123,19 @@
       <li>
         <span class="pic"><img src="../capstone/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
         <div class="title"><h3><a href="../capstone/">Wrist monitor for Parkinson's</a></h3></div>
-        <div class="about"><p>A wearable for people who suddenly freeze while walking.</p></div>
+        <div class="about"><p>Enclosure of a wearable that monitors freezing of gait.</p></div>
         <p class="where">MTE 481, 2026</p>
       </li>
       <li>
         <span class="pic"><img src="../turtlebot-navigation/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
         <div class="title"><h3><a href="../turtlebot-navigation/">Autonomous navigation on a TurtleBot 4</a></h3></div>
-        <div class="about"><p>Finds its own way to a goal.</p></div>
+        <div class="about"><p>ROS 2 stack with SLAM, A* path planning, and an extended Kalman filter.</p></div>
         <p class="where">MTE 544, 2026</p>
       </li>
       <li>
         <span class="pic"><img src="../kalman-filter-robot/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
         <div class="title"><h3><a href="../kalman-filter-robot/">Differential-drive robot for Kalman filtering</a></h3></div>
-        <div class="about"><p>Designed, built, and programmed in one <span class="nb">co-op</span> term.</p></div>
+        <div class="about"><p>Two-wheeled test platform with encoder feedback.</p></div>
         <p class="where">Low Power Futures, 2025</p>
       </li>
     </ul>
@@ -143,9 +143,10 @@
       <div class="cells">
         <dl style="--share: 2"><dt>Name</dt><dd>Michael McPhee</dd></dl>
         <dl><dt>Sheet</dt><dd>3 of 3</dd></dl>
+        <a class="solid" href="../../" data-home>← Home</a>
       </div>
       <nav class="cells" aria-label="Contact">
-        <a class="solid" href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
         <a href="mailto:mimcphee@uwaterloo.ca">Email</a>
         <a href="https://github.com/michaelmcphee">GitHub</a>
         <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>

@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Differential-drive robot for Kalman filtering · Michael McPhee</title>
-  <meta name="description" content="A small robot for testing Kalman filters, designed, built, wired, and programmed in one co-op term.">
+  <meta name="description" content="Two-wheeled test platform for Kalman filtering, based on the open-source SCUTTLE robot. Built during a co-op term at Low Power Futures.">
   <meta name="theme-color" content="#0F2E4A">
   <meta property="og:title" content="Differential-drive robot for Kalman filtering">
-  <meta property="og:description" content="A small robot for testing Kalman filters, designed, built, wired, and programmed in one co-op term.">
+  <meta property="og:description" content="Two-wheeled test platform for Kalman filtering, based on the open-source SCUTTLE robot. Built during a co-op term at Low Power Futures.">
   <meta property="og:image" content="https://michaelmcphee.github.io/projects/kalman-filter-robot/thumb.jpg">
   <meta property="og:url" content="https://michaelmcphee.github.io/projects/kalman-filter-robot/">
   <meta name="twitter:card" content="summary_large_image">
@@ -28,7 +28,7 @@
 
   <section class="sheet page">
     <header class="site-header">
-      <a class="brand" href="../../">Michael McPhee</a>
+      <div class="home"><a class="button" href="../../" data-home>← Home</a><a class="brand" href="../../">Michael McPhee</a></div>
       <nav class="links" aria-label="Links">
         <a href="https://github.com/michaelmcphee">GitHub</a>
         <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>
@@ -38,7 +38,7 @@
     </header>
     <div class="head">
       <h1>Differential-drive robot for Kalman filtering</h1>
-      <p class="lead">A small robot for testing Kalman filters. I designed, built, wired, and programmed it in one <span class="nb">co-op</span> term.</p>
+      <p class="lead">Two-wheeled test platform for Kalman filtering, based on the open-source SCUTTLE robot. I did the CAD changes, assembly, wiring, and code during a <span class="nb">co-op</span> term at Low Power Futures.</p>
     </div>
     <div class="body">
       <div class="main">
@@ -46,7 +46,7 @@
       </div>
       <div class="side">
       <div class="under">
-        <p>The electronics sit on a rail, so any board can be swapped without touching the frame.</p>
+        <p>Electronics mount on a DIN rail, so boards can be moved or swapped without changing the frame.</p>
       </div>
       <div class="card">
         <table class="parts">
@@ -54,8 +54,8 @@
             <tr><td>8</td><td>Frame</td><td>aluminium extrusion</td><td>1</td></tr>
             <tr><td>7</td><td>Wheel bracket</td><td>3D-printed</td><td>2</td></tr>
             <tr><td>6</td><td>Battery pack</td><td>12&nbsp;V</td><td>1</td></tr>
-            <tr><td>5</td><td>DIN rail</td><td>holds the electronics</td><td>1</td></tr>
-            <tr><td>4</td><td>Arduino</td><td>runs the robot</td><td>1</td></tr>
+            <tr><td>5</td><td>DIN rail</td><td>electronics mount</td><td>1</td></tr>
+            <tr><td>4</td><td>Arduino</td><td>motor control, encoders</td><td>1</td></tr>
             <tr><td>3</td><td>Breakout board</td><td>custom</td><td>1</td></tr>
             <tr><td>2</td><td>Motor driver</td><td>L298N</td><td>1</td></tr>
             <tr><td>1</td><td>Drive motor</td><td>one for each wheel</td><td>2</td></tr>
@@ -82,7 +82,7 @@
   <section class="sheet text">
     <section class="part">
       <h2>Build</h2>
-      <p>I designed it in SolidWorks, printed the brackets and the battery pack, and soldered a custom board that connects the sensors.</p>
+      <p>I modified the SCUTTLE design in SolidWorks to use different parts and to leave space for an FPGA board. The motor brackets, pulleys, and battery holder are 3D-printed. I also built the battery pack and soldered a custom I²C breakout board for the sensors.</p>
       <figure class="wide">
         <div class="row photos">
           <img src="build-drive.jpg" alt="Drive module: motor, 3D-printed bracket, and wheel" width="700" height="700" loading="lazy">
@@ -95,7 +95,7 @@
 
     <section class="part">
       <h2>Kalman filter</h2>
-      <p>The filter combines a model of the robot with its wheel speeds to work out where it is and where it's heading. This is a run that the robot recorded. It curved left because the right wheel turned faster.</p>
+      <p>The filter runs in MATLAB. Its five states are x, y, heading, speed, and turn rate, and it uses the wheel speeds from the encoders as measurements. The plot shows the estimated path of a recorded run. The robot curved left because the right wheel turned faster.</p>
       <figure>
         <div class="graph plan" data-plot="plots.json#path" style="--shape: 1.97 / 1.28"><canvas role="img" aria-label="The estimated path from above, an arc about one metre long that turns left, between the tracks of the two wheels."></canvas><noscript><img src="path.webp" alt="The estimated path from above, an arc about one metre long that turns left, between the tracks of the two wheels." width="1400" height="909" loading="lazy"></noscript></div>
       </figure>
@@ -114,19 +114,19 @@
       <li>
         <span class="pic"><img src="../golf-putt-tracking/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
         <div class="title"><h3><a href="../golf-putt-tracking/">Golf putt tracking and modelling</a></h3></div>
-        <div class="about"><p>Measures a putt from video and predicts how far it rolls.</p></div>
+        <div class="about"><p>Ball speed and spin from video, and a model of the roll distance.</p></div>
         <p class="where">Research Grade Sports, 2024</p>
       </li>
       <li>
         <span class="pic"><img src="../vibration-rig/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
         <div class="title"><h3><a href="../vibration-rig/">Mass-spring-damper teaching rig</a></h3></div>
-        <div class="about"><p>Teaches students about vibration.</p></div>
+        <div class="about"><p>Forced vibration demo with live plotting in Python.</p></div>
         <p class="where">Ideas Clinic, 2024</p>
       </li>
       <li>
         <span class="pic"><img src="../stewart-platform/thumb.jpg" alt="" width="960" height="600" loading="lazy"></span>
         <div class="title"><h3><a href="../stewart-platform/">Stewart platform joint redesign</a></h3></div>
-        <div class="about"><p>Can a ball-balancing platform work without ball joints?</p></div>
+        <div class="about"><p>Universal and revolute joints in place of ball joints.</p></div>
         <p class="where">MTE 380, 2025</p>
       </li>
     </ul>
@@ -134,9 +134,10 @@
       <div class="cells">
         <dl style="--share: 2"><dt>Name</dt><dd>Michael McPhee</dd></dl>
         <dl><dt>Sheet</dt><dd>3 of 3</dd></dl>
+        <a class="solid" href="../../" data-home>← Home</a>
       </div>
       <nav class="cells" aria-label="Contact">
-        <a class="solid" href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a href="../../assets/pdfs/resume.pdf" target="_blank" rel="noopener">Resume</a>
         <a href="mailto:mimcphee@uwaterloo.ca">Email</a>
         <a href="https://github.com/michaelmcphee">GitHub</a>
         <a href="https://www.linkedin.com/in/michael-mcphee-uw/">LinkedIn</a>

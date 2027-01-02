@@ -42,7 +42,7 @@ function mount(root, model) {
       if (e > BACK) push.back = since;
       if (since > 2.5) {
         push.done = true;
-        result.textContent = `Your push moved it ${(push.peak * 100).toFixed(0)} cm off its path. ${push.back ? `It was back within 5 cm after ${push.back.toFixed(1)} s.` : ""}`;
+        result.textContent = `Peak error ${(push.peak * 100).toFixed(0)} cm. ${push.back ? `Back within 5 cm after ${push.back.toFixed(1)} s.` : ""}`;
       }
     }
   }
@@ -118,7 +118,7 @@ function mount(root, model) {
 
     // How far off it is, over the last seconds
     const { x0, x1, y0, y1 } = plot, X = i => x1 - (errors.length - 1 - i) * TICK / SHOWN * (x1 - x0), Y = e => y1 - Math.min(e, TOP) / TOP * (y1 - y0);
-    write(h, small ? "Distance from the target, cm" : "Distance from the target in cm, last 10 seconds", x0 - 26, y0 - 18, { size: small ? 16 : 18 });
+    write(h, small ? "Tracking error (cm)" : "Tracking error (cm), last 10 s", x0 - 26, y0 - 18, { size: small ? 16 : 18 });
     for (const cm of [0, 5, 10, 15]) {
       line(h, [[x0, Y(cm / 100)], [x1, Y(cm / 100)]], { color: cm ? FAINT : INK });
       write(h, String(cm), x0 - 9, Y(cm / 100), { size: 15, align: "right", color: SOFT, middle: true });
